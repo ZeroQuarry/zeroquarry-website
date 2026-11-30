@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your agents never took the security training: org policy as skills over MCP | ZeroQuarry Research</title>
+<meta name="description" content="SOC 2 and ISO 27001 assume the engineer making a change knows the company&#39;s policy. More and more of the changes are now written by agents that have never read it. ZeroQuarry now serves your SDLC and compliance policy to every connected agent as skills over MCP, generated per account and loaded only when the work needs them." />
+<link rel="canonical" href="https://zeroquarry.com/research/skills-over-mcp" />
+<meta property="og:title" content="Your agents never took the security training" />
+<meta property="og:description" content="Compliance frameworks assume the engineer knows the policy. The agent writing the change has never read it. ZeroQuarry now serves your SDLC and compliance policy to every connected agent as skills over MCP." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://zeroquarry.com/research/skills-over-mcp" />
+<meta property="og:image" content="https://zeroquarry.com/assets/research/skills-over-mcp-og.png" />
+<meta property="og:image:width" content="1520" />
+<meta property="og:image:height" content="1064" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://zeroquarry.com/assets/research/skills-over-mcp-og.png" />
+<link rel="icon" type="image/png" href="../../assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../index.css?v=20261119-proof" />
+<link rel="stylesheet" href="../../marketing.css?v=20261119-proof" />
+<link rel="stylesheet" href="../../cookie-consent.css" />
+<script src="../../cookie-consent.js" data-analytics-id="G-ZRT44MWJT1" data-oai-pixel-id="WqjLdm3BmjRHhvcd6Nnh1E" defer></script>
+<script src="../../index.js?v=20261119-proof" defer></script>
+</head>
+<body>
+
+<div class="bg-flair" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-glow-red"></div>
+</div>
+
+<header class="nav site-nav">
+  <div class="nav-inner">
+    <a href="/" class="brand" aria-label="ZeroQuarry home">
+      <img class="wordmark wm-dark" src="/assets/wordmark.png" alt="ZeroQuarry">
+      <img class="wordmark wm-light" src="/assets/wordmark-light.png" alt="ZeroQuarry">
+    </a>
+    <nav class="nav-links buyer-nav" aria-label="Primary">
+      <a href="/">Why ZeroQuarry</a>
+      <details class="nav-cluster" name="primary-nav">
+        <summary>Platform</summary>
+        <div class="nav-mega nav-mega-platform">
+          <div class="nav-mega-intro">
+            <span class="nav-overline">Platform</span>
+            <strong>What ZeroQuarry does</strong>
+            <p>Finds security problems in your product and keeps the record of what happened to each one.</p>
+            <a href="/platform">Platform overview <span aria-hidden="true">-&gt;</span></a>
+          </div>
+          <div class="nav-mega-links">
+            <a href="/platform/agents/"><strong>For agents</strong><span>MCP, skills, and checks for your coding agents</span></a>
+            <a href="/platform/security-testing/"><strong>Security testing</strong><span>Review your source code or your running app</span></a>
+            <a href="/platform/adversarial-validation/"><strong>Adversarial validation</strong><span>Check a finding is real before it becomes work</span></a>
+            <a href="/platform/continuous-security/"><strong>Continuous security</strong><span>Review every risky change as it lands</span></a>
+            <a href="/platform/security-operations/"><strong>Security operations</strong><span>Track each finding from intake to audit</span></a>
+            <a href="/platform/remediation/"><strong>Remediation</strong><span>Turn findings into reviewed fixes</span></a>
+            <a href="/platform/private-execution/"><strong>Private execution</strong><span>Run scans inside your own network</span></a>
+            <a href="/platform/evidence-reporting/"><strong>Evidence and reporting</strong><span>Give customers and auditors the evidence</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="nav-cluster" name="primary-nav">
+        <summary>Use cases</summary>
+        <div class="nav-mega nav-mega-use-cases">
+          <div class="nav-mega-intro">
+            <span class="nav-overline">Use cases</span>
+            <strong>Start from your situation</strong>
+            <p>Pick the one that matches what you are dealing with now.</p>
+            <a href="/use-cases/">Explore all use cases <span aria-hidden="true">-&gt;</span></a>
+          </div>
+          <div class="nav-mega-links">
+            <a href="/open-source/"><strong>Open source maintainers</strong><span>Work out which reports are real, and answer them</span></a>
+            <a href="/use-cases/startup-security/"><strong>Security for growing companies</strong><span>Get real coverage before you hire for it</span></a>
+            <a href="/use-cases/pr-security-review/"><strong>Pull request security review</strong><span>Review risky code while the author still remembers it</span></a>
+            <a href="/use-cases/release-security-review/"><strong>Release security review</strong><span>Check a release before you ship it</span></a>
+            <a href="/use-cases/binary-security-review/"><strong>Binary security review</strong><span>Find out what is actually inside the build</span></a>
+            <a href="/use-cases/inbound-vulnerability-reports/"><strong>Inbound vulnerability reports</strong><span>Turn a researcher's email into real work</span></a>
+            <a href="/use-cases/customer-security-reviews/"><strong>Customer and audit evidence</strong><span>Answer customer questions with current evidence</span></a>
+            <a href="/use-cases/vulnerability-disclosure/"><strong>Vulnerability disclosure</strong><span>Handle findings that come from outside</span></a>
+          </div>
+        </div>
+      </details>
+      <a href="/research/" aria-current="page">Research</a>
+      <a href="/pricing">Pricing</a>
+      <a href="https://docs.zeroquarry.com">Docs</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+      </button>
+<a class="btn btn-ghost" href="https://console.zeroquarry.com/login">Sign in</a>
+      <a class="btn btn-primary" href="https://console.zeroquarry.com/register">Start free trial <span class="arr">-&gt;</span></a>
+    </div>
+    <details class="mobile-nav">
+      <summary>Browse ZeroQuarry</summary>
+      <nav class="mobile-nav-panel" aria-label="Mobile primary">
+        <a href="/">Why ZeroQuarry</a>
+        <a href="/platform">Platform</a>
+        <a href="/use-cases/">Use cases</a>
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/pricing">Pricing</a>
+        <a href="https://docs.zeroquarry.com">Docs</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main>
+  <article class="research-article">
+    <header class="article-header">
+      <div class="container article-header-grid no-disclosure">
+        <div>
+          <a class="article-back" href="../">Research</a>
+          <div class="article-meta">
+            <span>Shane Connelly</span>
+<span>November 30, 2026</span>
+<span>agent-security</span>
+<span>sdlc</span>
+          </div>
+          <h1>Your agents never took the security training: org policy as skills over MCP</h1>
+          <p class="article-dek">SOC 2 and ISO 27001 assume the engineer making a change knows the company&#39;s policy. More and more of the changes are now written by agents that have never read it. ZeroQuarry now serves your SDLC and compliance policy to every connected agent as skills over MCP, generated per account and loaded only when the work needs them.</p>
+          <div class="article-actions">
+            <a class="btn btn-primary" href="https://console.zeroquarry.com/register?utm_source=zeroquarry&utm_medium=research&utm_campaign=skills-over-mcp">Scan your first project for free <span class="arr">-&gt;</span></a>
+          </div>
+        </div>
+
+        
+      </div>
+    </header>
+
+    <div class="container article-layout">
+      <aside class="article-toc" aria-label="Article sections">
+        <a href="#agents-don-t-write-secure-code-without-specific-guidance">Agents don&#39;t write secure code without specific guidance</a>
+<a href="#compliance-frameworks-weren-t-written-for-agentic-development">Compliance frameworks weren&#39;t written for agentic development</a>
+<a href="#why-skills-and-why-over-mcp">Why skills, and why over MCP</a>
+<a href="#how-the-policy-skills-are-generated">How the policy skills are generated</a>
+<a href="#progressive-loading">Progressive loading</a>
+<a href="#clients-that-don-t-support-mcp-skills-yet">Clients that don&#39;t support MCP skills yet</a>
+<a href="#this-is-just-the-beginning">This is just the beginning</a>
+<a href="#what-this-doesn-t-do">What this doesn&#39;t do</a>
+      </aside>
+
+      <div class="article-body">
+<p><strong>Watch the walkthrough:</strong> <a href="VIDEO_URL">skills over MCP in ZeroQuarry</a> shows everything in this post running end to end: picking practices in the console, connecting an agent, and watching it load the policy before it touches a commit.</p>
+<p>Every SOC 2 and ISO 27001 program I&#39;ve run had the same assumption underneath it: the person making a change knows the rules. They read the secure development policy during onboarding. They signed an acknowledgment, sat through the annual security awareness training, and when they didn&#39;t know something they asked someone. The auditor checks that the policy exists, that people were told about it, and that the changes going out show it being followed.</p>
+<p>Now a growing share of those changes is written by an agent that has never read the policy. It didn&#39;t sign anything or take the training, and it starts every session with no memory of the last one. It&#39;s fast and capable and it does what you ask. It just doesn&#39;t know what your company requires.</p>
+<p>That&#39;s the gap we built this release for. ZeroQuarry now serves your organization&#39;s SDLC and compliance policy to every agent connected to it, as <a href="https://agentskills.io">Agent Skills</a> over MCP. The skills are generated per account from what you select in the console, loaded progressively so they don&#39;t swamp the agent&#39;s context, and they reach clients that don&#39;t support MCP skills yet.</p>
+<h2 id="agents-don-t-write-secure-code-without-specific-guidance">Agents don&#39;t write secure code without specific guidance</h2>
+<p>This has been the theme of a lot of what we&#39;ve published. Benchmarks keep finding that <a href="https://hackernoon.com/secure-code-benchmark-finds-top-coding-agents-write-secure-code-only-25percent-of-the-time">coding agents write secure code only about 25% of the time</a>. I <a href="/research/mechquarry-hacked-in-two-hours/">built a game with LLMs in a weekend and internet scanners hacked it in two hours</a>. The same models are strong at <em>finding</em> vulnerabilities, which seems contradictory until you notice the difference: when you ask an agent to look for security problems, it looks for them. When you ask it to build a feature, it builds the feature.</p>
+<p>The agent usually has the general knowledge. Ask a frontier model what to do with a leaked AWS key and it&#39;ll give you a decent answer. What it lacks is <em>your</em> answer, which is the part an auditor cares about:</p>
+<ul>
+<li>Which secrets manager the replacement credential goes into</li>
+<li>Whether a security fix needs a ticket first, and in which tracker</li>
+<li>Whether vulnerability details can go in a public commit message before disclosure</li>
+<li>How many approvals a change to the auth code needs</li>
+<li>Whether every fix has to ship with a regression test</li>
+<li>How agent-written changes get attributed in history</li>
+</ul>
+<p>None of that is generic secure-coding advice. It&#39;s company policy, it differs between companies, and the agent can&#39;t infer it from the code. If it isn&#39;t written somewhere the agent reads, the agent will make a reasonable guess. A reasonable guess is how you end up with a hotfix that names the vulnerability in its commit subject three weeks before disclosure, or a leaked key that got deleted from the file but never rotated.</p>
+<h2 id="compliance-frameworks-weren-t-written-for-agentic-development">Compliance frameworks weren&#39;t written for agentic development</h2>
+<p>The frameworks aren&#39;t wrong. They&#39;re written around people. SOC 2&#39;s change management criterion (CC8.1) expects changes to be authorized, reviewed and approved. ISO 27001:2022 has controls for a secure development lifecycle (Annex A 8.25), secure coding (8.28) and change management (8.32). Both lean on <em>communicating</em> the policy to the people doing the work: SOC 2 through how the organization communicates responsibilities (CC2.2), ISO through awareness, education and training (A.6.3).</p>
+<p>That last part is where the model breaks. The controls that make sure engineers know what to do are onboarding, training and acknowledgment, and all three happen to a human, once, and then get relied on for a year. An agent doesn&#39;t go through onboarding. A new session doesn&#39;t carry forward what the last one learned. When the engineer hands most of the implementation to an agent, the person who took the training is now supervising something that didn&#39;t.</p>
+<p>In <a href="/research/agent-development-loops/">our post on agentic development loops</a> I argued that the first fix is writing your SDLC where the agent will look: your <code>AGENTS.md</code>. That still helps, and we do it. It stops scaling once you have more than a handful of repositories. Each repo gets its own copy, the copies drift, and the person who owns the policy (security, or whoever runs compliance) usually isn&#39;t the person who owns the repository. When the policy changes, someone has to go open a pull request in forty places.</p>
+<h2 id="why-skills-and-why-over-mcp">Why skills, and why over MCP</h2>
+<p>Skills are the right shape for policy. A skill is a short document with a name and a description that tells the agent <em>when</em> it applies, plus a body the agent only reads when it does. That&#39;s how a well-run engineering org treats policy anyway. You don&#39;t recite the leaked-secret runbook at the start of every task. You follow it when a secret leaks.</p>
+<p>Delivering them over MCP fixes the distribution problem. Any agent that uses ZeroQuarry already has an MCP connection to it, so the skills come over the same connection. There&#39;s one source, owned by whoever owns the policy, and it&#39;s current at the start of every session. Change a practice in the console and every connected agent gets the new version next session, in every repository, without anyone opening forty pull requests.</p>
+<p>ZeroQuarry implements the MCP skills extension (SEP-2640). Every skill is served as a resource under <code>skill://zeroquarry/&lt;skill-name&gt;/...</code>, clients enumerate the pack with <code>skills/list</code>, and read one with <code>skills/get</code>. The pack is per account, so your agents see your org&#39;s policy skills alongside the skills that teach them how to drive ZeroQuarry itself (running a security review, checking dependencies, testing a live target).</p>
+<h2 id="how-the-policy-skills-are-generated">How the policy skills are generated</h2>
+<p>In the console, an owner or admin picks the practices the organization follows. There are eleven today:</p>
+<div class="article-table-wrap"><table class="article-table"><thead><tr><th>Practice</th><th>What the agent is told</th></tr></thead><tbody>
+<tr><td>Issues &amp; PRs</td><td>Every security action item becomes a ticket and lands as a reviewed pull request</td></tr>
+<tr><td>Conventional Commits</td><td>Commits follow Conventional Commits 1.0.0 and trace fixes to findings</td></tr>
+<tr><td>Trunk-based development</td><td>Short-lived branches off main, small changes, flags for incomplete work</td></tr>
+<tr><td>Code review &amp; approvals</td><td>Human review before merge, owner review for sensitive paths, AI-written code disclosed</td></tr>
+<tr><td>Threat modeling</td><td>Changes that move a trust boundary get a short threat model before code is written</td></tr>
+<tr><td>Private security fixes</td><td>Vulnerability details stay need-to-know until disclosure</td></tr>
+<tr><td>Security regression tests</td><td>Every fix ships a test that fails on the vulnerable code and passes on the fix</td></tr>
+<tr><td>Leaked-secret response</td><td>Revoke first, then check for use, then purge, never just delete</td></tr>
+<tr><td>Dependency updates</td><td>How vulnerable bumps and update-bot PRs are triaged, tested and merged</td></tr>
+<tr><td>Releases &amp; backports</td><td>Security fixes reach every supported release line, with honest release notes</td></tr>
+<tr><td>CI/CD pipeline security</td><td>Pinned steps, least-privilege tokens, no secrets for untrusted code</td></tr>
+</tbody></table></div>
+<p>Alongside them there&#39;s a compliance framework (SOC 2 or ISO 27001) and a few facts about how you work: your ticket tracker, your secrets manager and your CI platform.</p>
+<p>Each practice is a reviewed template, and your selections fill its slots. If your secrets manager is HashiCorp Vault, the leaked-secret skill tells the agent the replacement credential lives in Vault. If you track work in GitHub Issues, the commit skill says <code>Refs: #123</code> and warns that a <code>Closes</code> footer will close the issue on merge, which a security ticket shouldn&#39;t do before the fix is verified. With Jira it uses <code>Refs: PROJ-123</code> footers instead, and tells the agent never to guess a key. The agent reads instructions written for your stack, not a generic checklist with blanks it has to fill in itself.</p>
+<p><img src="/assets/research/skills-over-mcp-render.svg" alt="How a policy skill is generated: a reviewed template and the console selections are rendered by substitution only, validated, and served to that account alone, with provenance recorded for every render." loading="lazy" decoding="async" /></p>
+<p>A few rules make this safe to point an agent at:</p>
+<ul>
+<li><strong>Substitution only.</strong> Templates have no conditionals or loops. A slot is an enum, and every value has its own reviewed paragraph. The same selections always render the same bytes.</li>
+<li><strong>Account data never becomes instructions.</strong> Nothing typed into a free-text field ends up in a skill. Every sentence an agent reads was written and reviewed by us, and your selections only choose between reviewed paragraphs. <a href="/research/ai-surface/">System prompts and skill files are executable</a>, so a policy channel that accepted arbitrary text would be a prompt-injection channel into every connected agent.</li>
+<li><strong>Validated before serving.</strong> Every render goes through the same SEP-2640 checks as the static pack. A skill that fails is excluded whole and flagged in pack health, never served half-broken.</li>
+<li><strong>Provenance on every render.</strong> We store the template, its version, the source digest, the slot values, who approved it and when. When an auditor asks what your agents were told in March, there&#39;s an answer.</li>
+<li><strong>Private to the account.</strong> The pack is composed per request and marked private, so no cache shares one organization&#39;s policy membership with another.</li>
+</ul>
+<h2 id="progressive-loading">Progressive loading</h2>
+<p>If you load everything up front, the agent pays for eleven policies in context on every task, including the ones where it&#39;s fixing a typo. If you load nothing up front, it only finds the policy if it thinks to go looking, and &quot;the agent didn&#39;t think to look&quot; is the original problem. So policy arrives in layers, each small enough to be always on or loaded only when the work calls for it.</p>
+<p><img src="/assets/research/skills-over-mcp-layers.svg" alt="How policy reaches the agent: the handshake and catalog are always on and small; skill bodies and supporting files load only when the work needs them. Native skills clients and fallback clients reach every layer." loading="lazy" decoding="async" /></p>
+<ol>
+<li><strong>The handshake.</strong> When the agent connects, the MCP server instructions name the org&#39;s policy skills and tell the agent to load them before proposing changes or acting on findings, <em>even if the user never mentions ZeroQuarry</em>. That last clause matters most. The developer asked for a bug fix, not a compliance review, and the agent still has to follow the commit policy.</li>
+<li><strong>The catalog.</strong> Every skill&#39;s name and description, and nothing else. The agent picks from these. We learned the descriptions need the words people actually use: none of our early ones said &quot;policy&quot;, &quot;process&quot;, or &quot;SDLC&quot;, so a question like &quot;is there an SDLC policy in place?&quot; matched nothing even when every practice was switched on. They do now.</li>
+<li><strong>The skill body.</strong> The rendered policy itself, loaded when it applies.</li>
+<li><strong>Supporting files.</strong> Rubrics and references, loaded one file at a time when the skill points at them.</li>
+</ol>
+<p>Progressive loading is a good default for <em>guidance</em>, but there&#39;s a catch: the agent decides when to load. That&#39;s fine for how to write a threat model. It isn&#39;t fine for an obligation like &quot;changes to the auth code need two approvals&quot;, which has to apply whether or not the agent thinks it&#39;s relevant. Obligations get a different form. Once an owner approves the org&#39;s policy, a short obligations index rides every session in the server instructions. It&#39;s capped at 1,500 characters and grouped by when each obligation applies (before commit, before merge, on a finding). It names the skills to load for detail and prints a digest of the exact policy version.</p>
+<p>Two more things keep the index honest. Every obligation says whether ZeroQuarry actually checks it. A review-count requirement is marked as checked when there&#39;s a recent check run over your merged pull requests, and anything we can&#39;t verify is marked <code>[advisory]</code> rather than presented as a control. When attribution is required, agents are told to add <code>Assisted-by</code> and <code>Policy-Digest</code> trailers, so you can later separate agent-written changes and see which version of the policy each one followed.</p>
+<p>We also record which skills and which index versions each account&#39;s sessions actually received, as a daily count. No request content and no user is stored. &quot;We published a policy&quot; and &quot;the agents loaded it&quot; are different claims, and only the second one tells you something.</p>
+<h2 id="clients-that-don-t-support-mcp-skills-yet">Clients that don&#39;t support MCP skills yet</h2>
+<p>The skills extension is new, and most MCP clients haven&#39;t implemented it. Some support it in preview, many don&#39;t at all, and plenty of teams run older versions. A policy that only reaches agents on the newest clients isn&#39;t much of a policy, so every layer above has a path for every client:</p>
+<ul>
+<li><strong>Native clients</strong> that declare the skills extension get <code>skills/list</code>, <code>skills/get</code> and <code>skill://</code> resources, and their handshake instructions name only those methods.</li>
+<li><strong>Clients that haven&#39;t declared it</strong> get two fallback tools instead: <code>list_skills</code> to see the catalog and <code>load_skill</code> to read a skill, with an optional <code>file</code> argument for supporting files. They&#39;re only advertised to clients that need them, so a native client doesn&#39;t see two ways to do the same thing.</li>
+<li><strong>Clients with tool search</strong> (which defer tool descriptions until the model goes looking) would hide the fallback tools&#39; text, so the tools are marked to stay loaded from the first turn. When an account serves policy skills, the <code>list_skills</code> description names them, so a question about process has words in context to match against.</li>
+<li><strong>Older clients</strong> that only speak the legacy initialize handshake get the same pointer phrased for the fallback tools, plus the obligations index.</li>
+<li><strong>An explicit command.</strong> The server exposes a <code>policy</code> prompt, which shows up in Claude Code as <code>/zeroquarry:policy</code>. One keystroke loads every policy skill the org serves, mid-task, on any client that dropped or truncated the instructions.</li>
+<li><strong>No connection at all.</strong> An agent opened in a repository without the ZeroQuarry connection configured gets nothing over MCP, so the console also generates a copy-ready block for the repo&#39;s instruction file. It names the policy skills and carries the obligations index, with the policy digest in a marker comment so you can tell when a repo&#39;s copy is out of date.</li>
+</ul>
+<p>A small example of this working: I had an agent put this post together. When it connected to ZeroQuarry, its handshake told it this org&#39;s policy is served as skills and to load them before making changes. Before committing anything, it loaded our Conventional Commits skill and wrote the commit to match. Nobody asked it to.</p>
+<h2 id="this-is-just-the-beginning">This is just the beginning</h2>
+<p>Eleven practices and two frameworks is where we&#39;re starting, not where we&#39;re stopping.</p>
+<ul>
+<li><strong>More SDLC practices.</strong> The practices are independent toggles, grouped so the picker scales, and each new practice is a reviewed template rather than an engineering project. More are coming.</li>
+<li><strong>Your own policies.</strong> Most organizations with SOC 2 or ISO 27001 already have a written secure development policy, a change management policy, an incident response plan. You&#39;ll be able to upload those, and ZeroQuarry will turn them into policy your agents follow. Consistent with everything above, an uploaded document won&#39;t be piped straight into agent instructions. It becomes typed, reviewable obligations and guidance that an owner approves before any agent sees it.</li>
+<li><strong>More frameworks.</strong> A framework is data: one reviewed file listing only the obligations that framework actually requires, each with the criterion it rests on. Adding another one doesn&#39;t need new code.</li>
+<li><strong>Project-level policy.</strong> Layers compose generic → framework → org → project, and the combination only tightens. A project can require two reviews where the org requires one, but it can&#39;t loosen anything the org requires. Serving project layers is next.</li>
+</ul>
+<h2 id="what-this-doesn-t-do">What this doesn&#39;t do</h2>
+<p>This doesn&#39;t make you compliant. The skills tell agents what your policy requires, the checks verify the parts we can verify, and the evidence goes to your auditor, but we don&#39;t certify anything and we don&#39;t claim agents never ignore instructions. They sometimes do. That&#39;s exactly why obligations name their checks, why anything unchecked says <code>[advisory]</code>, and why every change still goes through your own review and merge rules.</p>
+<p>What it does change is the audit question. &quot;How do you make sure engineers follow the SDLC?&quot; used to be answered with training records. When an agent writes a large share of the code, a better answer is: every agent is handed the current policy at the start of every session, we can show which version it received, and the commits say which version they followed.</p>
+<p>If you want your agents working from your policy instead of their best guess, <a href="https://console.zeroquarry.com/register?utm_source=zeroquarry&amp;utm_medium=research&amp;utm_campaign=skills-over-mcp">scan your first project for free</a>: 30 days, 1 private product, no credit card. <a href="/connect/">Connecting your agent</a> takes a couple of minutes. If you need more than a self-serve setup, <a href="https://zeroquarry.com/request-scan/?utm_source=zeroquarry&amp;utm_medium=research&amp;utm_campaign=skills-over-mcp">get in touch</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer buyer-footer">
+  <div class="container">
+    <div class="foot-grid buyer-foot-grid">
+      <div class="foot-col foot-brand">
+        <a href="/" class="brand" aria-label="ZeroQuarry home">
+          <img class="wordmark wm-dark" src="/assets/wordmark.png" alt="ZeroQuarry">
+      <img class="wordmark wm-light" src="/assets/wordmark-light.png" alt="ZeroQuarry">
+        </a>
+        <p>Independent security testing and evidence for product teams.</p>
+        <a class="foot-cta" href="https://console.zeroquarry.com/register">Start free trial <span aria-hidden="true">-&gt;</span></a>
+      </div>
+      <div class="foot-col legal">
+        <h5>Platform</h5>
+        <a href="/platform">Overview</a>
+        <a href="/platform/agents/">For agents</a>
+        <a href="/platform/security-testing/">Security testing</a>
+        <a href="/platform/adversarial-validation/">Adversarial validation</a>
+        <a href="/platform/continuous-security/">Continuous security</a>
+        <a href="/platform/security-operations/">Security operations</a>
+        <a href="/platform/remediation/">Remediation</a>
+        <a href="/platform/private-execution/">Private execution</a>
+        <a href="/platform/evidence-reporting/">Evidence and reporting</a>
+      </div>
+      <div class="foot-col legal">
+        <h5>Use cases</h5>
+        <a href="/open-source/">Open source maintainers</a>
+        <a href="/use-cases/startup-security/">Security for growing companies</a>
+        <a href="/use-cases/pr-security-review/">Pull request security review</a>
+        <a href="/use-cases/release-security-review/">Release security review</a>
+        <a href="/use-cases/binary-security-review/">Binary security review</a>
+        <a href="/use-cases/inbound-vulnerability-reports/">Inbound vulnerability reports</a>
+        <a href="/use-cases/customer-security-reviews/">Customer and audit evidence</a>
+        <a href="/use-cases/vulnerability-disclosure/">Vulnerability disclosure</a>
+      </div>
+      <div class="foot-col legal">
+        <h5>Company</h5>
+        <a href="/research/">Research</a>
+        <a href="/partners/">Security partners</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/about">About</a>
+        <a href="https://docs.zeroquarry.com">Documentation</a>
+        <a href="https://status.zeroquarry.com">Status</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>&copy; 2026 ZeroQuarry. All rights reserved.</div>
+      <div class="right">
+        <a href="https://www.linkedin.com/company/zeroquarry/">LinkedIn</a>
+        <a href="https://github.com/ZeroQuarry/">GitHub</a>
+        <span class="ok">ALL SYSTEMS OPERATIONAL</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var overlay = document.createElement('div');
+  overlay.className = 'lightbox-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-label', 'Enlarged diagram');
+  overlay.innerHTML = '<button class="lightbox-close" type="button">Close</button>' +
+    '<div class="lightbox-stage"><img alt="" /></div>';
+  var stageImg = overlay.querySelector('.lightbox-stage img');
+  document.querySelectorAll('.article-body img').forEach(function (img) {
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', function () {
+      stageImg.src = img.getAttribute('src');
+      stageImg.alt = img.alt || '';
+      overlay.classList.add('open');
+      document.documentElement.style.overflow = 'hidden';
+    });
+  });
+  function closeLightbox() {
+    overlay.classList.remove('open');
+    document.documentElement.style.overflow = '';
+  }
+  overlay.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeLightbox();
+  });
+  document.body.appendChild(overlay);
+})();
+</script>
+
+</body>
+</html>
