@@ -24,17 +24,17 @@ tags:
 
 **Watch the walkthrough:** [skills over MCP in ZeroQuarry](https://www.youtube.com/watch?v=_QJznt6nsKc) shows everything in this post running end to end: picking practices in the console, connecting an agent, and watching it load the policy before it touches a commit.
 
-Every SOC 2, ISO 27001, and similar program I've run and worked in had the same assumption underneath it: the person making a change knows the rules. They read the "secure development policy" during onboarding. They signed an acknowledgment, sat through the annual security awareness training, and when they didn't know something they asked someone. The auditor checks that the policy exists, that people were told about it, and, perhaps most importantly, their job is to audit that it's *actually* being followed. I've been part of organizations where that wasn't true *before* agentic development really ramped up, and in those situations, it often caused delays to the approval or renewal.
+Every SOC 2, ISO 27001, and similar program I've run and worked in had the assumption underneath it that the person making a code commit knows the rules. It assumes they read the "secure development policy" during onboarding then they signed an acknowledgment, that sat through the annual security awareness training, and when they didn't know something they asked someone. If you're reading this and you've worked for an org that asked you to do security/compliance training you've probably had some experience similar to this. When you go through a SOC 2 or similar audit, the auditor checks that the policy exists, that people were told about it, and, perhaps most importantly, their job is to audit that it's *actually* being followed. I've been part of organizations where that wasn't true *even before* agentic development really ramped up, and in those situations, it often caused delays to the approval or renewal.
 
-Now a growing share of those changes are written by an agent that has never read the company policy. Your agent doesn't sign anything or take whatever training you put up, and in many harnesses, it starts every session with no memory of the last one. It's fast and capable and it does what you ask but it just doesn't know what your company requires.
+Now a growing share of those code is written by agents that have never read the company policy. Of course, your agent doesn't sign anything or take whatever training you put up, and in many harnesses, it starts every session with no memory of the last one. It's fast and capable and it does what you ask, but it just doesn't know what your company requires. That's the gap we built this release for.
 
-That's the gap we built this release for. ZeroQuarry now serves your organization's SDLC and compliance policy to every agent connected to it, as [Agent Skills](https://agentskills.io) *over MCP*. The skills are generated *per account* from what you select in the ZeroQuarry console, loaded progressively so they don't swamp the agent's context, and they reach clients that don't support MCP skills yet.
+ZeroQuarry now serves your organization's SDLC and compliance policy to every agent connected to it, as [Agent Skills](https://agentskills.io) *over MCP*. The skills are generated *per account* from what you select in the ZeroQuarry console, loaded progressively so they don't swamp the agent's context, and they even work with clients that don't support MCP skills yet.
 
 ## Agents don't write secure code without specific guidance
 
-Benchmarks keep finding that [coding agents write secure code only about 25% of the time](https://hackernoon.com/secure-code-benchmark-finds-top-coding-agents-write-secure-code-only-25percent-of-the-time)... I [built a game with LLMs in a weekend and internet scanners hacked it in two hours](/research/mechquarry-hacked-in-two-hours/). The same models are strong at *finding* vulnerabilities, which seems contradictory until you notice the difference: when you ask an agent to look for security problems, it looks for them. When you ask it to build a feature, it builds the feature.
+Benchmarks keep finding that [coding agents write secure code only about 25% of the time](https://hackernoon.com/secure-code-benchmark-finds-top-coding-agents-write-secure-code-only-25percent-of-the-time). The same models are strong at *finding* vulnerabilities, which seems contradictory until you just consider they're following the prompts you give them: when you ask an agent to look for security problems, it looks for them and when you ask it to build a feature, it builds the feature. These aren't mutually exclusive, but they are separate tasks with separate prompts and sometimes separate models that are better/worse for each sub-task.
 
-Most of the time, agents basically are missing *your* answer to how to *you* build secure software, which is what an auditor cares about:
+Even when agents are doing some good secure development, they're basically missing *your* answer to how to *you* build secure software, which is what an auditor is going to typically audit:
 
 - Which secrets manager the replacement credential goes into
 - Whether a security fix needs a ticket first, and in which tracker
@@ -49,19 +49,19 @@ Nothing of the above is generic secure-coding advice: it's company policy, it di
 
 Let's be honest here: most compliance frameworks are outdated compared to the world we're living in now because they're largely written around people. SOC 2's change management criterion (CC8.1) expects changes to be authorized, reviewed and approved. ISO 27001:2022 has controls for a secure development lifecycle (Annex A 8.25), secure coding (8.28) and change management (8.32). Both lean heavily on *communicating* the policy to the people doing the work: SOC 2 through how the organization communicates responsibilities (CC2.2), ISO through awareness, education and training (A.6.3).  But this all breaks when the things doing the development are agents!  None of them are sitting through the onboarding/training tasks your engineers are!
 
-In [our post on agentic development loops](/research/agent-development-loops/) I argued that the first fix is writing your SDLC where the agent will look: your `AGENTS.md`. That still helps, and we do it. It stops scaling once you have more than a handful of repositories. Each repo gets its own copy, the copies drift, and the person who owns the policy (security, or whoever runs compliance) usually isn't the person who owns the repository. When the policy changes, someone has to go open a pull request in forty places.
+In [our post on agentic development loops](/research/agent-development-loops/) I argued that the first fix is writing your SDLC where the agent will look: your `AGENTS.md`. That still helps, but it stops scaling once you have more than a handful of repositories. That's because each repo gets its own copy, the copies drift, and the person who owns the compliance policy (security, or whoever runs compliance) usually isn't the person who owns the code repositories. So when the policies changes, someone has to go open a pull request in every repo if you want it to maintain consistency.
 
 ## Why skills, and why over MCP
 
-Skills are the right shape for policy. A skill is a short document with a name and a description that tells the agent *when* it applies, plus a body the agent only reads when it does. That's how a well-run engineering org treats policy anyway. You don't recite the leaked-secret runbook at the start of every task. You follow it when a secret leaks.
+Skills are the right shape for policy. If you haven't seen them, a skill is a short document that tells the agent *when* it applies, plus a body the agent only reads when it does. That's basically how a well-run engineering org treats policy anyway. That is, you don't recite the leaked-secret runbook at the start of every task, you follow it when a secret leaks.
 
-Delivering them over MCP fixes the distribution problem. Any agent that uses ZeroQuarry already has an MCP connection to it, so the skills come over the same connection. There's one source, owned by whoever owns the policy, and it's current at the start of every session. Change a practice in the console and every connected agent gets the new version next session, in every repository, without anyone opening forty pull requests.
+Delivering skills over MCP fixes the distribution problem. Any agent that uses ZeroQuarry already has an MCP connection to it, so the skills come over the same connection. There's one source, owned by whoever owns the policy, and it's current at the start of every session. Change a practice in the console and every connected agent gets the new version next session, in every repository, without anyone opening 40 pull requests.
 
 ZeroQuarry implements the MCP skills extension (SEP-2640). Every skill is served as a resource under `skill://zeroquarry/<skill-name>/...`, clients enumerate the pack with `skills/list`, and read one with `skills/get`. The pack is per account, so your agents see your org's policy skills alongside the skills that teach them how to drive ZeroQuarry itself (running a security review, checking dependencies, testing a live target).
 
 ## How the policy skills are generated
 
-In the console, an owner or admin picks the practices the organization follows. There are eleven today:
+In the console, an owner or admin picks the practices the organization follows. There are 11 at the time of this writing:
 
 | Practice | What the agent is told |
 |---|---|
@@ -108,7 +108,7 @@ We also record which skills and which index versions each account's sessions act
 
 ## Clients that don't support MCP skills yet
 
-The skills extension is new at the time of this writing, and many MCP clients haven't implemented it. Some support it in preview, many don't at all, and plenty of teams run older versions. So we've built a way to deliver these skills no matter what version/harness you're running:
+The skills extension is new at the time of this writing, and many MCP clients haven't implemented it. Some support it in preview, many don't at all, and plenty of teams run older versions of harnesses. So we've built a way to deliver these skills no matter what version/harness you're running:
 
 - **Native clients** that declare the skills extension get `skills/list`, `skills/get` and `skill://` resources, and their handshake instructions name only those methods.
 - **Clients that haven't declared it** get two fallback tools instead: `list_skills` to see the catalog and `load_skill` to read a skill, with an optional `file` argument for supporting files. They're only advertised to clients that need them, so a native client doesn't see two ways to do the same thing.
