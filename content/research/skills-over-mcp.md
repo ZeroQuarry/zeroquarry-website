@@ -22,7 +22,7 @@ tags:
   - agentic-development
 ---
 
-**Watch the walkthrough:** [skills over MCP in ZeroQuarry](VIDEO_URL) shows everything in this post running end to end: picking practices in the console, connecting an agent, and watching it load the policy before it touches a commit.
+**Watch the walkthrough:** [skills over MCP in ZeroQuarry](https://www.youtube.com/watch?v=_QJznt6nsKc) shows everything in this post running end to end: picking practices in the console, connecting an agent, and watching it load the policy before it touches a commit.
 
 Every SOC 2 and ISO 27001 program I've run had the same assumption underneath it: the person making a change knows the rules. They read the secure development policy during onboarding. They signed an acknowledgment, sat through the annual security awareness training, and when they didn't know something they asked someone. The auditor checks that the policy exists, that people were told about it, and that the changes going out show it being followed.
 
