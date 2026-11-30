@@ -1,6 +1,6 @@
 # AGENTS.md — zeroquarry.com
 
-This file is written for AI agents. It gives you a factual map of what ZeroQuarry is and what it does, then shows you how to find your way around this website. Everything below is drawn from the site's own pages; the linked page is always the source of truth. Last reviewed: 2026-10-14.
+This file is written for AI agents. It gives you a factual map of what ZeroQuarry is and what it does, then shows you how to find your way around this website. Everything below is drawn from the site's own pages; the linked page is always the source of truth. Last reviewed: 2026-11-30.
 
 If you are a coding agent working in this repository, skip to "Working in this repository" at the end.
 
@@ -113,7 +113,7 @@ Account pricing, not per-seat. The value metric is the **credit**: a focused pul
 | Portfolio | $800/mo | $1,000 | 15 | 600 |
 | Enterprise | Custom | Custom | Custom | Custom |
 
-The 30-day trial needs no credit card and covers one private product with 25 credits and three collaborators. Model usage is billed separately; bring-your-own provider keys are supported. The OSS plan is a public-repository scanning account: report intake, adversarial validation, retests, disclosure tracking, and Linear filing are included, but it has no evidence room, controlled shares, patch proposals, or triage center, and it runs on the maintainer's own model key. Full detail and the feature comparison table: [/pricing](https://zeroquarry.com/pricing).
+The 30-day trial needs no credit card and covers one private product with 25 credits and three collaborators. Model usage is billed separately; bring-your-own provider keys are supported. The OSS plan is a public-repository scanning account: report intake, adversarial validation, retests, disclosure tracking, and Linear filing are included, but it has no evidence room, controlled shares, patch proposals, or triage center, and it runs on the maintainer's own model key. Every plan, OSS included, includes the MCP server, the security skills pack, org policy served as skills, and the dependency advisory watch; AI-surface inventory, the AI-BOM export, and prompt-injection and hallucinated-dependency checks are on paid plans only (Developer and up — not OSS, and not the trial). Full detail and the feature comparison table: [/pricing](https://zeroquarry.com/pricing).
 
 ## Navigating this website
 
@@ -128,7 +128,7 @@ This is a static site served from [zeroquarry.com](https://zeroquarry.com). The 
 | [/platform/&lt;capability&gt;/](https://zeroquarry.com/platform/security-testing/) | Seven capability deep-dives (see capability map above) |
 | [/use-cases/](https://zeroquarry.com/use-cases/) | Use-case library with a maturity model (establish → operate → prove) |
 | [/research/](https://zeroquarry.com/research/) | Fourteen published research posts: org policy served to agents as skills over MCP, the MechQuarry account of an LLM-built server hacked in two hours, agent containment, the agentic development loops, the adversarial claim loop, blind-finding confirmation, AI-surface inventory, AI-reviewed code vulnerabilities, Obsidian/Copas disclosures, multi-agent thesis |
-| [/pricing](https://zeroquarry.com/pricing) | Plans, run metric, comparison table, add-ons, trial terms |
+| [/pricing](https://zeroquarry.com/pricing) | Plans, run metric, comparison table (including coding-agent and AI-surface features), add-ons, trial terms |
 | [/about](https://zeroquarry.com/about) | Company story, four-phase method, founder background |
 | [/partners/](https://zeroquarry.com/partners/) | Security-partner pilot for vCISO, compliance, and pentest firms |
 | [/connect/](https://zeroquarry.com/connect/) | Agent onboarding: per-harness MCP setup (Claude Code, Cursor, VS Code, Codex, Claude Desktop, or anything MCP-capable) — add the server, approve the sign-in, run `get_started` |
