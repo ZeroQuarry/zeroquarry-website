@@ -79,6 +79,7 @@ Makes security work provable when a customer, buyer, or auditor asks.
 The agentic-development surface: security for teams whose coding agents write a large share of the product.
 - An MCP server agents use to start, monitor, and read scans as tools.
 - A security skills pack served over MCP (SEP-2640) and published in the public docs, so agents learn how to run the right scan and interpret it.
+- Org policy as skills: an owner or admin picks SDLC practices in the console (11 today, such as security regression tests, private security fixes, and leaked-secret response) plus a SOC 2 or ISO 27001 mapping; every connected agent loads the rendered policy at session start, with fallback tools and a `/zeroquarry:policy` prompt for clients without MCP skills support. Each approved version is stored with its digest and approver. Not plan-gated today. It tells agents the policy; it does not make anyone compliant. Detail: [/research/skills-over-mcp/](https://zeroquarry.com/research/skills-over-mcp/).
 - AI-surface inventory in code scans: agent frameworks, LLM SDKs, MCP client/server configs, embedded system prompts, tool registrations and permissions, plus hygiene leads like auto-approve flags and agent-reachable secrets.
 - Prompt-injection surface rules: untrusted content reaching prompts, and model output reaching exec/shell/SQL/HTML sinks.
 - Hallucinated-dependency (slopsquatting) detection: imports that do not resolve in the authoritative registry become investigated leads.
@@ -123,7 +124,7 @@ This is a static site served from [zeroquarry.com](https://zeroquarry.com). The 
 
 | URL | What it covers |
 |---|---|
-| [/](https://zeroquarry.com/) | Positioning, the detect-contest-prove-patch loop, capability and "moments" grids |
+| [/](https://zeroquarry.com/) | Positioning for small teams shipping with AI coding agents: pentest-style testing, policy for agents, adversarial validation, links out to other segments |
 | [/platform](https://zeroquarry.com/platform) | Platform overview: all seven capabilities and the operating loop |
 | [/platform/&lt;capability&gt;/](https://zeroquarry.com/platform/security-testing/) | Seven capability deep-dives (see capability map above) |
 | [/use-cases/](https://zeroquarry.com/use-cases/) | Use-case library with a maturity model (establish → operate → prove) |
@@ -131,7 +132,7 @@ This is a static site served from [zeroquarry.com](https://zeroquarry.com). The 
 | [/pricing](https://zeroquarry.com/pricing) | Plans, run metric, comparison table, add-ons, trial terms |
 | [/about](https://zeroquarry.com/about) | Company story, four-phase method, founder background |
 | [/partners/](https://zeroquarry.com/partners/) | Security-partner pilot for vCISO, compliance, and pentest firms |
-| [/connect/](https://zeroquarry.com/connect/) | Agent onboarding: per-harness MCP setup (Claude Code, Cursor, VS Code, Codex, Claude Desktop, or anything MCP-capable) — add the server, approve the sign-in, run `get_started` |
+| [/connect/](https://zeroquarry.com/connect/) | Agent onboarding: per-harness MCP setup (Claude Code, Cursor, VS Code, Codex, Claude Desktop, or anything MCP-capable) — add the server, approve the sign-in, run `get_started`, optionally load the team's policy skills |
 | [/request-scan/](https://zeroquarry.com/request-scan/) | "Talk to us" — request a working session on a real security decision |
 | [/privacy](https://zeroquarry.com/privacy), [/terms](https://zeroquarry.com/terms) | Legal |
 

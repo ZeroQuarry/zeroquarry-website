@@ -1307,7 +1307,7 @@ function homePage() {
     name: "ZeroQuarry",
     applicationCategory: "SecurityApplication",
     operatingSystem: "Web",
-    description: "AI security operations for application security testing, vulnerability validation, remediation, retesting, and evidence reporting.",
+    description: "Security testing for teams shipping with AI coding agents: code and live app testing with reproduced findings, security policy for coding agents, fixes as pull requests, and retests.",
     url: `${siteUrl}/platform`,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD", category: "free trial" },
   }, {
@@ -1319,27 +1319,17 @@ function homePage() {
     sameAs: ["https://www.linkedin.com/company/zeroquarry/", "https://github.com/ZeroQuarry/"],
   }];
 
-  const homeStages = {
-    "security-testing": "Assess",
-    "continuous-security": "Trigger",
-    "adversarial-validation": "Validate",
-    "security-operations": "Decide",
-    "remediation": "Remediate & retest",
-    "private-execution": "Run privately",
-    "evidence-reporting": "Prove",
-  };
-
   const body = `<main class="marketing-main">
   <section class="buyer-hero">
     <div class="container buyer-hero-grid">
       <div>
-        <div class="buyer-kicker">Independent security testing for software products</div>
-        <h1 class="buyer-title">Security testing that tells you which findings are real.</h1>
-        <p class="buyer-lede">ZeroQuarry tests your product continuously, then tries to disprove every finding before it reaches you. What survives arrives with a reproduction and a suggested fix.</p>
-        <div class="buyer-actions"><a class="btn btn-primary" href="${signupUrls.general}">Start free trial <span class="arr">-&gt;</span></a><a class="btn btn-ghost" href="/platform">Explore the platform</a></div>
+        <div class="buyer-kicker">For small teams without a security hire</div>
+        <h1 class="buyer-title">Security testing for teams shipping with AI agents.</h1>
+        <p class="buyer-lede">ZeroQuarry tests your code and your running app the way a pentester would and reports only what it can reproduce. It also gives your coding agents your security policy, opens fixes as pull requests, and keeps the history customers and auditors ask for.</p>
+        <div class="buyer-actions"><a class="btn btn-primary" href="${signupUrls.general}">Start free trial <span class="arr">-&gt;</span></a><a class="btn btn-ghost" href="/connect/">Connect your agent</a></div>
         <div class="buyer-proofline"><span>30-day trial</span><span>No credit card</span><span>1 private product</span></div>
       </div>
-      <div class="finding-panel" aria-label="Illustrative vulnerability disclosure flow, from detection to approved patch">
+      <div class="finding-panel" aria-label="Illustrative example: one finding from detection to a merged, retested fix">
         <div class="fp-head"><b>case://ZQC-281</b><span class="fp-live"><span class="fp-live-dot"></span>illustrative</span></div>
         <div class="fp-log" id="zq-disclosure-log">
           <div class="fp-line red fp-in"><span class="ts">14:02:04</span><span class="who">Researcher</span><span class="msg">[ZQC-281] Candidate: invoice update may skip the tenant ownership check</span></div>
@@ -1353,56 +1343,60 @@ function homePage() {
           <div class="fp-line red"><span class="ts">14:04:02</span><span class="who">Researcher</span><span class="msg">[ZQC-281] Retest: validate forged JWTs don't reach update handler</span></div>
           <div class="fp-line sys"><span class="ts">14:04:18</span><span class="who">System</span><span class="msg">[ZQC-281] Evidence report: draft evidence of remediation</span></div>
         </div>
-        <div class="fp-foot"><span>DETECT · CONTEST · PROVE · PATCH</span><span id="zq-disclosure-status">REVIEW IN PROGRESS</span></div>
+        <div class="fp-foot"><span>FIND · CHALLENGE · FIX · RETEST</span><span id="zq-disclosure-status">REVIEW IN PROGRESS</span></div>
       </div>
     </div>
   </section>
 
   <div class="trust-strip" aria-label="Who builds ZeroQuarry">
     <div class="container trust-inner">
-      <span><b>15 years of vulnerability triage</b> at Elastic, Kong, and Vectara</span><span class="sep">/</span>
-      <span><b>Published coordinated RCE research</b></span><span class="sep">/</span>
-      <span><b>SOC 2 programs run end-to-end</b> at four companies</span><span class="sep">/</span>
-      <span><b>Retest-verified</b> remediation</span>
+      <span><a href="/about"><b>15 years triaging vulnerability reports</b> at Elastic, Kong, and Vectara</a></span><span class="sep">/</span>
+      <span><b>Published RCE research:</b> <a href="/research/obsidian-tasks-rce/">Obsidian Tasks</a>, <a href="/research/excalidraw-vulnerabilities/">Excalidraw</a></span><span class="sep">/</span>
+      <span><b>SOC 2 programs run end-to-end</b> at four companies</span>
     </div>
   </div>
 
   <section class="buyer-section soft">
     <div class="container">
-      <div class="buyer-section-head"><div><div class="section-label">You've lived it</div><h2>The moments when security lands on your desk.</h2></div><p class="section-intro">Six situations every software team knows. Each one maps to a ZeroQuarry workflow with an owner and an outcome.</p></div>
+      <div class="buyer-section-head"><div><div class="section-label">Where it helps</div><h2>When security lands on a team with no security person.</h2></div><p class="section-intro">Most small teams find out they need security work because someone else asks: a customer, an auditor, or the person who just found a hole. These are the usual starting points.</p></div>
       <div class="moment-grid">
-        ${[["Open-source report queue", "A scanner files a confident CVE request. You have an afternoon to work out whether it is real.", "/open-source/"], ["Enterprise deal", "A buyer's security team wants current test evidence and your finding history by Friday.", "/use-cases/customer-security-reviews/"], ["Risky release", "One change touches tenant isolation, billing, uploads, and webhooks. It ships Thursday.", "/use-cases/release-security-review/"], ["Researcher report", "An external claim lands in your inbox. Someone has to scope it, reproduce it, and answer.", "/use-cases/inbound-vulnerability-reports/"], ["Fast-moving codebase", "Review has to keep pace with the pull requests without becoming a gate people route around.", "/use-cases/pr-security-review/"], ["Lean security team", "You need real coverage across your products before the first AppSec hire lands.", "/use-cases/startup-security/"]].map(([title, text, href], index) => `<a class="moment-card" href="${href}"><div class="card-code">0${index + 1}</div><h3>${title}</h3><p>${text}</p><span class="card-link">See the workflow <span aria-hidden="true">-&gt;</span></span></a>`).join("\n")}
+        <a class="moment-card" href="/use-cases/customer-security-reviews/"><div class="card-code">Customer review</div><h3>A customer wants a pentest before they sign.</h3><p>ZeroQuarry tests your source code and your running app inside the hosts and logins you authorize, then exports a penetration-test style report: each finding, its fix, and the retest. Live app testing starts on the Coverage plan.</p><span class="card-link">Answering customer reviews <span aria-hidden="true">-&gt;</span></span></a>
+        <a class="moment-card" href="/platform/agents/"><div class="card-code">Agent-written code</div><h3>Half your code was written by an agent.</h3><p>Connect Claude Code, Cursor, Codex, or any MCP client. Your agent can run a scan, read what ZeroQuarry found, and open the fix. Scans also look for mistakes agents make, like imports of packages that don't exist and model output that reaches a shell.</p><span class="card-link">Security for your agents <span aria-hidden="true">-&gt;</span></span></a>
+        <a class="moment-card" href="#agent-policy"><div class="card-code">SOC 2 or ISO 27001</div><h3>You're starting your first audit.</h3><p>Auditors check that the people changing your code follow your secure development policy. ZeroQuarry hands that policy to your coding agents too, and keeps the reason behind every finding you fixed, accepted, or dismissed. It won't make you compliant. It gives you something real to show.</p><span class="card-link">How agents get your policy <span aria-hidden="true">-&gt;</span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="buyer-section" id="agent-policy">
+    <div class="container split-proof">
+      <div class="proof-copy"><div class="section-label">Policy for your agents</div><h2>Your agents never took the security training.</h2><p>SOC 2 and ISO 27001 assume whoever makes a change has read your secure development policy. Your coding agent hasn't. Pick the practices your team follows in the ZeroQuarry console, and every connected agent loads them at the start of each session, written for your ticket tracker, secrets manager, and CI.</p><div class="proof-list"><div><span>01</span><p>Eleven practices to choose from today, such as security regression tests, private security fixes, and leaked-secret response, alongside a SOC 2 or ISO 27001 mapping.</p></div><div><span>02</span><p>Change a practice once in the console, and every agent picks up the new version in its next session, in every repository.</p></div><div><span>03</span><p>Each version of the policy is kept with who approved it, so when an auditor asks what your agents were told in March, you can show them.</p></div></div><a class="card-link" href="/research/skills-over-mcp/">How policy reaches your agents <span aria-hidden="true">-&gt;</span></a> <a class="card-link" href="https://www.youtube.com/watch?v=_QJznt6nsKc">Watch the walkthrough <span aria-hidden="true">-&gt;</span></a></div>
+      <div class="agent-chat" role="img" aria-label="Illustrative example: a developer asks their agent to fix a finding, the agent loads the company's security policy from ZeroQuarry, and follows it">
+        <div class="chat-msg user"><span class="chat-who">you</span><p>Fix the SQL injection ZeroQuarry found in invoice search.</p></div>
+        <div class="chat-tool"><span aria-hidden="true">-&gt;</span> mcp &middot; zeroquarry &middot; load your team's policy</div>
+        <div class="chat-msg agent"><span class="chat-who">agent</span><p>Following your team's policy for this fix:</p><ul><li><b>Ticket first</b>: opened SEC-212 in Jira before touching code.</li><li><b>Regression test</b>: added one that fails on the old query and passes on the fix.</li><li><b>Private fix</b>: the commit message says what changed, not how to exploit it.</li></ul><p>The PR needs one more approval because it touches the auth path.</p></div>
       </div>
     </div>
   </section>
 
   <section class="buyer-section soft">
-    <div class="container">
-      <div class="buyer-section-head"><div><div class="section-label">Platform</div><h2>Seven capabilities. One loop.</h2></div><p class="section-intro">Each one is a step in the same workflow, and every step writes to the same record. Start with whichever one is causing the most trouble.</p></div>
-      <div class="capability-grid">
-        ${platformPages.map((page, index) => `<a class="capability-card${page.slug === "adversarial-validation" ? " capability-card--lead" : page.slug === "evidence-reporting" ? " capability-card--wide" : ""}" href="/platform/${page.slug}/"><div class="card-code">0${index + 1} / ${homeStages[page.slug] || "Platform"}</div><h3>${escapeHtml(page.eyebrow)}</h3><p>${escapeHtml(page.description)}</p><span class="card-link">Explore capability <span aria-hidden="true">-&gt;</span></span></a>`).join("\n")}
-      </div>
-    </div>
-  </section>
-
-  <section class="buyer-section">
     <div class="container split-proof split-proof--stack">
-      <div class="proof-copy"><div class="section-label">Adversarial review</div><h2>Finding something is easy. Proving it is the hard part.</h2><p>Automated scanners are fast and confident, and often wrong. ZeroQuarry runs a second pass that tries to break each finding, the way a vendor's security team would. If a finding cannot be reproduced, it is dropped rather than handed to your engineers.</p><div class="proof-list"><div><span>01</span><p>A finding can be serious and still be wrong. We score severity and confidence separately, and show you the evidence for both.</p></div><div><span>02</span><p>When you dismiss a finding, the reason stays attached. Six months later, an auditor can see why.</p></div><div><span>03</span><p>Fixes arrive as pull requests under your own review, CI, and merge rules. Nothing merges itself.</p></div></div><a class="card-link" href="/platform/adversarial-validation/">How adversarial validation works <span aria-hidden="true">-&gt;</span></a></div>
-      <figure class="product-frame"><img src="/assets/product/finding-detail.png" alt="ZeroQuarry finding with evidence, review state, and decision controls" width="1440" height="1000" loading="lazy"></figure>
+      <div class="proof-copy"><div class="section-label">Why trust the findings</div><h2>Every finding has to survive someone trying to disprove it.</h2><p>Scanners are fast and confident, and often wrong. ZeroQuarry has a second agent argue against each finding the way a vendor's security team would. A finding reaches your engineers only with a reproduction. The rest are dropped, and the reasoning is kept.</p><div class="proof-list"><div><span>01</span><p>A finding can be serious and still be wrong, so severity and confidence are scored separately.</p></div><div><span>02</span><p>Fixes arrive as pull requests under your own review, CI, and merge rules. Nothing merges itself.</p></div></div><a class="card-link" href="/platform/adversarial-validation/">How the challenge works <span aria-hidden="true">-&gt;</span></a></div>
+      <figure class="product-frame"><img src="/assets/product/finding-detail.png" alt="ZeroQuarry finding with its reproduction, review state, and decision controls" width="1440" height="1000" loading="lazy"></figure>
     </div>
   </section>
 
   <section class="buyer-section">
-    <div class="container split-proof">
-      <div class="proof-copy"><div class="section-label">Who builds it</div><h2>Built where real vulnerability reports land.</h2><p>ZeroQuarry is built by someone who spent fifteen years deciding what to do with vulnerability reports, including which ones earned a CVE, and who ran SOC 2 audits and published coordinated RCE research. The product comes out of that work rather than a scanner's rule set.</p><div class="proof-list"><div><span>RCE</span><p>Published coordinated research on exploitable plugin and extension ecosystems.</p></div><div><span>15Y</span><p>Security leadership and vulnerability triage at Elastic, Kong, and Vectara.</p></div><div><span>LOOP</span><p>What we learn from published research goes back into the product.</p></div></div><a class="card-link" href="/research/">Read ZeroQuarry research <span aria-hidden="true">-&gt;</span></a></div>
-      <div class="hero-system"><div class="system-head"><span>research://evidence</span><span class="system-status">coordinated</span></div><div class="loop-map"><div class="loop-node wide"><span>CLAIM</span><strong>Opening untrusted Markdown reaches executable behavior</strong><p>Trace the plugin path, prove reachability, and identify the affected configuration.</p></div><div class="loop-node"><span>CHALLENGE</span><strong>Is execution actually reachable?</strong><p>Test default state, permissions, versions, and realistic user action.</p></div><div class="loop-node"><span>OUTCOME</span><strong>Fix, disclose, publish</strong><p>Coordinate the maintainer response before turning the finding into public research.</p></div></div><div class="system-foot"><span class="pulse-dot"></span><span>public writeups follow responsible disclosure</span></div></div>
+    <div class="container">
+      <div class="buyer-section-head"><div><div class="section-label">Bigger than a small team?</div><h2>Security teams and open-source maintainers use it too.</h2></div><p class="section-intro">ZeroQuarry also reviews pull requests in CI, triages researcher reports sent to your security inbox, reviews the binaries you ship, and runs scans inside your own network. Maintainers of public projects get a free plan.</p></div>
+      <div class="buyer-actions"><a class="card-link" href="/platform">See the whole platform <span aria-hidden="true">-&gt;</span></a> <a class="card-link" href="/open-source/">Free plan for open source <span aria-hidden="true">-&gt;</span></a> <a class="card-link" href="/partners/">For security and compliance firms <span aria-hidden="true">-&gt;</span></a></div>
     </div>
   </section>
-  ${renderCta("See what ZeroQuarry finds on your product.", "Run the 30-day trial on one private product: real assessments, challenged findings, verified fixes, no card required.", signupUrls.general, "Start free trial") }
+  ${renderCta("Run it on your product this week.", "30 days on one private product: real tests, findings that come with proof, and fixes as pull requests. No card required.", signupUrls.general, "Start free trial") }
   </main>`;
 
-  return layout({ title: "Continuous security testing that proves every finding | ZeroQuarry", description: "ZeroQuarry tests your product continuously, challenges every finding with adversarial review, opens the fix as a pull request, and keeps the evidence. Findings that do not survive review never reach your team.", canonical: `${siteUrl}/`, active: "home", body, schemas });
+  return layout({ title: "Security testing for teams shipping with AI agents | ZeroQuarry", description: "ZeroQuarry tests your code and running app the way a pentester would, reports only what it can reproduce, gives your coding agents your security policy, and opens fixes as pull requests. 30-day trial, no card.", canonical: `${siteUrl}/`, active: "home", body, schemas });
 }
+
 
 function securityPartnerPage() {
   const body = `<main class="marketing-main">
