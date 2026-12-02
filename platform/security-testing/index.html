@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>AI Security Testing for Source Code, Binaries, and Live Applications | ZeroQuarry</title>
-<meta name="description" content="ZeroQuarry scans for vulnerabilities across code, binary builds, and live deployments, and follows every finding from source to production." />
+<meta name="description" content="Find vulnerabilities in your source code, the builds you ship, and your running app, with proof attached to each finding." />
 <link rel="canonical" href="https://zeroquarry.com/platform/security-testing/" />
 <meta property="og:title" content="AI Security Testing for Source Code, Binaries, and Live Applications | ZeroQuarry" />
-<meta property="og:description" content="ZeroQuarry scans for vulnerabilities across code, binary builds, and live deployments, and follows every finding from source to production." />
+<meta property="og:description" content="Find vulnerabilities in your source code, the builds you ship, and your running app, with proof attached to each finding." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://zeroquarry.com/platform/security-testing/" />
 <meta property="og:image" content="https://zeroquarry.com/assets/og-zeroquarry.png" />
@@ -26,7 +26,7 @@
 <script src="/cookie-consent.js" data-analytics-id="G-ZRT44MWJT1" data-oai-pixel-id="WqjLdm3BmjRHhvcd6Nnh1E" defer></script>
 <script src="/index.js?v=20261119-proof" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ZeroQuarry","item":"https://zeroquarry.com/"},{"@type":"ListItem","position":2,"name":"Platform","item":"https://zeroquarry.com/platform"},{"@type":"ListItem","position":3,"name":"AI security testing","item":"https://zeroquarry.com/platform/security-testing/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is ZeroQuarry a SAST or DAST scanner?","acceptedAnswer":{"@type":"Answer","text":"ZeroQuarry can do the things traditional SAST and DAST scanners do (scanning for vulnerabilities in code, your APIs, and websites) but can do much more. Its advanced team of AI agents can tie these different scan targets together and understand how they're built and where vulnerabilities may surface between each layer."}},{"@type":"Question","name":"Can it test private repositories?","acceptedAnswer":{"@type":"Answer","text":"Yes. Accounts can configure scoped HTTPS or SSH Git credentials, and CI workflows can reference the saved credential without placing it in the scan payload."}},{"@type":"Question","name":"Can ZeroQuarry test production?","acceptedAnswer":{"@type":"Answer","text":"Yes. ZeroQuarry can perform a penetration test on your production APIs, websites, and apps. Read more about how we keep agents contained in our agent containment post."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is ZeroQuarry a SAST or DAST scanner?","acceptedAnswer":{"@type":"Answer","text":"It covers what SAST and DAST scanners cover: your code, your APIs, and your web app. The difference is that its agents connect the layers, so an issue in the source can be followed through the build to the running app, and each finding comes with a reproduction instead of a pattern match."}},{"@type":"Question","name":"Can it test private repositories?","acceptedAnswer":{"@type":"Answer","text":"Yes. Accounts can configure scoped HTTPS or SSH Git credentials, and CI workflows can reference the saved credential without placing it in the scan payload."}},{"@type":"Question","name":"Can ZeroQuarry test production?","acceptedAnswer":{"@type":"Answer","text":"Yes. ZeroQuarry can perform a penetration test on your production APIs, websites, and apps. Read more about how we keep agents contained in our agent containment post."}}]}</script>
 </head>
 <body>
 <div class="bg-flair" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow-red"></div></div>
@@ -44,7 +44,7 @@
           <div class="nav-mega-intro">
             <span class="nav-overline">Platform</span>
             <strong>What ZeroQuarry does</strong>
-            <p>Finds security problems in your product and keeps the record of what happened to each one.</p>
+            <p>Tests your product, drops the findings that do not hold up, and gets the rest fixed.</p>
             <a href="/platform">Platform overview <span aria-hidden="true">-&gt;</span></a>
           </div>
           <div class="nav-mega-links">
@@ -55,7 +55,7 @@
             <a href="/platform/security-operations/"><strong>Security operations</strong><span>Track each finding from intake to audit</span></a>
             <a href="/platform/remediation/"><strong>Remediation</strong><span>Turn findings into reviewed fixes</span></a>
             <a href="/platform/private-execution/"><strong>Private execution</strong><span>Run scans inside your own network</span></a>
-            <a href="/platform/evidence-reporting/"><strong>Evidence and reporting</strong><span>Give customers and auditors the evidence</span></a>
+            <a href="/platform/evidence-reporting/"><strong>Evidence and reporting</strong><span>Reports for customers and auditors</span></a>
           </div>
         </div>
       </details>
@@ -113,7 +113,7 @@
         <div>
           <div class="buyer-kicker">AI security testing</div>
           <h1 class="buyer-title detail-title">Test source, artifacts, and live behavior as <em>one product.</em></h1>
-          <p class="buyer-lede">ZeroQuarry&#39;s AI agents test your code, binary builds, and live deployments, and follow every vulnerability from source to production.</p>
+          <p class="buyer-lede">ZeroQuarry&#39;s agents review your code, the build your customers download, and the running app, then tell you which issues an attacker could actually reach.</p>
           <div class="buyer-actions">
             <a class="btn btn-primary" href="https://console.zeroquarry.com/register">Start free trial <span class="arr">-&gt;</span></a>
             <a class="btn btn-ghost" href="https://docs.zeroquarry.com">Read the documentation</a>
@@ -121,7 +121,7 @@
           <div class="buyer-proofline"><span>Source repositories</span><span>Binary artifacts</span><span>Live targets</span></div>
         </div>
         <div class="motion-system motion-security-testing" role="img" aria-label="Animated assessment of source code, a release binary, and a live application producing a finding and proof">
-    <div class="motion-head"><span>assessment://surface-map</span><span class="motion-live">processing</span></div>
+    <div class="motion-head"><span>Example: one finding across three surfaces</span><span class="motion-live">illustrative</span></div>
     <div class="motion-canvas">
       <div class="motion-grid" aria-hidden="true"></div><div class="motion-scanline" aria-hidden="true"></div>
       
@@ -131,7 +131,7 @@
       <div class="motion-rail rail-out" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="motion-column motion-outputs"><div class="motion-node" style="--node-delay:0s"><span>FINDING</span><strong>cross-tenant read</strong></div><div class="motion-node" style="--node-delay:1.15s"><span>PROOF</span><strong>request replay</strong></div><div class="motion-node" style="--node-delay:2.3s"><span>SCOPE</span><strong>product / release 42</strong></div></div>
     </div>
-    <div class="motion-foot"><span class="pulse-dot"></span><span>ZeroQuarry scans for vulnerabilities across all of the work you do</span></div>
+    <div class="motion-foot"><span class="pulse-dot"></span><span>the same issue, traced from source to the live app</span></div>
   </div>
       </div>
     </div>
@@ -186,7 +186,7 @@
 
   <section class="buyer-section">
     <div class="container">
-      <div class="buyer-section-head"><div><div class="section-label">How you use it</div><h2>Scope, investigate, validate, act</h2></div><p class="section-intro">Source, binary, and live testing follow the same four steps, and every step writes to the same project history.</p></div>
+      <div class="buyer-section-head"><div><div class="section-label">How you use it</div><h2>What running a test looks like</h2></div><p class="section-intro">Source, binary, and live tests all run the same way, and the results land in the same project.</p></div>
       <div class="workflow-grid"><article class="workflow-card">
     <span>STEP 01</span>
     <h3>Scope</h3>
@@ -200,12 +200,12 @@
 <article class="workflow-card">
     <span>STEP 03</span>
     <h3>Validate</h3>
-    <p>Triage, proof generation, and optional vendor-style review pressure-test the claims.</p>
+    <p>Each finding gets a reproduction, and a second agent tries to disprove it before you see it.</p>
   </article>
 <article class="workflow-card">
     <span>STEP 04</span>
     <h3>Act</h3>
-    <p>Route accepted findings into fixes, tickets, retests, disclosures, or evidence packs.</p>
+    <p>Send what holds up to a fix, a ticket, or a report.</p>
   </article></div>
       <p class="section-note">A team of AI agents does this work. <a href="/platform/agents/">Meet the agents <span aria-hidden="true">-&gt;</span></a></p>
     </div>
@@ -213,10 +213,10 @@
 
   <section class="buyer-section soft">
     <div class="container">
-      <div class="buyer-section-head"><div><div class="section-label">Outcomes</div><h2>What you get</h2></div><p class="section-intro">Fuller coverage of the product, and a record you can hand to someone else without rebuilding it.</p></div>
-      <div class="outcome-grid"><article class="outcome-card"><h3>Broader product coverage</h3><p>Review code, shipped artifacts, and live behavior without splitting history across unrelated tools.</p></article>
-<article class="outcome-card"><h3>More useful findings</h3><p>Prioritize evidence, reachability, impact, and product context over pattern matches.</p></article>
-<article class="outcome-card"><h3>A repeatable assessment record</h3><p>Keep every target, version, decision, and retest connected to the product it belongs to.</p></article></div>
+      <div class="buyer-section-head"><div><div class="section-label">Outcomes</div><h2>What you get</h2></div><p class="section-intro">Coverage of the whole product, and results you can hand to someone else as they are.</p></div>
+      <div class="outcome-grid"><article class="outcome-card"><h3>Broader product coverage</h3><p>Code, shipped builds, and the live app are tested in one place instead of three tools.</p></article>
+<article class="outcome-card"><h3>Findings you can act on</h3><p>Each one says where the problem is, how to reach it, and why it matters for your product.</p></article>
+<article class="outcome-card"><h3>History that stays with the product</h3><p>Every test, decision, and retest is filed under the product it belongs to.</p></article></div>
     </div>
   </section>
 
@@ -225,7 +225,7 @@
       <div class="buyer-section-head"><div><div class="section-label">Evaluation FAQ</div><h2>Before you point it at a real repository</h2></div><p class="section-intro">Private repositories, live targets, and how this differs from a scanner.</p></div>
       <div class="faq-list"><details>
     <summary>Is ZeroQuarry a SAST or DAST scanner?</summary>
-    <p>ZeroQuarry can do the things traditional SAST and DAST scanners do (scanning for vulnerabilities in code, your APIs, and websites) but can do much more. Its advanced team of AI agents can tie these different scan targets together and understand how they're built and where vulnerabilities may surface between each layer.</p>
+    <p>It covers what SAST and DAST scanners cover: your code, your APIs, and your web app. The difference is that its agents connect the layers, so an issue in the source can be followed through the build to the running app, and each finding comes with a reproduction instead of a pattern match.</p>
   </details>
 <details>
     <summary>Can it test private repositories?</summary>

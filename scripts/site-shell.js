@@ -6,7 +6,7 @@ const platformLinks = [
   ["/platform/security-operations/", "Security operations", "Track each finding from intake to audit"],
   ["/platform/remediation/", "Remediation", "Turn findings into reviewed fixes"],
   ["/platform/private-execution/", "Private execution", "Run scans inside your own network"],
-  ["/platform/evidence-reporting/", "Evidence and reporting", "Give customers and auditors the evidence"],
+  ["/platform/evidence-reporting/", "Evidence and reporting", "Reports for customers and auditors"],
 ];
 
 const useCaseLinks = [
@@ -50,7 +50,7 @@ function siteNav(active = "") {
           <div class="nav-mega-intro">
             <span class="nav-overline">Platform</span>
             <strong>What ZeroQuarry does</strong>
-            <p>Finds security problems in your product and keeps the record of what happened to each one.</p>
+            <p>Tests your product, drops the findings that do not hold up, and gets the rest fixed.</p>
             <a href="/platform">Platform overview <span aria-hidden="true">-&gt;</span></a>
           </div>
           <div class="nav-mega-links">

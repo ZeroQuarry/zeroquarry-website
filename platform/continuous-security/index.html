@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Continuous Application Security Testing for CI/CD and Pull Requests | ZeroQuarry</title>
-<meta name="description" content="Run continuous application security with PR scans, GitHub Actions, scheduled rescans, changed-code analysis, APIs, MCP, Slack, and scan lineage." />
+<meta name="description" content="Get a security review on each pull request or on a schedule, focused on what changed since the last scan." />
 <link rel="canonical" href="https://zeroquarry.com/platform/continuous-security/" />
 <meta property="og:title" content="Continuous Application Security Testing for CI/CD and Pull Requests | ZeroQuarry" />
-<meta property="og:description" content="Run continuous application security with PR scans, GitHub Actions, scheduled rescans, changed-code analysis, APIs, MCP, Slack, and scan lineage." />
+<meta property="og:description" content="Get a security review on each pull request or on a schedule, focused on what changed since the last scan." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://zeroquarry.com/platform/continuous-security/" />
 <meta property="og:image" content="https://zeroquarry.com/assets/og-zeroquarry.png" />
@@ -43,7 +43,7 @@
           <div class="nav-mega-intro">
             <span class="nav-overline">Platform</span>
             <strong>What ZeroQuarry does</strong>
-            <p>Finds security problems in your product and keeps the record of what happened to each one.</p>
+            <p>Tests your product, drops the findings that do not hold up, and gets the rest fixed.</p>
             <a href="/platform">Platform overview <span aria-hidden="true">-&gt;</span></a>
           </div>
           <div class="nav-mega-links">
@@ -54,7 +54,7 @@
             <a href="/platform/security-operations/"><strong>Security operations</strong><span>Track each finding from intake to audit</span></a>
             <a href="/platform/remediation/"><strong>Remediation</strong><span>Turn findings into reviewed fixes</span></a>
             <a href="/platform/private-execution/"><strong>Private execution</strong><span>Run scans inside your own network</span></a>
-            <a href="/platform/evidence-reporting/"><strong>Evidence and reporting</strong><span>Give customers and auditors the evidence</span></a>
+            <a href="/platform/evidence-reporting/"><strong>Evidence and reporting</strong><span>Reports for customers and auditors</span></a>
           </div>
         </div>
       </details>
@@ -112,7 +112,7 @@
         <div>
           <div class="buyer-kicker">Continuous application security</div>
           <h1 class="buyer-title detail-title">Review risk while the change is still <em>small enough to understand.</em></h1>
-          <p class="buyer-lede">Trigger AI code security reviews from GitHub Actions, the API, or a native schedule, or let your agents directly manage security scans through MCP. Delta scans focus on changed files and nearby data flow while lineages preserve the wider product history.</p>
+          <p class="buyer-lede">Run a security review from GitHub Actions, the API, a schedule, or your coding agent. After the first full scan, each review looks at what changed and the code it touches.</p>
           <div class="buyer-actions">
             <a class="btn btn-primary" href="https://console.zeroquarry.com/register/pr-review">Start free trial <span class="arr">-&gt;</span></a>
             <a class="btn btn-ghost" href="https://docs.zeroquarry.com">Read the documentation</a>
@@ -120,7 +120,7 @@
           <div class="buyer-proofline"><span>PR and push triggers</span><span>Scheduled rescans</span><span>Changed-code focus</span></div>
         </div>
         <div class="motion-system motion-continuous-security" role="img" aria-label="A security workstream loops between ZeroQuarry, GitHub, and a human reviewer, restarted by each new trigger">
-    <div class="motion-head"><span>automation://workstream-loop</span><span class="motion-live">processing</span></div>
+    <div class="motion-head"><span>Example: the pull-request review cycle</span><span class="motion-live">illustrative</span></div>
     <div class="motion-canvas">
       <div class="motion-grid" aria-hidden="true"></div>
       
@@ -208,10 +208,10 @@
 
   <section class="buyer-section soft">
     <div class="container">
-      <div class="buyer-section-head"><div><div class="section-label">Outcomes</div><h2>Continuous coverage without continuous noise</h2></div><p class="section-intro">Shorter feedback loops and controlled spend, with history that outlives CI logs.</p></div>
+      <div class="buyer-section-head"><div><div class="section-label">Outcomes</div><h2>Continuous coverage without continuous noise</h2></div><p class="section-intro">Faster feedback, predictable spend, and results that are still there after the CI logs expire.</p></div>
       <div class="outcome-grid"><article class="outcome-card"><h3>Shorter feedback loops</h3><p>Catch authorization, webhook, parser, billing, and tenant-isolation regressions before context disappears.</p></article>
-<article class="outcome-card"><h3>Controlled scan spend</h3><p>ZeroQuarry can skip scans on no changes, deduplicate vulnerability findings, use stage-specific models on agents to match depth/risk, and focus on just the changes to reduce costs.</p></article>
-<article class="outcome-card"><h3>Evidence-backed remediation checks</h3><p>Record each selected previous vulnerability finding as fixed, still present, or inconclusive instead of treating absence from a new scan as proof of a fix.</p></article></div>
+<article class="outcome-card"><h3>Controlled scan spend</h3><p>Unchanged commits are skipped, duplicate findings are merged, and each review only looks at what changed.</p></article>
+<article class="outcome-card"><h3>Fixes that are actually checked</h3><p>Earlier findings are retested and marked fixed, still present, or inconclusive. A finding missing from a new scan is not treated as fixed.</p></article></div>
     </div>
   </section>
 
