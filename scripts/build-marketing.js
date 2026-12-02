@@ -121,21 +121,21 @@ const platformPages = [
   {
     slug: "security-testing",
     title: "AI Security Testing for Source Code, Binaries, and Live Applications | ZeroQuarry",
-    description: "ZeroQuarry scans for vulnerabilities across code, binary builds, and live deployments, and follows every finding from source to production.",
+    description: "Find vulnerabilities in your source code, the builds you ship, and your running app, with proof attached to each finding.",
     eyebrow: "AI security testing",
     h1: "Test source, artifacts, and live behavior as <em>one product.</em>",
-    lede: "ZeroQuarry's AI agents test your code, binary builds, and live deployments, and follow every vulnerability from source to production.",
+    lede: "ZeroQuarry's agents review your code, the build your customers download, and the running app, then tell you which issues an attacker could actually reach.",
     image: "/assets/product/report-overview.png",
     imageAlt: "ZeroQuarry security assessment report showing findings and review controls",
     proof: ["Source repositories", "Binary artifacts", "Live targets"],
     sectionLabel: "What we scan",
     sectionTitle: "Reviewing code, artifacts, and runtimes together",
-    workflowTitle: "Scope, investigate, validate, act",
+    workflowTitle: "What running a test looks like",
     workflowLabel: "How you use it",
-    workflowIntro: "Source, binary, and live testing follow the same four steps, and every step writes to the same project history.",
+    workflowIntro: "Source, binary, and live tests all run the same way, and the results land in the same project.",
     workflowNote: `A team of AI agents does this work. <a href="/platform/agents/">Meet the agents <span aria-hidden="true">-&gt;</span></a>`,
     outcomesTitle: "What you get",
-    outcomesIntro: "Fuller coverage of the product, and a record you can hand to someone else without rebuilding it.",
+    outcomesIntro: "Coverage of the whole product, and results you can hand to someone else as they are.",
     faqTitle: "Before you point it at a real repository",
     faqIntro: "Private repositories, live targets, and how this differs from a scanner.",
     relatedTitle: "Releases and pull requests",
@@ -152,16 +152,16 @@ const platformPages = [
     workflow: [
       ["Scope", "Pick the product project and what to scan: a repository, a build, or a live app. Then add credentials and business context."],
       ["Investigate", "ZeroQuarry's AI agents map your product and follow the attack paths that matter most."],
-      ["Validate", "Triage, proof generation, and optional vendor-style review pressure-test the claims."],
-      ["Act", "Route accepted findings into fixes, tickets, retests, disclosures, or evidence packs."],
+      ["Validate", "Each finding gets a reproduction, and a second agent tries to disprove it before you see it."],
+      ["Act", "Send what holds up to a fix, a ticket, or a report."],
     ],
     outcomes: [
-      ["Broader product coverage", "Review code, shipped artifacts, and live behavior without splitting history across unrelated tools."],
-      ["More useful findings", "Prioritize evidence, reachability, impact, and product context over pattern matches."],
-      ["A repeatable assessment record", "Keep every target, version, decision, and retest connected to the product it belongs to."],
+      ["Broader product coverage", "Code, shipped builds, and the live app are tested in one place instead of three tools."],
+      ["Findings you can act on", "Each one says where the problem is, how to reach it, and why it matters for your product."],
+      ["History that stays with the product", "Every test, decision, and retest is filed under the product it belongs to."],
     ],
     faqs: [
-      ["Is ZeroQuarry a SAST or DAST scanner?", "ZeroQuarry can do the things traditional SAST and DAST scanners do (scanning for vulnerabilities in code, your APIs, and websites) but can do much more. Its advanced team of AI agents can tie these different scan targets together and understand how they're built and where vulnerabilities may surface between each layer."],
+      ["Is ZeroQuarry a SAST or DAST scanner?", "It covers what SAST and DAST scanners cover: your code, your APIs, and your web app. The difference is that its agents connect the layers, so an issue in the source can be followed through the build to the running app, and each finding comes with a reproduction instead of a pattern match."],
       ["Can it test private repositories?", "Yes. Accounts can configure scoped HTTPS or SSH Git credentials, and CI workflows can reference the saved credential without placing it in the scan payload."],
       ["Can ZeroQuarry test production?", `Yes. ZeroQuarry can perform a penetration test on your production APIs, websites, and apps. Read more about how we keep agents contained in <a href="/research/agent-containment/">our agent containment post</a>.`],
     ],
@@ -170,10 +170,10 @@ const platformPages = [
   {
     slug: "adversarial-validation",
     title: "Adversarial Vulnerability Validation and False-Positive Reduction | ZeroQuarry",
-    description: "Challenge AI security findings with skeptical vendor-style review, rebuttal, confidence scoring, evidence, and accountable human decisions.",
+    description: "A second agent tries to disprove each finding before you see it, so what reaches your team comes with a reproduction.",
     eyebrow: "Adversarial validation",
     h1: "Make every finding survive a <em>skeptical counterparty.</em>",
-    lede: "A confident AI can still be wrong. ZeroQuarry separates discovery from validation: researcher agents build the claim, vendor-style reviewers try to reject it, and rebuttal must answer with evidence or concede.",
+    lede: "A confident AI can still be wrong. In ZeroQuarry, one agent files the finding and a separate reviewer tries to reject it. The finding only reaches you if it survives with evidence.",
     image: "/assets/product/finding-detail.png",
     imageAlt: "ZeroQuarry finding detail with validation state and decision controls",
     proof: ["Evidence-first findings", "Vendor-style challenge", "Human decision history"],
@@ -200,10 +200,10 @@ const platformPages = [
       ["Read the argument", "Open a finding and see the full claim, challenge, and rebuttal trail instead of a bare alert with a score."],
       ["Push on it", "Ask follow-up questions, request a different reproduction, or challenge an assumption over several rounds."],
       ["Decide", "Record the lifecycle state, such as validated, disputed, accepted risk, or archived, with a written reason."],
-      ["Revisit", "Retests and regressions update the record, and past disputes stay auditable instead of silently deleted."],
+      ["Revisit", "Retests and regressions are added to the same finding, and past disputes stay on file."],
     ],
     outcomes: [
-      ["Less alert fatigue", "Engineering sees reviewed claims with a visible evidence trail. Unsupported suggestions are filtered out earlier."],
+      ["Less alert fatigue", "Engineers only see findings that held up, with the argument attached. Unsupported ones are dropped first."],
       ["Defensible decisions", "Disputes and accepted risks carry reasons that can be understood later."],
       ["Safer external sharing", "Challenge high-impact findings before they reach customers, vendors, or bounty programs."],
     ],
@@ -212,10 +212,10 @@ const platformPages = [
   {
     slug: "continuous-security",
     title: "Continuous Application Security Testing for CI/CD and Pull Requests | ZeroQuarry",
-    description: "Run continuous application security with PR scans, GitHub Actions, scheduled rescans, changed-code analysis, APIs, MCP, Slack, and scan lineage.",
+    description: "Get a security review on each pull request or on a schedule, focused on what changed since the last scan.",
     eyebrow: "Continuous application security",
     h1: "Review risk while the change is still <em>small enough to understand.</em>",
-    lede: "Trigger AI code security reviews from GitHub Actions, the API, or a native schedule, or let your agents directly manage security scans through MCP. Delta scans focus on changed files and nearby data flow while lineages preserve the wider product history.",
+    lede: "Run a security review from GitHub Actions, the API, a schedule, or your coding agent. After the first full scan, each review looks at what changed and the code it touches.",
     image: "/assets/product/scheduled-rescan.png",
     imageAlt: "ZeroQuarry scheduled rescan controls for changed-code and full reviews",
     proof: ["PR and push triggers", "Scheduled rescans", "Changed-code focus"],
@@ -223,7 +223,7 @@ const platformPages = [
     workflowTitle: "From baseline to escalated release review",
     workflowIntro: "One broad assessment first, then pull requests, schedules, API calls, and agent calls through MCP keep it current.",
     outcomesTitle: "Continuous coverage without continuous noise",
-    outcomesIntro: "Shorter feedback loops and controlled spend, with history that outlives CI logs.",
+    outcomesIntro: "Faster feedback, predictable spend, and results that are still there after the CI logs expire.",
     relatedTitle: "Pull request and release review",
     finalCtaTitle: "Start with one repository and one week",
     finalCtaText: "Turn on pull request review, then decide whether the signal is worth gating on.",
@@ -244,18 +244,18 @@ const platformPages = [
     ],
     outcomes: [
       ["Shorter feedback loops", "Catch authorization, webhook, parser, billing, and tenant-isolation regressions before context disappears."],
-      ["Controlled scan spend", "ZeroQuarry can skip scans on no changes, deduplicate vulnerability findings, use stage-specific models on agents to match depth/risk, and focus on just the changes to reduce costs."],
-      ["Evidence-backed remediation checks", "Record each selected previous vulnerability finding as fixed, still present, or inconclusive instead of treating absence from a new scan as proof of a fix."],
+      ["Controlled scan spend", "Unchanged commits are skipped, duplicate findings are merged, and each review only looks at what changed."],
+      ["Fixes that are actually checked", "Earlier findings are retested and marked fixed, still present, or inconclusive. A finding missing from a new scan is not treated as fixed."],
     ],
     related: [["/use-cases/pr-security-review/", "Pull request security review"], ["/use-cases/release-security-review/", "Release security review"], ["/platform/security-testing/", "Security testing"]],
   },
   {
     slug: "security-operations",
     title: "AI Security Operations: Intake, Triage, Tickets, and Audit History | ZeroQuarry",
-    description: "Automate lean security operations with vulnerability-report intake, finding lifecycle, Jira, ServiceNow, GitHub, Slack, search, and audit history.",
+    description: "Forward researcher reports to a project inbox and track each finding to a decision, with the reason recorded.",
     eyebrow: "AI security operations",
     h1: "Give every vulnerability a path from <em>intake to resolution.</em>",
-    lede: "ZeroQuarry receives work, investigates it, records accountable decisions, routes accepted findings into the systems teams already use, and preserves the evidence needed later.",
+    lede: "Reports, scans, and pull-request reviews land in one queue. Each finding is investigated, someone decides what to do, and the work goes to your engineers' tracker.",
     image: "/assets/product/integrations-overview.png",
     imageAlt: "ZeroQuarry integrations for notifications, ticketing, automation, and email intake",
     proof: ["Bounded report intake", "Finding lifecycle", "Ticket and chat integrations"],
@@ -269,25 +269,25 @@ const platformPages = [
     relatedTitle: "Intake and evidence",
     finalCtaTitle: "Bring one queue under control",
     finalCtaText: "Connect your inbound reports and see intake-to-resolution on real findings.",
-    sectionIntro: "Security operations fail when intake, technical validation, ownership, and evidence live in separate systems with no durable connection.",
+    sectionIntro: "When the report, the investigation, and the fix live in three tools, nobody can say later what happened.",
     capabilities: [
       ["Incoming email triage", "Forward researcher or customer security reports into project-specific inboxes with sender allowlists and approved target boundaries."],
-      ["Finding lifecycle", "Move work through candidate, validation, mitigation, retest, regression, accepted risk, dispute, and archive states."],
+      ["Finding status", "Every finding has a current state, such as validated, disputed, fixed, or accepted risk, and the reason it got there."],
       ["Jira and ServiceNow", "Create or prefill engineering and IT work directly from validated finding context."],
       ["GitHub Issues and Slack", "Route developer work and completion signals without requiring teams to monitor another dashboard all day."],
-      ["Audit history", "Retain actors, models, stages, outcomes, errors, lifecycle changes, and reasons at report and finding level."],
-      ["Account-wide search", "Find projects, scans, findings, repositories, and disclosures across the operating record."],
+      ["Audit history", "See who or what changed a finding, when, and why."],
+      ["Account-wide search", "Search every project, scan, finding, and disclosure in one place."],
     ],
     workflow: [
       ["Receive", "Start from a code change, schedule, manual assessment, API request, or forwarded report."],
       ["Assess", "Map the work to the owning product and the appropriate source, binary, or live target."],
       ["Decide", "Validate or dispute the claim and record the reason rather than silently dropping it."],
-      ["Route", "Create remediation work, monitor the lifecycle, retest, and preserve evidence."],
+      ["Route", "Open the ticket or fix, then retest once it ships."],
     ],
     outcomes: [
       ["More security capacity", "Automate repeatable investigation and coordination while keeping authorization and business judgment human."],
       ["Clear accountability", "Give each important finding a current decision, a reason, and an owner in the existing system of work."],
-      ["Less reconstruction", "Answer later questions from one connected record instead of tickets, inboxes, exports, and chat fragments."],
+      ["Less digging later", "When someone asks what happened to a report, the answer is on the finding."],
     ],
     faqs: [
       ["Is ZeroQuarry a SIEM or incident-response platform?", "No. ZeroQuarry focuses on product-security assessment and the operating workflow around vulnerabilities, not production threat telemetry or incident containment."],
@@ -299,9 +299,9 @@ const platformPages = [
   {
     slug: "remediation",
     title: "AI Vulnerability Remediation, Auto-Fix Pull Requests, and Retesting | ZeroQuarry",
-    description: "Move validated vulnerabilities into patches, GitHub auto-fix pull requests, Jira, ServiceNow, GitHub Issues, and focused security retests.",
+    description: "Get a suggested patch or pull request for each confirmed finding, then a retest after you merge it.",
     eyebrow: "Vulnerability remediation",
-    h1: "Close the distance between <em>evidence and a reviewed fix.</em>",
+    h1: "Go from a confirmed finding to <em>a reviewed fix.</em>",
     lede: "Generate security patches and stage auto-fix proposals for security problems, open pull requests through ZeroQuarryBot, or hand findings into your ticketing system. Retest the result in the same lineage.",
     image: "/assets/product/github-autofix.png",
     imageAlt: "ZeroQuarryBot installation and kill-switch controls for auto-fix pull requests",
@@ -331,8 +331,8 @@ const platformPages = [
       ["Retest", "Verify the risk after merge; do not infer a fix merely because a previous finding is absent from a new scan."],
     ],
     outcomes: [
-      ["Engineer-ready work", "Reduce the manual translation from vulnerability narrative to code path, reproduction, and candidate change."],
-      ["Controlled automation", "Get the speed of generated fixes while preserving explicit repository gates and human merge authority."],
+      ["Engineer-ready work", "Engineers get the code path, the reproduction, and a candidate change instead of a write-up to decode."],
+      ["Automation with your gates", "Fixes are generated for you, and your branch protection, CI, and reviewers still decide what merges."],
       ["Verified closure", "Differentiate “a fix was merged” from “the security risk was actually retested.”"],
     ],
     related: [["/use-cases/pr-security-review/", "Pull request security review"], ["/platform/adversarial-validation/", "Adversarial validation"], ["/platform/continuous-security/", "Continuous security"]],
@@ -340,7 +340,7 @@ const platformPages = [
   {
     slug: "private-execution",
     title: "Private Security Scanning Runners for Internal Networks | ZeroQuarry",
-    description: "Run AI security scans from customer-controlled Docker runners for private Git repositories and authorized internal applications, with outbound-only connectivity and minimized result return.",
+    description: "Run scans from a Docker runner inside your network so they can reach private repositories and internal apps.",
     eyebrow: "Private execution",
     h1: "Run security assessments where your code and internal targets <em>already live.</em>",
     lede: "Private runners execute eligible source and live-target scans from Docker hosts inside networks you control. Evaluate the full workflow during the 30-day commercial trial, keep cloud and private execution explicit per project, and choose how much result detail returns to ZeroQuarry.",
@@ -392,9 +392,9 @@ const platformPages = [
   {
     slug: "evidence-reporting",
     title: "Security Evidence, Pentest Reports, and Customer Assurance | ZeroQuarry",
-    description: "Generate customer and auditor reports from real security work, track disclosures to third parties, and add independent signatures to the evidence you share.",
+    description: "Send customers and auditors a pentest-style report, or an expiring link to the specific findings they asked about.",
     eyebrow: "Security evidence and reporting",
-    h1: "Make security work <em>provable</em> when someone asks.",
+    h1: "Have the report ready <em>when someone asks.</em>",
     lede: "When a customer or auditor asks for proof, ZeroQuarry turns the security work you have already done into a report they can rely on, with disclosure records and independent third-party signatures where you need them.",
     image: "/assets/product/evidence-room.png",
     imageAlt: "ZeroQuarry Evidence Room with target-level security reports and PDF export",
@@ -408,22 +408,22 @@ const platformPages = [
     relatedTitle: "Customer reviews",
     finalCtaTitle: "Answer one real assurance request",
     finalCtaText: "Build a report from work you have already done and send it to a customer or auditor.",
-    sectionIntro: "When a customer or auditor asks for evidence, the answers usually live in tickets, chat threads, and old scans. Rebuilding that story by hand takes days and still comes out incomplete. ZeroQuarry keeps the record as you work, so the report is already written.",
+    sectionIntro: "When a customer or auditor asks for evidence, the answers usually live in tickets, chat threads, and old scans. Rebuilding that by hand takes days and still comes out incomplete. ZeroQuarry writes the report as you work.",
     capabilities: [
       ["Generate reports for customers and auditors", "Build a customer-ready PDF from the assessments, fixes, and retests already on record: what was tested, what was found, and what happened next. Branding and disclaimers are applied for you, and a share link can expose only the findings a specific recipient needs."],
       ["Track disclosures to third parties", "When you tell a customer, vendor, or coordinator about a vulnerability, ZeroQuarry keeps every milestone: reported, acknowledged, fixed, advisory published, credit given, closed. Months later you can still answer who was told what, and when."],
       ["Independent third-party signatures", "Bring in an independent security partner to review and sign the report before it goes out, so customers and auditors see a signature from outside your team, not just your own word."],
     ],
     workflow: [
-      ["Build", "Create evidence continuously through projects, scan versions, finding states, tickets, and retests."],
-      ["Select", "Choose the exact assets, reports, sections, findings, and confidence boundary relevant to the request."],
+      ["Build", "Reports fill in as you test, fix, and retest. There is nothing extra to keep up."],
+      ["Select", "Pick the products, reports, and findings this request is about."],
       ["Review", "Remove irrelevant or sensitive context and confirm important findings have current decisions."],
       ["Deliver", "Export a static pack or use a time-bounded share, then revoke access when the review ends."],
     ],
     outcomes: [
-      ["Faster assurance responses", "Answer customer, audit, investor, insurance, and internal governance requests from current product history."],
-      ["Smaller disclosure surface", "Share selected findings instead of granting access to the workspace or sending the full internal report."],
-      ["Defensible risk narratives", "Connect the technical issue to validation, ownership, mitigation, and retest rather than presenting a static scan snapshot."],
+      ["Faster answers", "Customer, auditor, investor, and insurer requests get answered from the current state of the product."],
+      ["Share only what they need", "Send the findings a recipient asked about instead of the full internal report or a login."],
+      ["A story that holds up", "Each issue shows who confirmed it, who owns it, and whether the fix was retested."],
     ],
     related: [["/use-cases/customer-security-reviews/", "Customer and audit evidence"], ["/use-cases/vulnerability-disclosure/", "Vulnerability disclosure"], ["/platform/security-operations/", "Security operations"]],
   },
@@ -433,47 +433,46 @@ const useCasePages = [
   {
     slug: "startup-security",
     title: "Security Operations for Startups and Growing Software Companies | ZeroQuarry",
-    description: "Build a credible startup security program with AI security testing, vulnerability triage, remediation, retesting, and customer evidence before hiring a large team.",
+    description: "Test your product, fix what is real, and answer customer security questions before you have a security hire.",
     eyebrow: "Security for growing companies",
-    h1: "Run product security before you can staff <em>every specialty.</em>",
-    lede: "ZeroQuarry gives founders, engineering leaders, and lean security teams a repeatable way to assess releases, absorb external reports, drive fixes, and answer customer security questions.",
+    h1: "Security coverage before you have <em>a security team.</em>",
+    lede: "Find what is exploitable in your product, get it fixed, and answer the security questions customers and auditors ask, without an AppSec hire.",
     image: "/assets/product/report-overview.png",
     imageAlt: "ZeroQuarry security report for a growing software company",
-    proof: ["One product to a portfolio", "One operating record", "Human control points"],
-    sectionTitle: "Security that grows with the product",
-    workflowTitle: "The first four weeks",
-    workflowIntro: "A practical sequence for a team standing up its first real security program.",
+    proof: ["Source and live testing", "Fixes as pull requests", "Reports for buyers and auditors"],
+    sectionTitle: "What you get",
+    workflowTitle: "Where most teams start",
+    workflowIntro: "A week-by-week order that works for a team doing this for the first time.",
     outcomesTitle: "Coverage before you hire for it",
-    outcomesIntro: "A security story you can take to a buyer, built on work that is already happening.",
+    outcomesIntro: "Something concrete to show a buyer, from work you were going to do anyway.",
     faqTitle: "Questions from a team without a security leader",
     faqIntro: "What this replaces, what it does not, and where to start if you are five people.",
     relatedTitle: "First coverage",
-    finalCtaTitle: "Stand up your first baseline",
-    finalCtaText: "Run a first assessment this week and see your product the way an attacker would.",
-    sectionIntro: "A team establishing its first baseline needs visibility. A team managing recurring delivery, inbound reports, and multiple product owners needs consistent execution and traceable evidence. The loop is the same; depth and governance increase with the work.",
+    finalCtaTitle: "Run your first test this week",
+    finalCtaText: "Point ZeroQuarry at your main repository and see what an attacker could reach.",
+    sectionIntro: "You do not need a full security program on day one. You need to know what is exploitable, get it fixed, and have something to show the next customer who asks.",
     capabilities: [
-      ["Establish the baseline", "Map the core product, assess the main repository, validate important findings, and retain one reviewed evidence record."],
-      ["Put security into delivery", "Add PR or scheduled coverage, route accepted findings into engineering, and operationalize external report intake."],
-      ["Standardize decisions and evidence", "Apply consistent lifecycle states, adversarial review, repository controls, retests, and asset-level assurance evidence."],
-      ["Human authorization", "Keep live-target authorization, accepted risk, external sharing, and production merge approval with accountable people."],
-      ["Flexible model and data boundaries", "Use account defaults, bring-your-own provider keys, private Git credentials, and enterprise deployment controls as requirements mature."],
-      ["Evidence from the work", "Let projects, audit history, finding decisions, and retests produce the record customers and auditors ask for later."],
+      ["Test the product", "Start with your main repository, then the running app when you are ready. Each finding comes with the code path and a reproduction."],
+      ["Fix what is real", "Findings that do not hold up are dropped. The ones that do arrive with a suggested patch, and get retested after you merge."],
+      ["Answer buyers and auditors", "Export a pentest-style PDF, or send a customer an expiring link to the specific findings they asked about."],
+      ["Keep the decisions with people", "ZeroQuarry never authorizes a live test, accepts a risk, or merges code by itself. Someone on your team does."],
     ],
     workflow: [
-      ["Week 1", "Create the product map and complete a source baseline on the highest-value service."],
-      ["Week 2", "Validate important findings, connect engineering handoff, and retest one fix."],
-      ["Week 3", "Add CI or a schedule to one repository and tune a practical gating policy."],
-      ["Week 4", "Assess a release artifact or staging target and prepare a reviewed evidence pack."],
+      ["Week 1", "Run a full source scan on the service that holds your most important customer data."],
+      ["Week 2", "Go through what it found, send fixes to engineering, and retest one of them."],
+      ["Week 3", "Turn on pull-request or scheduled review for that repository."],
+      ["Week 4", "Test the release build or a staging deployment, and export a report you could send a customer."],
     ],
     outcomes: [
-      ["Coverage without immediate headcount", "Automate repeatable assessment and coordination while reserving human time for authorization, context, and risk decisions."],
-      ["A buyer-ready security story", "Show how software is tested, how findings are handled, and how fixes are verified. A scanner inventory cannot answer those questions."],
-      ["A program that can mature", "Start with one product loop and add controls, ownership, and evidence as the organization grows."],
+      ["Coverage without the headcount", "Testing and follow-up run without a dedicated person. Your time goes to deciding what to fix and what to accept."],
+      ["An answer for the security questionnaire", "When a buyer asks how you test and fix, show them the reports, the fixes, and the retests."],
+      ["Room to grow", "Start with one product. Add more products, pull-request review, and inbound report handling when you need them."],
     ],
     faqs: [
       ["Does ZeroQuarry replace a security leader?", "It automates substantial assessment and operations work, but it does not replace business accountability, live-testing authorization, risk ownership, or production change approval."],
-      ["Where should a startup begin?", "Begin with the repository containing the most important customer data or trust boundary. Complete the full loop from assessment to validated decision to one verified fix before expanding coverage."],
-      ["Can this support customer security reviews?", "Yes. Projects, reports, finding states, audit history, retests, and the Evidence Room make it easier to provide current, scoped assessment evidence."],
+      ["Where should a startup begin?", "With the repository that holds the most important customer data. Take one finding all the way to a retested fix before you add more coverage."],
+      ["Can this support customer security reviews?", "Yes. You can export a report, show what was fixed and retested, and share specific findings with a customer through an expiring link."],
+      ["Does this get us SOC 2 or ISO 27001?", "No. ZeroQuarry does not certify compliance. It produces reports, fix history, and retest results an auditor can review as evidence of how you test and fix software."],
     ],
     related: [["/platform/security-operations/", "AI security operations"], ["/use-cases/customer-security-reviews/", "Customer and audit evidence"], ["/use-cases/release-security-review/", "Release security review"]],
   },
@@ -497,14 +496,14 @@ const useCasePages = [
     relatedTitle: "Continuous security",
     finalCtaTitle: "Turn on review for one repository",
     finalCtaText: "Start non-blocking, learn the signal, then decide where to gate.",
-    sectionIntro: "The best PR security process flags consequential changes early, preserves the report outside ephemeral CI logs, and escalates only when the risk justifies deeper work.",
+    sectionIntro: "A useful PR check flags the risky changes early, keeps the report somewhere other than a CI log that expires, and only asks for a deeper review when the change warrants it.",
     capabilities: [
       ["Risk-aware triggers", "Run on authentication, authorization, billing, tenant, upload, webhook, parser, networking, and release-branch changes."],
       ["Changed-code context", "Use Git history to focus agents on the diff while allowing investigation into callers, sinks, and business boundaries around it."],
       ["Explicit scan notes", "Tell ZeroQuarry what the change is meant to do, which boundary matters, and what failure would be consequential."],
       ["Adversarial review", "Challenge critical or expensive claims before asking engineering to stop the line."],
       ["Progressive gating", "Begin with visibility, then gate on the severity and confidence threshold your team has learned to operate."],
-      ["Fix and retest", "Open tickets or bot-created PRs, preserve CI controls, and verify the finding after merge."],
+      ["Fix and retest", "Open a ticket or a bot-created pull request, then retest the finding after merge."],
     ],
     workflow: [
       ["Trigger", "Dispatch a source scan with the repository URL, project identity, notes, and auto-delta enabled."],
@@ -515,7 +514,7 @@ const useCasePages = [
     outcomes: [
       ["Faster security feedback", "Review a risky change before context is spread across later releases and unrelated refactors."],
       ["Fewer disruptive gates", "Tune policy around validated findings instead of blocking on every model suggestion."],
-      ["Persistent change history", "Keep scans, findings, discussions, fixes, and retests with the product project instead of losing them in an individual CI run."],
+      ["History that outlives CI", "Scans, findings, fixes, and retests stay with the product after the CI run is gone."],
     ],
     faqs: [
       ["Can ZeroQuarry scan private GitHub repositories?", "Yes. Store a scoped Git credential in the account and reference its ID from the workflow. The generated workflow explains the setup."],
@@ -527,7 +526,7 @@ const useCasePages = [
   {
     slug: "release-security-review",
     title: "Automated Release Security Review for SaaS, APIs, and Software | ZeroQuarry",
-    description: "Review release source, shipped artifacts, and authorized staging behavior with AI penetration testing, adversarial validation, remediation, and evidence.",
+    description: "Check the release source, the build you ship, and staging before you promote a release.",
     eyebrow: "Release security review",
     h1: "Make the release decision from the <em>product that will ship.</em>",
     lede: "Combine source review, binary analysis, and authorized staging tests in one project so release owners can see what changed, what survived validation, and what still requires action.",
@@ -549,7 +548,7 @@ const useCasePages = [
       ["Authorized staging test", "Probe runtime behavior when exploitability depends on roles, tenants, gateway behavior, or deployment configuration."],
       ["Adversarial validation", "Pressure-test consequential findings before making a release, remediation, or disclosure decision."],
       ["Release handoff", "File accepted work, generate a candidate fix, or create an explicit accepted-risk decision with reason."],
-      ["Evidence preservation", "Tag the release, retain the assessment versions, and export a reviewed record for the decision."],
+      ["Release report", "Tag the release, keep the test results for that version, and export a report for the decision."],
     ],
     workflow: [
       ["Baseline", "Review source at the release candidate and identify important changes and inherited risk."],
@@ -560,14 +559,14 @@ const useCasePages = [
     outcomes: [
       ["A clearer go/no-go decision", "Separate validated release risk from low-confidence claims and unrelated historical noise."],
       ["Coverage across the delivery chain", "Catch failures introduced by code, build, packaging, and runtime configuration."],
-      ["A durable release record", "Keep the report, findings, exceptions, remediation, and retest aligned to the version that shipped."],
+      ["A record per release", "The report, findings, exceptions, and retests stay tied to the version that shipped."],
     ],
     related: [["/platform/security-testing/", "AI security testing"], ["/platform/adversarial-validation/", "Adversarial validation"], ["/use-cases/binary-security-review/", "Binary security review"]],
   },
   {
     slug: "inbound-vulnerability-reports",
     title: "Automated Vulnerability Report Intake and Security Email Triage | ZeroQuarry",
-    description: "Forward researcher emails to ZeroQuarry for automated triage: findings validated or invalidated with evidence, and a record your auditors can check.",
+    description: "Forward a researcher's email and get back an answer: confirmed with evidence, or rejected with the reason.",
     eyebrow: "Inbound vulnerability reports",
     h1: "Turn a security researcher email into <em>automated triage.</em>",
     lede: "Just forward the e-mails you get from external pentesters and ZeroQuarry will validate or invalidate their findings automatically.",
@@ -580,7 +579,7 @@ const useCasePages = [
     workflowLabel: "How it works",
     workflowIntro: "What happens between a researcher's email and a defensible answer, with the safeguards that keep an untrusted email from steering the platform.",
     outcomesTitle: "Faster triage, without losing the thread",
-    outcomesIntro: "One connected record, from the original claim to the assessment it triggered.",
+    outcomesIntro: "From the original email to the test it triggered, in one place.",
     relatedTitle: "Coordinated disclosure",
     finalCtaTitle: "Route the next report through it",
     finalCtaText: "Forward the next inbound claim and compare the answer with your current process.",
@@ -599,17 +598,17 @@ const useCasePages = [
     outcomes: [
       ["Faster time to technical assessment", "Reduce the manual translation between an external claim and a scoped reproduction plan."],
       ["Automation that stays scoped", "Constrain what an untrusted email can cause the platform to investigate."],
-      ["One connected record", "Keep intake, findings, decisions, remediation, and disclosure with the product that owns the risk."],
+      ["Everything on one case", "The original email, the test it triggered, the decision, and the fix stay together."],
     ],
     related: [["/platform/security-operations/", "AI security operations"], ["/use-cases/vulnerability-disclosure/", "Vulnerability disclosure"], ["/platform/adversarial-validation/", "Adversarial validation"]],
   },
   {
     slug: "customer-security-reviews",
     title: "Customer Security Review and Audit Evidence Automation | ZeroQuarry",
-    description: "Answer customer security reviews and audit evidence requests with current asset reports, pentest PDFs, controlled finding shares, audit history, and retests.",
+    description: "Answer customer and auditor security requests with a current report instead of last year's pentest PDF.",
     eyebrow: "Customer and audit evidence",
     h1: "Answer “when was this tested?” with <em>current evidence.</em>",
-    lede: "ZeroQuarry turns routine security work into asset-level assurance material: latest reports, validated findings, decision history, remediation evidence, retests, and controlled external delivery.",
+    lede: "Every test, fix, and retest you run in ZeroQuarry is already in a report. When a buyer or auditor asks, you send the latest one, or a link to just the findings they need.",
     image: "/assets/product/evidence-room.png",
     imageAlt: "ZeroQuarry Evidence Room for customer security and audit reviews",
     proof: ["Latest evidence by asset", "Combined PDF packs", "Expiring recipient shares"],
@@ -617,13 +616,13 @@ const useCasePages = [
     workflowTitle: "Scope, check freshness, prepare, deliver",
     workflowIntro: "How to answer a customer or auditor without rebuilding history from scratch.",
     outcomesTitle: "Shorter sales-security cycles",
-    outcomesIntro: "Current evidence instead of a stale pentest PDF, with a smaller disclosure surface.",
+    outcomesIntro: "A current report to send, and less exposed in the process.",
     faqTitle: "Questions about customer and audit evidence",
     faqIntro: "Questionnaires, export freshness, and revoking access once the review is done.",
     relatedTitle: "Evidence reporting",
     finalCtaTitle: "Answer the next questionnaire from evidence",
     finalCtaText: "Use the trial to produce current evidence instead of recycling an old pentest report.",
-    sectionIntro: "The strongest assurance response comes from an operating process that already knows what was assessed, what was found, who decided, what changed, and whether the fix was retested.",
+    sectionIntro: "The best answer to a security review shows what was tested, what was found, who decided what to do, and whether the fix was retested. ZeroQuarry already has all of that.",
     capabilities: [
       ["Asset inventory view", "Start from the actual repository, URL, upload, or path and see the latest report and finding counts."],
       ["Evidence packs", "Select the assets in scope and combine the latest reports into a branded penetration test PDF."],
@@ -641,7 +640,7 @@ const useCasePages = [
     outcomes: [
       ["Shorter sales-security cycles", "Respond with organized product evidence instead of assembling screenshots and tickets from several systems."],
       ["A smaller disclosure surface", "Give external reviewers exactly the findings and assets they are entitled to see."],
-      ["More credible answers", "Connect assessment activity to ownership, remediation, accepted risk, and retest rather than presenting a scanner badge."],
+      ["More credible answers", "Show who owns each issue, what was fixed or accepted, and the retest result."],
     ],
     faqs: [
       ["Can ZeroQuarry answer security questionnaires automatically?", "ZeroQuarry provides assessment evidence and operating history that support questionnaire answers. It does not invent control assertions or decide what your organization should claim."],
@@ -653,10 +652,10 @@ const useCasePages = [
   {
     slug: "vulnerability-disclosure",
     title: "AI-Assisted Vulnerability Disclosure and Researcher Report Management | ZeroQuarry",
-    description: "Validate vulnerability disclosures, generate proof and draft reports, share findings securely, track vendor timelines, and preserve remediation evidence.",
+    description: "Confirm a vulnerability is real, draft the disclosure for human review, share it securely, and track it to publication.",
     eyebrow: "Vulnerability disclosure",
     h1: "Move from an external claim to a <em>defensible disclosure.</em>",
-    lede: "Validate exploitability, challenge weak claims, prepare reviewed proof and disclosure language, share only what the recipient needs, and retain the complete coordination timeline.",
+    lede: "Before a finding goes to a vendor, maintainer, or bounty program, ZeroQuarry checks that it reproduces, drafts the write-up for you to review, and tracks every step until it is published.",
     image: "/assets/product/share-create.png",
     imageAlt: "ZeroQuarry secure vulnerability finding share controls",
     proof: ["HackerOne context", "Proof and disclosure drafts", "Disclosure timeline"],
@@ -670,7 +669,7 @@ const useCasePages = [
     relatedTitle: "Inbound reports",
     finalCtaTitle: "Coordinate one disclosure end to end",
     finalCtaText: "Take an existing claim through validation, evidence, and a controlled share.",
-    sectionIntro: "A vendor, researcher, or bounty program needs a reproducible claim, clear affected scope, and a controlled communication trail. Raw model output is not enough.",
+    sectionIntro: "A vendor, researcher, or bounty program needs a claim they can reproduce, the affected versions, and a clear communication trail. Raw model output does not give them that.",
     capabilities: [
       ["Disclosure-quality evidence", "Review source, impact, reproduction, affected versions, and PoC before sending the claim outside the workspace."],
       ["Adversarial review", "Use a vendor-style challenge and researcher rebuttal to expose weak assumptions before the real counterparty does."],
@@ -688,7 +687,7 @@ const useCasePages = [
     outcomes: [
       ["Fewer weak external reports", "Challenge non-exploitability, environment mismatch, scope, and evidence gaps before disclosure."],
       ["Safer coordination", "Control what leaves the account and how long the recipient can access it."],
-      ["A complete disclosure record", "Keep technical evidence, communication milestones, remediation, retest, bounty, and credit together."],
+      ["The whole disclosure in one place", "The evidence, every milestone, the fix, the retest, and the credit stay together."],
     ],
     faqs: [
       ["Does ZeroQuarry send disclosure emails automatically?", "It can generate draft language and send controlled share invitations, but disclosure claims and recipient details should be reviewed by a human before delivery."],
@@ -792,113 +791,113 @@ function renderRelated(related) {
 
 const motionVisuals = {
   "platform-overview": {
-    label: "security-ops://product-loop",
-    title: "Product security coordinator",
-    detail: "One record from intake through evidence",
+    label: "How a finding moves through ZeroQuarry",
+    title: "One finding, start to finish",
+    detail: "Tested, challenged, fixed, retested",
     inputs: [["RECEIVE", "PR, schedule, report"], ["ASSESS", "source, binary, live"], ["VALIDATE", "proof and challenge"]],
     outputs: [["REMEDIATE", "patch, PR, ticket"], ["RETEST", "verified or regressed"], ["PROVE", "report and evidence"]],
-    foot: "risk decisions and production authority stay with your team",
+    foot: "your team decides what to fix, accept, and merge",
     aria: "Animated flow from security intake and assessment through remediation, retesting, and evidence",
   },
   "use-case-router": {
-    label: "workflow://decision-router",
+    label: "Start from the decision in front of you",
     title: "Start with the decision",
     detail: "ZeroQuarry assembles the right security workflow",
     inputs: [["MERGE", "risky pull request"], ["SHIP", "release candidate"], ["RESPOND", "researcher or customer"]],
     outputs: [["DECISION", "evidence reviewed"], ["ACTION", "owner and fix path"], ["PROOF", "retest and report"]],
-    foot: "the workflow changes with the decision, the operating record does not",
+    foot: "each decision gets its own workflow, all in one account",
     aria: "Animated router mapping product-security triggers to decisions, action, and evidence",
   },
   "security-testing": {
-    label: "assessment://surface-map",
+    label: "Example: one finding across three surfaces",
     title: "Multi-surface assessment",
     detail: "Scans code, binary builds, and live deployments",
     inputs: [["SOURCE", "auth/middleware.ts"], ["BINARY", "release/app.apk"], ["LIVE", "api.product.com"]],
     outputs: [["FINDING", "cross-tenant read"], ["PROOF", "request replay"], ["SCOPE", "product / release 42"]],
-    foot: "ZeroQuarry scans for vulnerabilities across all of the work you do",
+    foot: "the same issue, traced from source to the live app",
     aria: "Animated assessment of source code, a release binary, and a live application producing a finding and proof",
   },
   "adversarial-validation": {
     variant: "rally",
-    label: "review://claim-challenge",
+    label: "Example: a claim challenged and sustained",
     foot: "severity says how bad; confidence says how likely the claim is to hold",
     aria: "A vulnerability claim rallies between a researcher building it and a vendor challenging it until it is sustained with confidence 0.94",
   },
   "binary-security-review": {
     variant: "binary",
-    label: "binary://carrier-resolution",
+    label: "Example: finding the real version inside a WAR",
     foot: "a version you can check beats a version you can only argue about",
     aria: "An uploaded APK is extracted, nested archives are read in place, version carriers are resolved from Maven and firmware package databases while MANIFEST.MF is deliberately not parsed, and an exact component version is resolved to a real file",
   },
   "continuous-security": {
     variant: "loop",
-    label: "automation://workstream-loop",
+    label: "Example: the pull-request review cycle",
     foot: "one workstream, looping: ZeroQuarry to GitHub to a human decision and back",
     aria: "A security workstream loops between ZeroQuarry, GitHub, and a human reviewer, restarted by each new trigger",
   },
   "security-operations": {
     variant: "sort",
-    label: "operations://intake-route",
+    label: "Example: four reports triaged",
     foot: "each claim is investigated before it becomes engineering work",
     aria: "Reports leave a shared inbox, pass beneath the investigating lens one by one, and turn into validated or disputed entries in the ledger",
   },
   remediation: {
     variant: "patch",
-    label: "remediation://controlled-change",
+    label: "Example: a patch through your checks",
     foot: "ZeroQuarryBot proposes · you decide",
     aria: "ZeroQuarry flags JWT algorithm confusion in auth middleware, a one-line patch restricts verification to RS256, and CI, review, merge, and retest checks turn green",
   },
   "private-execution": {
     variant: "containment",
-    label: "execution://private-pool",
+    label: "Example: a runner inside your network",
     foot: "assessment runs inside your boundary · no automatic cloud fallback",
     aria: "A runner works inside the customer network against private code and internal services, shipping only a minimized result out",
   },
   "evidence-reporting": {
     variant: "documents",
-    label: "evidence://current-state",
-    foot: "the evidence comes from operating work, not a last-minute document hunt",
+    label: "Example reports",
+    foot: "reports are built from the testing you already did",
     aria: "Three generated reports, auditor, internal, and customer, settle into an evidence stack that is hashed, timestamped, and share-controlled",
   },
   "startup-security": {
     variant: "substitute",
-    label: "startup://security-baseline",
-    foot: "begin with one product boundary and expand as the company grows",
-    aria: "ZeroQuarry substitutes for the pentester, appsec engineer, and compliance owner a company has not hired, ending at security-ready with headcount zero",
+    label: "What ZeroQuarry covers, and what you keep",
+    foot: "start with one product and add more as you grow",
+    aria: "ZeroQuarry covers testing, triage and fixes, and reports for a company without a pentester, AppSec engineer, or compliance owner, while risk, merge, and live-test decisions stay with the team",
   },
   "pr-security-review": {
     variant: "thread",
-    label: "pull-request://focused-review",
+    label: "Example: a reviewed pull request",
     foot: "one focused review consumes one credit",
     aria: "A pull request opens, ZeroQuarry's review comments land on the two changed files that matter, and the review completes with a suggested fix",
   },
   "release-security-review": {
     variant: "gate",
-    label: "release://promotion-gate",
+    label: "Example: a release gate",
     foot: "source, artifact, and staging findings land in the same release record",
     aria: "A release candidate approaches a promotion gate: one run clears the checkpoints and is promoted, the next is held for fixes",
   },
   "inbound-vulnerability-reports": {
     variant: "email",
-    label: "incoming://report-triage",
+    label: "Example: a researcher email becomes a case",
     foot: "sender, project, target, and authorization are checked first",
     aria: "A researcher email unfolds into a numbered case with claim, target, and evidence, and a triage trail from acknowledged to fix routed",
   },
   "customer-security-reviews": {
     variant: "qa",
-    label: "assurance://customer-answer",
-    foot: "the answer stays current because it is built during normal security work",
+    label: "Example: questionnaire answers with sources",
+    foot: "each answer points to the report, retest, or share behind it",
     aria: "A buyer security questionnaire answers itself, each response citing the report, retest, or share it came from",
   },
   "vulnerability-disclosure": {
     variant: "timeline",
-    label: "disclosure://coordinated-case",
+    label: "Example: a coordinated disclosure",
     foot: "publication follows verification and the agreed coordination window",
     aria: "A disclosure timeline stamps reported, acknowledged, fix shipped, embargo lift, and publication between researcher and vendor",
   },
   "open-source": {
     variant: "issue",
-    label: "maintainer://report-queue",
+    label: "Example: a scanner issue, checked",
     foot: "one bounded workflow from incoming claim to maintainer decision",
     aria: "A scanner issue card gets a verification checklist, target mapped, reproduced, PoC validated, and a maintainer verdict stamp",
   },
@@ -906,7 +905,7 @@ const motionVisuals = {
 
 function motionShell(key, visual, inner, { scanline = false } = {}) {
   return `<div class="motion-system motion-${key}" role="img" aria-label="${escapeHtml(visual.aria)}">
-    <div class="motion-head"><span>${escapeHtml(visual.label)}</span><span class="motion-live">processing</span></div>
+    <div class="motion-head"><span>${escapeHtml(visual.label)}</span><span class="motion-live">illustrative</span></div>
     <div class="motion-canvas">
       <div class="motion-grid" aria-hidden="true"></div>${scanline ? '<div class="motion-scanline" aria-hidden="true"></div>' : ""}
       ${inner}
@@ -1154,17 +1153,17 @@ function renderQaMotion(key, visual) {
 }
 
 // Startup security: enterprise security roles get substituted, one by one,
-// by ZeroQuarry coverage — security-ready at headcount zero.
+// by ZeroQuarry coverage, while the decisions stay with the team.
 function renderSubstituteMotion(key, visual) {
   return motionShell(key, visual, `
       <div class="mv-sub">
         <div class="sub-slots">
-          <div class="sub-slot" style="--d:1.4s"><span class="role">pentester<em>the specialty you hire for</em></span><span class="cov"><b>ZeroQuarry</b>AI pentest · 25 runs a year</span></div>
-          <div class="sub-slot" style="--d:5.6s"><span class="role">appsec engineer<em>triage and remediation queues</em></span><span class="cov"><b>ZeroQuarry</b>validation · patches · retests</span></div>
-          <div class="sub-slot" style="--d:9.8s"><span class="role">compliance owner<em>evidence for every review</em></span><span class="cov"><b>ZeroQuarry</b>evidence packs · buyer reports</span></div>
+          <div class="sub-slot" style="--d:1.4s"><span class="role">pentester<em>the specialty you hire for</em></span><span class="cov"><b>ZeroQuarry</b>source and live testing</span></div>
+          <div class="sub-slot" style="--d:5.6s"><span class="role">appsec engineer<em>triage and remediation queues</em></span><span class="cov"><b>ZeroQuarry</b>triage · patches · retests</span></div>
+          <div class="sub-slot" style="--d:9.8s"><span class="role">compliance owner<em>evidence for every review</em></span><span class="cov"><b>ZeroQuarry</b>reports · controlled shares</span></div>
           <div class="sub-track" aria-hidden="true"><div class="sub-mover">ZeroQuarry</div></div>
         </div>
-        <div class="sub-badge"><span>security-ready</span><em>headcount 0</em></div>
+        <div class="sub-badge"><span>you still decide</span><em>risk · merges · live tests</em></div>
       </div>`);
 }
 
@@ -1404,17 +1403,17 @@ function securityPartnerPage() {
     <div class="container buyer-hero-grid">
       <div>
         <div class="buyer-kicker">Security partner pilot · two founding firms</div>
-        <h1 class="buyer-title">Your client does not need another PDF. They need the <em>finding-to-fix work finished.</em></h1>
-        <p class="buyer-lede">A one-client delivery pilot for vCISO, compliance, penetration-testing, and software-advisory firms. You keep the customer relationship. ZeroQuarry helps carry application findings through skeptical validation, engineering decisions, remediation, retesting, and current evidence.</p>
+        <h1 class="buyer-title">Hand us the finding-to-fix work. <em>Keep the client.</em></h1>
+        <p class="buyer-lede">For vCISO, compliance, pentest, and software-advisory firms. You find the issues and own the relationship. ZeroQuarry checks which findings are real, gets the fixes into your client's engineering workflow, retests them, and writes the report your client shows its customers and auditors.</p>
         <div class="buyer-actions"><a class="btn btn-primary" href="${securityPartnerApplication}">Propose one client situation <span class="arr">-&gt;</span></a><a class="btn btn-ghost" href="#partner-model">See the delivery model</a></div>
         <div class="buyer-proofline"><span>One client</span><span>One product</span><span>12 months</span><span>No reseller commitment</span></div>
       </div>
       <div class="hero-system" aria-label="Joint security partner delivery loop">
-        <div class="system-head"><span>partner://one-client-pilot</span><span class="system-status">2 firms</span></div>
+        <div class="system-head"><span>How the work splits</span></div>
         <div class="loop-map">
-          <div class="loop-node wide"><span>PARTNER</span><strong>Own the client context</strong><p>Bring the security trigger, assurance requirement, and relationship that make the work matter now.</p></div>
-          <div class="loop-node"><span>ZEROQUARRY</span><strong>Carry the application work</strong><p>Investigate, challenge, route, retest, and preserve the evidence around one product.</p></div>
-          <div class="loop-node"><span>JOINT</span><strong>Decide whether to repeat</strong><p>Complete one paid engagement before discussing a broad channel program.</p></div>
+          <div class="loop-node wide"><span>YOU</span><strong>Own the client</strong><p>The relationship, the security requirement, and the client's authorization to test.</p></div>
+          <div class="loop-node"><span>ZEROQUARRY</span><strong>Do the follow-through</strong><p>Confirm findings, get fixes in, retest, and write it up.</p></div>
+          <div class="loop-node"><span>BOTH</span><strong>Decide after one client</strong><p>No channel program until a paid engagement has worked.</p></div>
         </div>
         <div class="system-foot"><span class="pulse-dot"></span><span>client authorization required before testing</span></div>
       </div>
@@ -1423,27 +1422,25 @@ function securityPartnerPage() {
 
   <section class="buyer-section soft">
     <div class="container">
-      <div class="buyer-section-head"><div><div class="section-label">The handoff gap</div><h2>The assessment ends. The security work <em>does not.</em></h2></div><p class="section-intro">Advisers often identify the requirement and pentesters identify the issue. Engineering still needs a credible way to decide, fix, verify, and answer the next customer.</p></div>
+      <div class="buyer-section-head"><div><div class="section-label">Where it stalls</div><h2>Where client work usually <em>gets stuck.</em></h2></div><p class="section-intro">You identify the requirement or the issue. Then engineering has to decide, fix, verify, and answer the next customer, and that part rarely fits inside an engagement.</p></div>
       ${renderCards([
-        ["Pentest follow-through", "A report lands with engineering, but validation context, remediation ownership, and retest evidence split across tools and inboxes."],
-        ["Compliance pressure", "The client needs to demonstrate a current application-security practice, not merely upload last year’s assessment PDF."],
-        ["Fractional security capacity", "The vCISO owns the risk conversation but cannot economically operate every finding across every engineering team."],
-        ["Customer assurance", "A security review asks whether findings were fixed, accepted, or retested, and the answer must be reconstructed from stale records."],
-        ["Development consulting", "The partner can implement fixes but needs independent evidence about what matters and whether the change addressed the original risk."],
-        ["Overflow and specialist coverage", "A security firm can keep strategic and human-testing work while ZeroQuarry handles bounded, repeatable follow-through."],
+        ["Pentest follow-through", "Your report lands with engineering. Months later, nobody can say which findings were fixed or retested."],
+        ["Compliance pressure", "The client has to show a current application-security practice, and last year’s assessment PDF won’t cover it."],
+        ["Fractional security capacity", "As a vCISO you own the risk conversation, but you can’t afford to chase every finding across every engineering team."],
+        ["More demand than testers", "If you are turning work away, ZeroQuarry can take the repeatable testing and retesting so your people stay on the work that needs them."],
       ])}
     </div>
   </section>
 
   <section class="buyer-section" id="partner-model">
     <div class="container">
-      <div class="buyer-section-head"><div><div class="section-label">One-client delivery model</div><h2>Prove the joint outcome before building <em>a partnership deck.</em></h2></div><p class="section-intro">The first engagement is deliberately bounded. No quotas, exclusivity, certification, or reseller infrastructure is required.</p></div>
+      <div class="buyer-section-head"><div><div class="section-label">How it works</div><h2>Start with <em>one client.</em></h2></div><p class="section-intro">No quotas, exclusivity, certification, or reseller setup.</p></div>
       ${renderWorkflow([
-        ["Nominate the situation", "Identify one consenting client with a current pentest, compliance, customer-review, launch, or application-security trigger."],
-        ["Agree the scope", "Define the authorized product, responsibilities, success criteria, commercial model, attribution, model funding, and decision date."],
-        ["Run the whole workflow", "Assess the product, challenge findings, record human decisions, and move accepted work into the client’s engineering workflow."],
-        ["Retest and package evidence", "Verify selected remediation and preserve the current finding, decision, fix, and retest record for the client and adviser."],
-        ["Make a repeat decision", "Review delivery effort, client value, economics, and fit; then continue, revise the offer, or stop without channel debt."],
+        ["Pick a client", "One consenting client with something happening now: a pentest, an audit, a customer review, or a launch."],
+        ["Agree the scope", "Which product, who does what, how it is billed and credited, who pays for model usage, and when you will decide."],
+        ["Run it", "We test the product, check the findings, and put the accepted ones into the client’s engineering workflow."],
+        ["Retest and report", "Fixes get retested, and you and the client get the current findings, decisions, and retest results."],
+        ["Decide", "Look at the effort, the client’s result, and the economics. Then continue, change the offer, or stop."],
       ])}
     </div>
   </section>
@@ -1452,10 +1449,10 @@ function securityPartnerPage() {
     <div class="container split-proof">
       <div class="proof-copy">
         <div class="section-label">The partner owns</div>
-        <h2>Trust, context, and the <em>customer relationship.</em></h2>
+        <h2>The client and <em>the relationship.</em></h2>
         <div class="proof-list">
-          <div><span>01</span><p>The client’s current security or assurance trigger and the requirements the outcome must satisfy.</p></div>
-          <div><span>02</span><p>Client sponsorship, authorization, stakeholder context, and the advisory or testing work already in motion.</p></div>
+          <div><span>01</span><p>Why the client needs this now, and what the result has to satisfy.</p></div>
+          <div><span>02</span><p>The client’s sign-off and authorization to test, and the advisory or testing work you already have underway.</p></div>
           <div><span>03</span><p>The decision about how ZeroQuarry appears: direct, bundled, subcontracted, or jointly delivered.</p></div>
         </div>
       </div>
@@ -1463,9 +1460,9 @@ function securityPartnerPage() {
         <div class="section-label">ZeroQuarry owns</div>
         <h2>The work that happens <em>after the scan.</em></h2>
         <div class="proof-list">
-          <div><span>01</span><p>Product scoping, platform onboarding, assessment workflow, and transparent execution boundaries.</p></div>
-          <div><span>02</span><p>Adversarial validation, decision records, remediation support, selected retesting, and current evidence.</p></div>
-          <div><span>03</span><p>Founder involvement during the pilot and an honest final review of value, failure, economics, and next fit.</p></div>
+          <div><span>01</span><p>Scoping the product, onboarding the client, and running the tests, with clear limits on what is touched.</p></div>
+          <div><span>02</span><p>Confirming findings, helping with fixes, retesting, and producing the report.</p></div>
+          <div><span>03</span><p>The founder working the pilot directly, and an honest review at the end of what worked and what did not.</p></div>
         </div>
       </div>
     </div>
@@ -1473,12 +1470,12 @@ function securityPartnerPage() {
 
   <section class="buyer-section">
     <div class="container">
-      <div class="buyer-section-head"><div><div class="section-label">First-engagement commercial shape</div><h2>Start with one assessment. Keep operating <em>after it.</em></h2></div><p class="section-intro">The client or partner chooses the billing path before any source, target, or customer identity is shared.</p></div>
+      <div class="buyer-section-head"><div><div class="section-label">Paying for the first engagement</div><h2>Agree the money <em>up front.</em></h2></div><p class="section-intro">You or the client choose how it is billed before any source code, target, or client name is shared.</p></div>
       <div class="pricing-addon-grid">
         <article><span>Model execution</span><h3>Keys or hard cap</h3><p>Bring account-managed model keys, or agree a maximum hosted-usage budget before the engagement begins.</p></article>
         <article><span>Scope</span><h3>One product boundary</h3><p>The engagement covers one authorized product boundary, agreed before any source, target, or customer identity is shared.</p></article>
       </div>
-      <p class="pricing-footnote">Direct, bundled, referral, and subcontracted delivery are all possible. Commercial handling, attribution, confidentiality, responsibilities, scope, and the written guarantee test are agreed before the client introduction. Any ongoing partner commitment is not required.</p>
+      <p class="pricing-footnote">Direct, bundled, referral, and subcontracted delivery all work. Billing, credit, confidentiality, responsibilities, scope, and the written guarantee test are agreed before you introduce the client. There is no ongoing commitment.</p>
     </div>
   </section>
 
@@ -1487,9 +1484,9 @@ function securityPartnerPage() {
       <div class="contact-panel">
         <div>
           <div class="tag">Partner pilot</div>
-          <h2>Start with the client situation, not a channel forecast.</h2>
-          <p>Do not disclose a client’s identity or confidential details in this form. Describe the security trigger, product shape, and handoff problem well enough to test whether a joint engagement is worth a working session.</p>
-          <ul class="contact-points"><li>A real client pattern or current engagement</li><li>A product or application boundary the client can authorize</li><li>A finding-to-fix or evidence gap your current service does not economically close</li><li>A path to a paid 30-day decision</li></ul>
+          <h2>Tell us about the client situation.</h2>
+          <p>Please leave out the client’s name and anything confidential. Describe what is happening, what the product looks like, and where the work gets stuck, so we can tell whether a call is worth it.</p>
+          <ul class="contact-points"><li>A current client, or a situation you see often</li><li>A product the client can authorize us to test</li><li>The part of the work your current service doesn’t cover profitably</li><li>How a paid 30-day decision could work</li></ul>
         </div>
         <form class="enterprise-form" name="security-partner-pilot" method="POST" action="/partners/thanks/" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="security-partner-pilot">
@@ -1514,7 +1511,7 @@ function securityPartnerPage() {
     </div>
   </section>
 
-  <section class="buyer-cta"><div class="container"><div class="buyer-cta-panel"><div><h2>One client. One product. One decision.</h2><p>Use a paid engagement to learn whether ZeroQuarry closes the gap between your security advice and the client’s engineering outcome.</p></div><div class="buyer-actions"><a class="btn btn-primary" href="${securityPartnerApplication}">Propose the situation <span class="arr">-&gt;</span></a><a class="btn btn-ghost" href="/pricing">Review plan pricing</a></div></div></div></section>
+  <section class="buyer-cta"><div class="container"><div class="buyer-cta-panel"><div><h2>Bring us one client.</h2><p>Run one paid engagement together and see whether it gets your recommendations fixed.</p></div><div class="buyer-actions"><a class="btn btn-primary" href="${securityPartnerApplication}">Propose the situation <span class="arr">-&gt;</span></a><a class="btn btn-ghost" href="/pricing">Review plan pricing</a></div></div></div></section>
   <script>
   (() => {
     const form = document.forms["security-partner-pilot"];
@@ -1537,7 +1534,7 @@ function securityPartnerPage() {
   ];
   return layout({
     title: "Security Partner Pilot for vCISO, Compliance, and Pentest Firms | ZeroQuarry",
-    description: "Run one joint client engagement that carries application-security findings through validation, remediation, retesting, and customer-ready evidence.",
+    description: "For vCISO, compliance, and pentest firms: hand ZeroQuarry the follow-through on one client's findings, from confirmation to retested fix and report.",
     canonical: `${siteUrl}${securityPartnerPath}`,
     active: "",
     body,
@@ -1551,13 +1548,13 @@ function securityPartnerThanksPage() {
     <div class="container buyer-hero-grid">
       <div>
         <div class="buyer-kicker">Partner pilot proposal received</div>
-        <h1 class="buyer-title">Now we test the <em>client situation.</em></h1>
-        <p class="buyer-lede">ZeroQuarry will review the service fit, security trigger, delivery shape, and path to one authorized paid engagement. Expect a direct response from Shane rather than an automated partner sequence.</p>
+        <h1 class="buyer-title">Thanks. Shane will <em>reply directly.</em></h1>
+        <p class="buyer-lede">Shane reads every proposal and replies personally, not through an automated sequence. The reply will cover whether the client situation fits, who would do what, and what a first paid engagement could look like.</p>
         <div class="buyer-actions"><a class="btn btn-primary" href="/platform">See how it works <span class="arr">-&gt;</span></a><a class="btn btn-ghost" href="/pricing">Review plan pricing</a></div>
         <div class="buyer-proofline"><span>Client fit</span><span>Delivery ownership</span><span>Commercial shape</span><span>Decision date</span></div>
       </div>
       <div class="hero-system" aria-label="Partner pilot proposal review">
-        <div class="system-head"><span>partner://proposal</span><span class="system-status">received</span></div>
+        <div class="system-head"><span>What happens next</span></div>
         <div class="loop-map">
           <div class="loop-node wide"><span>REVIEW</span><strong>Does the client situation fit?</strong><p>Confirm a current application-security trigger, authorized boundary, and accountable technical reviewer.</p></div>
           <div class="loop-node"><span>DESIGN</span><strong>Who owns which work?</strong><p>Agree client relationship, delivery roles, confidentiality, model funding, and commercial handling.</p></div>
@@ -1582,25 +1579,24 @@ function securityPartnerThanksPage() {
 
 function platformHub() {
   const body = `<main class="marketing-main">
-  <section class="buyer-hero"><div class="container buyer-hero-grid"><div><div class="buyer-kicker">ZeroQuarry platform</div><h1 class="buyer-title">The security work <em>between pentests.</em></h1><p class="buyer-lede">One AI security-operations platform to receive work, test the product, challenge findings, route remediation, verify fixes, and package evidence.</p><div class="buyer-actions"><a class="btn btn-primary" href="${signupUrls.general}">Start free trial <span class="arr">-&gt;</span></a><a class="btn btn-ghost" href="/use-cases/">Explore use cases</a></div><div class="buyer-proofline"><span>Application security</span><span>Vulnerability operations</span><span>Customer assurance</span></div></div>${renderMotionVisual("platform-overview")}</div></section>
-  <section class="buyer-section soft"><div class="container"><div class="buyer-section-head"><div><div class="section-label">Capability map</div><h2>Choose an entry point. Keep one <em>operating record.</em></h2></div><p class="section-intro">Each capability is useful independently; together they replace the fragmented handoffs between scanners, inboxes, tickets, patch tools, retests, and audit folders.</p></div><div class="capability-grid">${platformPages.map((page, index) => `<a class="capability-card" href="/platform/${page.slug}/"><div class="card-code">0${index + 1}</div><h3>${escapeHtml(page.eyebrow)}</h3><p>${escapeHtml(page.description)}</p><span class="card-link">Explore capability <span aria-hidden="true">-&gt;</span></span></a>`).join("\n")}</div></div></section>
-  <section class="buyer-section"><div class="container"><div class="buyer-section-head"><div><div class="section-label">Operating model</div><h2>The scan is only the beginning.</h2></div><p class="section-intro">ZeroQuarry treats intake, validation, ownership, remediation, retesting, and assurance as first-class security work.</p></div><div class="operation-rail">${[["Receive", "PR, schedule, API, report"], ["Assess", "Source, binary, live"], ["Validate", "Proof and skeptical review"], ["Decide", "State, reason, owner"], ["Remediate", "Patch, PR, ticket"], ["Retest", "Verify or regress"], ["Prove", "Evidence and sharing"]].map(([title, text], i) => `<div class="operation-step"><small>0${i + 1}</small><h3>${title}</h3><p>${text}</p></div>`).join("")}</div></div></section>
-  <section class="buyer-section soft"><div class="container"><div class="buyer-section-head"><div><div class="section-label">Designed for control</div><h2>Automation where it scales. Humans where <em>authority matters.</em></h2></div><p class="section-intro">ZeroQuarry can automate investigation and routine coordination without silently authorizing a live test, accepting business risk, exposing evidence, or merging production code.</p></div><div class="outcome-grid"><article class="outcome-card"><h3>Authorization stays explicit</h3><p>Remote targets, sender and repository boundaries, shares, and GitHub access are individually controlled.</p></article><article class="outcome-card"><h3>Decisions retain reasons</h3><p>Validation, dispute, regression, accepted risk, and archive history remain visible and attributable.</p></article><article class="outcome-card"><h3>Production controls remain yours</h3><p>Generated changes flow through installation, enrollment, approval, branch protection, CI, review, and merge.</p></article></div></div></section>
+  <section class="buyer-hero"><div class="container buyer-hero-grid"><div><div class="buyer-kicker">ZeroQuarry platform</div><h1 class="buyer-title">The security work <em>between pentests.</em></h1><p class="buyer-lede">A pentest checks your product at one point in time. ZeroQuarry tests what ships in between, drops the findings that don't hold up, and gets the rest fixed and retested.</p><div class="buyer-actions"><a class="btn btn-primary" href="${signupUrls.general}">Start free trial <span class="arr">-&gt;</span></a><a class="btn btn-ghost" href="/use-cases/">Explore use cases</a></div><div class="buyer-proofline"><span>Source, build, and live testing</span><span>Fixes as pull requests</span><span>Reports for customers</span></div></div>${renderMotionVisual("platform-overview")}</div></section>
+  <section class="buyer-section soft"><div class="container"><div class="buyer-section-head"><div><div class="section-label">What it does</div><h2>Start with the part that hurts <em>most.</em></h2></div><p class="section-intro">Each piece works on its own. Used together, the scan, the report, the ticket, the fix, and the retest stay attached to the same finding.</p></div><div class="capability-grid">${platformPages.map((page, index) => `<a class="capability-card" href="/platform/${page.slug}/"><div class="card-code">0${index + 1}</div><h3>${escapeHtml(page.eyebrow)}</h3><p>${escapeHtml(page.description)}</p><span class="card-link">Explore capability <span aria-hidden="true">-&gt;</span></span></a>`).join("\n")}</div></div></section>
+  <section class="buyer-section soft"><div class="container"><div class="buyer-section-head"><div><div class="section-label">What stays with you</div><h2>The agents investigate. <em>People decide.</em></h2></div><p class="section-intro">ZeroQuarry never authorizes a live test, accepts a risk, shares a report outside your team, or merges code on its own.</p></div><div class="outcome-grid"><article class="outcome-card"><h3>You approve what gets tested</h3><p>Live targets, which senders can trigger work, which repositories are in scope, and GitHub access are each set by you.</p></article><article class="outcome-card"><h3>Every decision has a reason</h3><p>When a finding is confirmed, disputed, or accepted as a risk, who decided and why stays on the finding.</p></article><article class="outcome-card"><h3>Your merge rules apply</h3><p>Fixes arrive as pull requests and go through your branch protection, CI, and review like any other change.</p></article></div></div></section>
   ${renderCta("See what it finds on your product.", "Start with one real product and follow what happens to each finding, all the way to the fix.")}
   </main>`;
   const schemas = [breadcrumbData([{ name: "ZeroQuarry", href: "/" }, { name: "Platform", href: "/platform" }]), { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "ZeroQuarry", applicationCategory: "SecurityApplication", operatingSystem: "Web", description: "AI security operations platform for application security testing, validation, remediation, and reporting.", url: `${siteUrl}/platform` }];
-  return layout({ title: "AI Security Operations Platform | ZeroQuarry", description: "Explore ZeroQuarry's AI security testing, adversarial validation, continuous security, vulnerability operations, remediation, and evidence capabilities.", canonical: `${siteUrl}/platform`, active: "platform", body, schemas });
+  return layout({ title: "AI Security Operations Platform | ZeroQuarry", description: "ZeroQuarry tests your code, builds, and live app between pentests, drops findings that don't hold up, and gets the rest fixed, retested, and reported.", canonical: `${siteUrl}/platform`, active: "platform", body, schemas });
 }
 
 function useCasesHub() {
   const body = `<main class="marketing-main">
-  <section class="buyer-hero"><div class="container buyer-hero-grid"><div><div class="buyer-kicker">ZeroQuarry use cases</div><h1 class="buyer-title">Start with the moment security becomes <em>urgent.</em></h1><p class="buyer-lede">The right workflow depends on the decision: merge a risky PR, ship a release, answer a researcher, satisfy a customer, or build a credible program with a lean team.</p><div class="buyer-actions"><a class="btn btn-primary" href="${signupUrls.general}">Start free trial <span class="arr">-&gt;</span></a><a class="btn btn-ghost" href="/platform">Explore the platform</a></div></div>${renderMotionVisual("use-case-router")}</div></section>
-  <section class="buyer-section soft"><div class="container"><div class="buyer-section-head"><div><div class="section-label">Use-case library</div><h2>Start with a workflow your team already recognizes.</h2></div><p class="section-intro">Each one combines the appropriate assessment surface, validation depth, human decision, remediation path, and evidence output.</p></div><div class="use-case-grid"><a class="use-case-card" href="/open-source/"><div class="card-code">OSS</div><h3>Open source maintainers</h3><p>Validate noisy vulnerability reports against public source and keep the response work together.</p><span class="card-link">See the free program <span aria-hidden="true">-&gt;</span></span></a>${useCasePages.map((page, index) => `<a class="use-case-card" href="/use-cases/${page.slug}/"><div class="card-code">0${index + 1}</div><h3>${escapeHtml(page.eyebrow)}</h3><p>${escapeHtml(page.description)}</p><span class="card-link">See the playbook <span aria-hidden="true">-&gt;</span></span></a>`).join("\n")}</div></div></section>
-  <section class="buyer-section"><div class="container"><div class="buyer-section-head"><div><div class="section-label">Security need</div><h2>The same loop, applied where security is <em>breaking down.</em></h2></div><p class="section-intro">Choose the pattern that matches product exposure, customer pressure, change rate, and the cost of a miss.</p></div><div class="stage-table-wrap"><table class="stage-table"><thead><tr><th>Starting point</th><th>Primary concern</th><th>Starting workflow</th><th>What good looks like</th></tr></thead><tbody><tr><td>Establish coverage</td><td>Do we know our critical product risk?</td><td>Source baseline and release review</td><td>Important findings have a decision and one fix has been retested.</td></tr><tr><td>Operate continuously</td><td>Can security keep up with delivery?</td><td>PR review, schedules, issue routing</td><td>Security work moves through engineering without a separate manual program.</td></tr><tr><td>Standardize and prove</td><td>Can we execute consistently and prove it?</td><td>Lifecycle, adversarial review, evidence packs</td><td>Assets, decisions, remediation, exceptions, and retests are traceable.</td></tr></tbody></table></div></div></section>
+  <section class="buyer-hero"><div class="container buyer-hero-grid"><div><div class="buyer-kicker">ZeroQuarry use cases</div><h1 class="buyer-title">Start with the moment security becomes <em>urgent.</em></h1><p class="buyer-lede">Pick the situation you are in right now: a risky pull request, a release, a researcher's email, a customer's security review, or no security team yet.</p><div class="buyer-actions"><a class="btn btn-primary" href="${signupUrls.general}">Start free trial <span class="arr">-&gt;</span></a><a class="btn btn-ghost" href="/platform">Explore the platform</a></div></div>${renderMotionVisual("use-case-router")}</div></section>
+  <section class="buyer-section soft"><div class="container"><div class="buyer-section-head"><div><div class="section-label">Use cases</div><h2>Start with the one you recognize.</h2></div><p class="section-intro">Each page walks through what gets tested, who decides, and what you end up with.</p></div><div class="use-case-grid"><a class="use-case-card" href="/open-source/"><div class="card-code">OSS</div><h3>Open source maintainers</h3><p>Check whether incoming vulnerability reports are real, against your public source, for free.</p><span class="card-link">See the free program <span aria-hidden="true">-&gt;</span></span></a>${useCasePages.map((page, index) => `<a class="use-case-card" href="/use-cases/${page.slug}/"><div class="card-code">0${index + 1}</div><h3>${escapeHtml(page.eyebrow)}</h3><p>${escapeHtml(page.description)}</p><span class="card-link">See the playbook <span aria-hidden="true">-&gt;</span></span></a>`).join("\n")}</div></div></section>
+  <section class="buyer-section"><div class="container"><div class="buyer-section-head"><div><div class="section-label">Not sure where to start?</div><h2>Match it to the question <em>you are asking.</em></h2></div></div><div class="stage-table-wrap"><table class="stage-table"><thead><tr><th>Your question</th><th>Start with</th><th>You are done when</th></tr></thead><tbody><tr><td>What is exploitable in our product?</td><td>A full source scan, then a release review</td><td>The important findings have a decision and one fix has been retested.</td></tr><tr><td>Can security keep up with how fast we ship?</td><td>Pull-request review and a schedule</td><td>Findings reach engineering through your normal tracker, without a separate process.</td></tr><tr><td>Can we show a customer or auditor how we handle security?</td><td>Reports and controlled shares</td><td>You can send a current report and show what was fixed and retested.</td></tr></tbody></table></div></div></section>
   ${renderCta("Which one is costing you the most time?", "Start there. Once one workflow is giving you clear decisions, adding the next one is easy.")}
   </main>`;
   const schemas = [breadcrumbData([{ name: "ZeroQuarry", href: "/" }, { name: "Use cases", href: "/use-cases/" }])];
-  return layout({ title: "Application Security and AI Pentesting Use Cases | ZeroQuarry", description: "Explore ZeroQuarry workflows for startup security, pull request review, release testing, inbound reports, customer assurance, and vulnerability disclosure.", canonical: `${siteUrl}/use-cases/`, active: "use-cases", body, schemas });
+  return layout({ title: "Application Security and AI Pentesting Use Cases | ZeroQuarry", description: "How teams use ZeroQuarry: security before the first hire, pull request review, release checks, researcher reports, customer security reviews, and disclosure.", canonical: `${siteUrl}/use-cases/`, active: "use-cases", body, schemas });
 }
 
 function openSourcePage() {
@@ -1617,21 +1613,21 @@ function openSourcePage() {
   const body = `<main class="marketing-main">
   <section class="buyer-hero detail-hero"><div class="container"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">ZeroQuarry</a><span>/</span><span>Open source maintainers</span></nav><div class="buyer-hero-grid"><div><div class="buyer-kicker">Free for open source</div><h1 class="buyer-title detail-title">Your project is open. Your security inbox should not be a <em>full-time job.</em></h1><p class="buyer-lede">Forward a vulnerability report from your maintainer inbox. ZeroQuarry checks the claim against the public repository, challenges weak evidence, and keeps the decision and follow-up in one place.</p><div class="buyer-actions"><a class="btn btn-primary" href="${signupUrls.openSource}">Protect an open-source project free <span class="arr">-&gt;</span></a><a class="btn btn-ghost" href="#eligibility">Check eligibility</a></div><div class="buyer-proofline"><span>No card</span><span>No fixed expiration</span><span>One public project</span></div></div>${renderMotionVisual("open-source")}</div></div></section>
 
-  <section class="buyer-section soft"><div class="container"><div class="buyer-section-head"><div><div class="section-label">The maintainer problem</div><h2>AI made reports cheaper to send, not <em>cheaper to resolve.</em></h2></div><p class="section-intro">A scanner output can look urgent without showing reachability, product context, or a reproduction path. The maintainer still has to work out whether anything is real.</p></div><div class="outcome-grid"><article class="outcome-card"><h3>More low-context reports</h3><p>People can submit polished scanner output without knowing the repository or validating the claim.</p></article><article class="outcome-card"><h3>Repeated investigation</h3><p>Maintainers reconstruct the same code path, affected versions, and prior decision across issues and inbox threads.</p></article><article class="outcome-card"><h3>No shared operating record</h3><p>The report, technical verdict, retest, and disclosure timeline often live in different places.</p></article></div></div></section>
+  <section class="buyer-section soft"><div class="container"><div class="buyer-section-head"><div><div class="section-label">The maintainer problem</div><h2>AI made reports cheap to send. Resolving them <em>still takes your time.</em></h2></div><p class="section-intro">A scanner output can look urgent without showing reachability, product context, or a reproduction path. The maintainer still has to work out whether anything is real.</p></div><div class="outcome-grid"><article class="outcome-card"><h3>More low-context reports</h3><p>People can submit polished scanner output without knowing the repository or validating the claim.</p></article><article class="outcome-card"><h3>Repeated investigation</h3><p>Maintainers reconstruct the same code path, affected versions, and prior decision across issues and inbox threads.</p></article><article class="outcome-card"><h3>Nothing in one place</h3><p>The report, your verdict, the retest, and the disclosure timeline end up in different places.</p></article></div></div></section>
 
   <section class="buyer-section"><div class="container"><div class="buyer-section-head"><div><div class="section-label">How it works</div><h2>Turn an incoming claim into a <em>maintainer decision.</em></h2></div><p class="section-intro">ZeroQuarry handles repeatable investigation and record keeping. Maintainers still control authorization, disclosure, and changes to the project.</p></div>${renderWorkflow([
     ["Forward", "Send a report from your maintainer inbox into the project's ZeroQuarry intake address."],
     ["Bound", "Match the sender and repository against the project's approved intake rules before assessment begins."],
     ["Validate", "Investigate the public source, test reachability, and challenge evidence that does not hold up."],
     ["Decide", "Record whether the claim is validated, disputed, accepted, mitigated, or ready for retest."],
-    ["Track", "Keep the report, decision history, retest, disclosure timeline, and controlled evidence connected."],
+    ["Track", "The report, your decision, the retest, and the disclosure timeline stay on the same case."],
   ])}</div></section>
 
-  <section class="buyer-section soft"><div class="container"><div class="buyer-section-head"><div><div class="section-label">The open-source account</div><h2>Everything you need to resolve the <em>next report.</em></h2></div><p class="section-intro">Investigate the claim, capture the decision, and keep the follow-up attached to one public project.</p></div><div class="capability-grid"><article class="capability-card"><div class="card-code">01</div><h3>One public project</h3><p>Connect a public repository on GitHub, GitLab, Bitbucket, or Gitea and keep its security work in one place.</p></article><article class="capability-card"><div class="card-code">02</div><h3>Five credits each month</h3><p>Five focused reviews, or one full public-source assessment, every month.</p></article><article class="capability-card"><div class="card-code">03</div><h3>One maintainer</h3><p>Give one account owner a clear record of reports, decisions, and follow-up.</p></article><article class="capability-card"><div class="card-code">04</div><h3>Secure report intake</h3><p>Forward reports through approved sender and repository rules.</p></article><article class="capability-card"><div class="card-code">05</div><h3>Validation and tracking</h3><p>Use adversarial review, finding lifecycle, retests, and disclosure history on the public project.</p></article><article class="capability-card"><div class="card-code">06</div><h3>Your own model key</h3><p>Connect a provider key you control; the account runs on your model usage, not ours.</p></article></div></div></section>
+  <section class="buyer-section soft"><div class="container"><div class="buyer-section-head"><div><div class="section-label">The open-source account</div><h2>Everything you need to resolve the <em>next report.</em></h2></div><p class="section-intro">Investigate the claim, capture the decision, and keep the follow-up attached to one public project.</p></div><div class="capability-grid"><article class="capability-card"><div class="card-code">01</div><h3>One public project</h3><p>Connect a public repository on GitHub, GitLab, Bitbucket, or Gitea and keep its security work in one place.</p></article><article class="capability-card"><div class="card-code">02</div><h3>Five credits each month</h3><p>Five focused reviews, or one full public-source assessment, every month.</p></article><article class="capability-card"><div class="card-code">03</div><h3>One maintainer</h3><p>Give one account owner a clear record of reports, decisions, and follow-up.</p></article><article class="capability-card"><div class="card-code">04</div><h3>Secure report intake</h3><p>Forward reports through approved sender and repository rules.</p></article><article class="capability-card"><div class="card-code">05</div><h3>Validation and tracking</h3><p>Each claim is challenged before you see it, and you can retest fixes and track disclosures.</p></article><article class="capability-card"><div class="card-code">06</div><h3>Your own model key</h3><p>Connect a provider key you control; the account runs on your model usage, not ours.</p></article></div></div></section>
 
-  <section class="buyer-section" id="eligibility"><div class="container split-proof"><div class="proof-copy"><div class="section-label">Eligibility</div><h2>Built for active <em>open-source maintainers.</em></h2><p>Qualifying is straightforward. Connect a public repository from a major forge with an OSI-approved license and confirm that you are authorized to manage security work for the project.</p><div class="proof-list"><div><span>01</span><p>The repository is public on GitHub, GitLab, Bitbucket, or Gitea and carries an OSI-approved open-source license.</p></div><div><span>02</span><p>You maintain the project or have clear authorization to coordinate its security work.</p></div><div><span>03</span><p>The reports and security decisions relate to that public project.</p></div></div></div><div class="hero-system"><div class="system-head"><span>program://eligibility</span><span class="system-status">eligible</span></div><div class="loop-map"><div class="loop-node wide"><span>PUBLIC</span><strong>Public repository</strong><p>Connect the source maintainers already use to investigate reports.</p></div><div class="loop-node"><span>LICENSE</span><strong>OSI approved</strong><p>A recognized open-source license makes qualification clear.</p></div><div class="loop-node"><span>WORKFLOW</span><strong>One project record</strong><p>Keep reports, decisions, and retests connected.</p></div></div><div class="system-foot"><span class="pulse-dot"></span><span>no card and no trial countdown</span></div></div></div></section>
+  <section class="buyer-section" id="eligibility"><div class="container split-proof"><div class="proof-copy"><div class="section-label">Eligibility</div><h2>Who <em>qualifies.</em></h2><p>Qualifying is straightforward. Connect a public repository from a major forge with an OSI-approved license and confirm that you are authorized to manage security work for the project.</p><div class="proof-list"><div><span>01</span><p>The repository is public on GitHub, GitLab, Bitbucket, or Gitea and carries an OSI-approved open-source license.</p></div><div><span>02</span><p>You maintain the project or have clear authorization to coordinate its security work.</p></div><div><span>03</span><p>The reports and security decisions relate to that public project.</p></div></div></div></div></section>
 
-  <section class="buyer-section soft"><div class="container split-proof"><div class="proof-copy"><div class="section-label">Built with maintainer context</div><h2>Designed by someone who has lived on the <em>receiving end.</em></h2><p>ZeroQuarry's founder led product work on Elasticsearch and Kong. The program comes from seeing how much maintainer time a security report can consume before anyone knows whether the claim is real.</p><p>That is also why the product keeps skeptical validation, a visible decision trail, and controlled disclosure work around the scan itself.</p><a class="card-link" href="/research/obsidian-tasks-rce/">Read a coordinated vulnerability investigation <span aria-hidden="true">-&gt;</span></a></div><div class="hero-system"><div class="system-head"><span>maintainer://decision</span><span class="system-status">reviewed</span></div><div class="loop-map"><div class="loop-node wide"><span>CLAIM</span><strong>Is the reported path actually reachable?</strong><p>Follow the repository and affected configuration before assigning severity.</p></div><div class="loop-node"><span>CHALLENGE</span><strong>What would disprove it?</strong><p>Check versions, defaults, permissions, and realistic user action.</p></div><div class="loop-node"><span>RECORD</span><strong>Why did we decide?</strong><p>Keep the evidence available for the next report and the eventual retest.</p></div></div><div class="system-foot"><span class="pulse-dot"></span><span>scanner output is the start of review, not the conclusion</span></div></div></div></section>
+  <section class="buyer-section soft"><div class="container split-proof"><div class="proof-copy"><div class="section-label">Built with maintainer context</div><h2>Designed by someone who has lived on the <em>receiving end.</em></h2><p>ZeroQuarry's founder led product work on Elasticsearch and Kong. The program comes from seeing how much maintainer time a security report can consume before anyone knows whether the claim is real.</p><p>That is also why the product keeps skeptical validation, a visible decision trail, and controlled disclosure work around the scan itself.</p><a class="card-link" href="/research/obsidian-tasks-rce/">Read a coordinated vulnerability investigation <span aria-hidden="true">-&gt;</span></a></div><div class="hero-system"><div class="system-head"><span>The questions every report has to answer</span></div><div class="loop-map"><div class="loop-node wide"><span>CLAIM</span><strong>Is the reported path actually reachable?</strong><p>Follow the repository and affected configuration before assigning severity.</p></div><div class="loop-node"><span>CHALLENGE</span><strong>What would disprove it?</strong><p>Check versions, defaults, permissions, and realistic user action.</p></div><div class="loop-node"><span>RECORD</span><strong>Why did we decide?</strong><p>Keep the evidence available for the next report and the eventual retest.</p></div></div><div class="system-foot"><span class="pulse-dot"></span><span>scanner output is where review starts</span></div></div></div></section>
 
   <section class="buyer-section"><div class="container"><div class="buyer-section-head"><div><div class="section-label">Open-source FAQ</div><h2>Questions maintainers usually ask.</h2></div></div>${renderFaqs(faqs)}</div></section>
   ${renderCta("Give maintainers a better way to resolve the next report.", "Connect one public project, forward the next report, and see what holds up.", signupUrls.openSource, "Protect an open-source project free")}
@@ -1642,7 +1638,7 @@ function openSourcePage() {
   ];
   return layout({
     title: "Free AI Security Review for Open Source Maintainers | ZeroQuarry",
-    description: "Free open source security review and vulnerability report triage for eligible maintainers. Validate scanner claims, track decisions, retest fixes, and share evidence.",
+    description: "Free for eligible open-source maintainers: forward a vulnerability report and find out whether it is real, checked against your public repository.",
     canonical: `${siteUrl}/open-source/`,
     active: "use-cases",
     body,
@@ -1671,7 +1667,7 @@ function pricingPage() {
       ["Authorized live-application testing", "Not included", "Not included", "Included", "Included", "Included", "Included", "Like a DAST scan run by an investigating agent: it logs in and tests your running app inside documented host and authentication boundaries, reporting only what it can reproduce with proof."],
       ["Customer-controlled private runners", "Not included", "Not included", "Not included", "Not included", "Not included", "Included", "A scan runner inside your own network reaches private repositories and internal targets. Only allowlisted finding metadata leaves; evidence, logs, and artifacts stay in."],
       ["Adversarial validation", "Included", "Included", "Included", "Included", "Included", "Included", "Before a finding reaches your queue, an independent reviewer agent tries to disprove it. Only findings that survive — reproducible, with evidence — get routed; the reasoning for rejected ones stays auditable."],
-      ["Vulnerability PoCs", "Not included", "Included", "Included", "Included", "Included", "Included", "Each finding ships a proof of concept: the request sequence or input that demonstrates the issue is real, not theoretical."],
+      ["Vulnerability PoCs", "Not included", "Included", "Included", "Included", "Included", "Included", "Each finding ships a proof of concept: the request sequence or input that shows the issue is real."],
     ] },
     { name: "Security operations", rows: [
       ["Finding retests", "Included", "Included", "Included", "Included", "Included", "Included", "After a fix lands, the original finding is re-tested and recorded as fixed, still present, partially fixed, or inconclusive."],
@@ -1692,32 +1688,32 @@ function pricingPage() {
     ] },
   ];
   const faqs = [
+    ["Can I use ZeroQuarry for a pentest report or compliance evidence?", "Yes. Coverage and higher plans test your running app, within the hosts and logins you authorize, alongside source and binary review. Export a pentest-style PDF of what was tested, found, fixed, and retested. It is evidence for a customer or auditor to review, not a SOC 2 or other compliance certification. Tell us about any buyer-specific requirements during scoping.", "faq-pentest"],
     ["What is a credit?", "Credits are the unit you spend on testing. A focused pull-request or changed-file review spends 1 credit. A full source, binary, or authorized live assessment spends 5. Validation, decisions, reports, evidence sharing, and rerunning a stage inside the same assessment spend none — so the credit number on a plan is the number you can forecast against."],
     ["What counts as a protected product?", "One customer-facing product or service with a coherent codebase, release boundary, and evidence history. A monorepo can still be one product; unrelated products with separate owners and risk decisions count separately."],
     ["Is this priced per seat?", "No. Each listed price covers the whole account and includes multiple collaborators. Developer includes 3 people and Coverage includes 15, so inviting engineering, product, or leadership does not multiply the subscription bill."],
-    ["Why does this cost more than one coding-agent seat?", "A coding agent helps one developer produce code. ZeroQuarry independently tests the product, challenges vulnerability claims, retains risk decisions, moves remediation, verifies fixes, and produces evidence for customers and auditors. The entry price stays in developer-tool territory; the product outcome is a continuous security operation."],
-    ["Is model usage included?", "Hosted model input and output are metered separately from the subscription. With your own provider key, the LLM provider bills you directly and ZeroQuarry does not add those calls to its model-usage invoice; your ZeroQuarry subscription and credit limits remain unchanged. Private runners require your keys for every selected stage."],
+    ["How does this compare with hiring a pentest firm?", "A pentest firm tests one version of your product over an agreed window and delivers a report. It is valuable, and some buyers require one. ZeroQuarry is a subscription: test every pull request or release, retest a fix the day it merges, and export a report whenever someone asks. You may want both: a human pentest when a buyer requires it, and ZeroQuarry for what ships in between."],
+    ["Is model usage included?", "No. Hosted model usage is billed separately from the subscription, based on what your scans use. If you connect your own provider key, the provider bills you directly and ZeroQuarry adds nothing for those calls; your plan and credits stay the same. Private runners need your own keys for every stage."],
     ["Can we add capacity without changing plans?", "Yes. Add protected products or bundles of 25 monthly credits. If that becomes a recurring pattern, moving to the next plan will usually provide better economics and more operating controls."],
-    ["Can ZeroQuarry support penetration test and compliance evidence?", "Yes. ZeroQuarry assesses the authorized product boundary, challenges the findings, records the methodology and evidence, tracks remediation and retests, and produces the report. Any buyer-specific evidence requirements are captured during scoping."],
-  ];
+      ];
   const body = `<main>
   <section class="pricing-hero">
     <div class="container pricing-hero-grid">
       <div>
-        <span class="eyebrow"><span class="tag">PRICING</span><span>Account pricing. Not per-seat pricing.</span></span>
-        <h1 class="headline pricing-headline"><span class="block">Security leverage</span><span class="block thin">at developer-tool <em>prices.</em></span></h1>
-        <p class="lede">Try ZeroQuarry free for 30 days, then from $40 a month per account — not per seat. Collaborators, validation, reports, and evidence sharing are included; you spend credits only on the tests themselves.</p>
+        <span class="eyebrow"><span class="tag">PRICING</span><span>One price per account, collaborators included</span></span>
+        <h1 class="headline pricing-headline"><span class="block">Security testing</span><span class="block thin">from $40 <em>a month.</em></span></h1>
+        <p class="lede">Try ZeroQuarry free for 30 days with no card. After that, plans start at $40 a month for the whole account. Collaborators, validation, reports, and evidence shares are included; you only spend credits on the tests themselves.</p>
         <div class="hero-ctas"><a class="btn btn-primary" href="${signupUrls.general}?source=pricing">Start free trial <span class="arr">-&gt;</span></a><a class="btn btn-ghost" href="#plans">Compare plans</a></div>
       </div>
-      <div class="pricing-terminal" aria-label="ZeroQuarry pricing model">
-        <div class="console-head"><span class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></span><span class="console-title"><span class="tbl">compare://</span>developer-tool</span><span class="console-meta"><span class="live">DIFFERENT</span></span></div>
-        <div class="pricing-terminal-body"><div><span class="muted">$</span> plan select developer --annual</div><div><span class="ok">$40/mo</span> one account · three collaborators</div><div><span class="muted">$</span> run security-review --scope pr</div><div><span class="ok">validated</span> finding · proof · patch · retest</div><div><span class="muted">$</span> export evidence --audience customer</div><div><span class="ok">ready</span> this is security operations, not autocomplete</div></div>
+      <div class="pricing-terminal" aria-label="What a credit buys">
+        <div class="console-head"><span class="console-title">What a credit buys</span></div>
+        <div class="pricing-terminal-body"><div><span class="ok">1 credit</span> one pull-request or changed-file review</div><div><span class="ok">5 credits</span> one full source, binary, or live assessment</div><div><span class="ok">0 credits</span> validation, decisions, reports, and evidence shares</div><div><span class="muted">Developer plan:</span> 10 credits a month, for example 2 full assessments or 10 pull-request reviews</div></div>
       </div>
     </div>
   </section>
 
   <section class="pricing-section" id="plans"><div class="container">
-    <div class="section-head"><div><div class="tag">Plans</div><h2>Start free. Expand when the <em>work expands.</em></h2></div></div>
+    <div class="section-head"><div><div class="tag">Plans</div><h2>Pick the plan that fits <em>what you ship.</em></h2></div></div>
     <input class="billing-choice" type="radio" name="billing-period" id="billing-annual" checked>
     <input class="billing-choice" type="radio" name="billing-period" id="billing-monthly">
     <div class="billing-toggle" role="group" aria-label="Billing period"><label for="billing-annual">Annual <strong>save 20%</strong></label><label for="billing-monthly">Monthly</label></div>
@@ -1726,9 +1722,10 @@ function pricingPage() {
       <article class="price-card"><div class="plan-kicker">Build securely</div><h2>Developer</h2><p class="plan-audience">For a founder or security-minded engineer adding independent review to one private product.</p><div class="price-row"><span class="price annual-price">$40</span><span class="price monthly-price">$50</span><span class="cadence">/ month</span></div><div class="price-note annual-billing-note">$480 billed yearly · save $120</div><div class="price-note monthly-billing-note">Billed monthly · switch anytime</div><a class="btn btn-ghost plan-btn" href="${signupUrls.general}?source=pricing">Start free trial</a><ul class="plan-list"><li><span></span>1 private product</li><li><span></span><div>10 ${term("credits", "Credits are what you spend on testing: 1 for a pull-request or changed-file review, 5 for a full assessment. Reports, decisions, and sharing spend none.")} each month</div></li><li><span></span>3 collaborators</li><li><span></span>Source, scheduled, and PR review, incl. dependencies and IaC</li><li><span></span>Adversarial validation and patch proposals</li><li><span></span>5 controlled evidence shares</li></ul></article>
       <article class="price-card featured"><div class="plan-ribbon">Most popular</div><div class="plan-kicker">Establish coverage</div><h2>Coverage</h2><p class="plan-audience">For a team establishing repeatable testing, remediation, and evidence around one product.</p><div class="price-row"><span class="price annual-price">$160</span><span class="price monthly-price">$200</span><span class="cadence">/ month</span></div><div class="price-note annual-billing-note">$1,920 billed yearly · save $480</div><div class="price-note monthly-billing-note">Billed monthly · switch anytime</div><a class="btn btn-primary plan-btn" href="${signupUrls.general}?source=pricing">Start free trial <span class="arr">-&gt;</span></a><ul class="plan-list"><li><span></span><div>1 ${term("protected product", "One product or service with its own codebase, release boundary, and evidence history. A monorepo can count as one; unrelated products with separate owners count separately.")}</div></li><li><span></span><div>50 ${term("credits", "Credits are what you spend on testing: 1 for a pull-request or changed-file review, 5 for a full assessment. Reports, decisions, and sharing spend none.")} each month</div></li><li><span></span><div>15 collaborators, 3 ${term("concurrent assessments", "How many assessments can run at the same moment, so a full review doesn't wait in line behind a pull-request check.")}</div></li><li><span></span>Source, binary, and authorized live testing</li><li><span></span>Jira and Linear routing, patches, and retests</li><li><span></span><div>25 ${term("controlled evidence shares", "A private, read-only link to specific evidence: named recipient, password-protected, expiring, and revocable. Share proof with a customer or auditor without granting account access.")}</div></li></ul></article>
       <article class="price-card"><div class="plan-kicker">Operate continuously</div><h2>Operations</h2><p class="plan-audience">For teams running recurring review, inbound report triage, and remediation across several products.</p><div class="price-row"><span class="price annual-price">$400</span><span class="price monthly-price">$500</span><span class="cadence">/ month</span></div><div class="price-note annual-billing-note">$4,800 billed yearly · save $1,200</div><div class="price-note monthly-billing-note">Billed monthly · switch anytime</div><a class="btn btn-ghost plan-btn" href="${signupUrls.general}?source=pricing">Start free trial</a><ul class="plan-list"><li><span></span><div>5 ${term("protected products", "One product or service with its own codebase, release boundary, and evidence history. A monorepo can count as one; unrelated products with separate owners count separately.")}</div></li><li><span></span><div>200 ${term("credits", "Credits are what you spend on testing: 1 for a pull-request or changed-file review, 5 for a full assessment. Reports, decisions, and sharing spend none.")} each month</div></li><li><span></span><div>50 collaborators, 8 ${term("concurrent assessments", "How many assessments can run at the same moment, so a full review doesn't wait in line behind a pull-request check.")}</div></li><li><span></span>Inbound report triage and GitHub autofix</li><li><span></span>Jira, Linear, ServiceNow, and custom reports</li><li><span></span><div>100 ${term("controlled evidence shares", "A private, read-only link to specific evidence: named recipient, password-protected, expiring, and revocable. Share proof with a customer or auditor without granting account access.")}</div></li></ul></article>
-      <article class="price-card"><div class="plan-kicker">Standardize</div><h2>Portfolio</h2><p class="plan-audience">For security teams standardizing decisions, automation, and assurance across a product portfolio.</p><div class="price-row"><span class="price annual-price">$800</span><span class="price monthly-price">$1,000</span><span class="cadence">/ month</span></div><div class="price-note annual-billing-note">$9,600 billed yearly · save $2,400</div><div class="price-note monthly-billing-note">Billed monthly · switch anytime</div><a class="btn btn-ghost plan-btn" href="${signupUrls.general}?source=pricing">Start free trial</a><ul class="plan-list"><li><span></span><div>15 ${term("protected products", "One product or service with its own codebase, release boundary, and evidence history. A monorepo can count as one; unrelated products with separate owners count separately.")}</div></li><li><span></span><div>600 ${term("credits", "Credits are what you spend on testing: 1 for a pull-request or changed-file review, 5 for a full assessment. Reports, decisions, and sharing spend none.")} each month</div></li><li><span></span><div>150 collaborators, 20 ${term("concurrent assessments", "How many assessments can run at the same moment, so a full review doesn't wait in line behind a pull-request check.")}</div></li><li><span></span>Portfolio-wide triage, autofix, and reporting</li><li><span></span>Workspace appearance and priority rollout</li><li><span></span>500 controlled shares, up to 365 days</li></ul></article>
+      <article class="price-card"><div class="plan-kicker">Standardize</div><h2>Portfolio</h2><p class="plan-audience">For security teams running the same process across many products.</p><div class="price-row"><span class="price annual-price">$800</span><span class="price monthly-price">$1,000</span><span class="cadence">/ month</span></div><div class="price-note annual-billing-note">$9,600 billed yearly · save $2,400</div><div class="price-note monthly-billing-note">Billed monthly · switch anytime</div><a class="btn btn-ghost plan-btn" href="${signupUrls.general}?source=pricing">Start free trial</a><ul class="plan-list"><li><span></span><div>15 ${term("protected products", "One product or service with its own codebase, release boundary, and evidence history. A monorepo can count as one; unrelated products with separate owners count separately.")}</div></li><li><span></span><div>600 ${term("credits", "Credits are what you spend on testing: 1 for a pull-request or changed-file review, 5 for a full assessment. Reports, decisions, and sharing spend none.")} each month</div></li><li><span></span><div>150 collaborators, 20 ${term("concurrent assessments", "How many assessments can run at the same moment, so a full review doesn't wait in line behind a pull-request check.")}</div></li><li><span></span>Portfolio-wide triage, autofix, and reporting</li><li><span></span>Workspace appearance and priority rollout</li><li><span></span>500 controlled shares, up to 365 days</li></ul></article>
     </div>
-    <div class="enterprise-strip"><div><span class="plan-kicker">Enterprise</span><h3>Need private-network execution or a custom operating boundary?</h3><p>Enterprise includes customer-controlled ${term("runner pools", "A named set of scan runners inside your own network, on hardware you control. They reach private repositories and internal targets over outbound-only connections; only allowlisted finding metadata leaves.")} for private Git and authorized internal targets, with custom capacity, storage, procurement, assurance, and rollout terms.</p></div><a class="btn btn-ghost" href="/request-scan/">Design Enterprise</a></div>
+    <div class="enterprise-strip"><div><span class="plan-kicker">Enterprise</span><h3>Need scans to run inside your own network?</h3><p>Enterprise includes customer-controlled ${term("runner pools", "A named set of scan runners inside your own network, on hardware you control. They reach private repositories and internal targets over outbound-only connections; only allowlisted finding metadata leaves.")} for private Git and authorized internal targets, with custom capacity, storage, procurement, assurance, and rollout terms.</p></div><a class="btn btn-ghost" href="/request-scan/">Talk to us about Enterprise</a></div>
+    <p class="pricing-footnote">Need a pentest report for a customer or an auditor? <a href="#faq-pentest">Here is how that works.</a></p>
   </div></section>
 
   <section class="pricing-section compact"><div class="container">
@@ -1737,20 +1734,15 @@ function pricingPage() {
   </div></section>
 
   <section class="pricing-section compact"><div class="container">
-    <div class="section-head"><div><div class="tag">The difference</div><h2>Every plan runs the same <em>loop.</em></h2></div></div>
-    <div class="included-grid"><div class="included-item"><div class="included-code">TEST</div><h3>Find what ships</h3><p>Review source, release artifacts, binaries, and authorized live behavior across the product boundary.</p></div><div class="included-item"><div class="included-code">CHALLENGE</div><h3>Pressure-test claims</h3><p>Separate discovery from skeptical review, proof, confidence, and explicit human risk decisions.</p></div><div class="included-item"><div class="included-code">REMEDIATE</div><h3>Carry the outcome</h3><p>Generate controlled patches, route ownership, preserve approvals, and verify the actual fix.</p></div><div class="included-item"><div class="included-code">PROVE</div><h3>Answer outsiders</h3><p>Turn the same operating history into reports and controlled evidence for customers, auditors, and leadership.</p></div></div>
-  </div></section>
-
-  <section class="pricing-section compact"><div class="container">
-    <div class="section-head"><div><div class="tag">Add capacity</div><h2>Expand the constraint you actually <em>hit.</em></h2></div></div>
+    <div class="section-head"><div><div class="tag">Add capacity</div><h2>Add products or credits <em>without changing plans.</em></h2></div></div>
     <div class="pricing-addon-grid"><article><span>Product coverage</span><h3>+$80 / month</h3><p>One additional ${term("protected product", "One product or service with its own codebase, release boundary, and evidence history. A monorepo can count as one; unrelated products with separate owners count separately.")} on annual billing; $100 when billed monthly.</p></article><article><span>Assessment capacity</span><h3>+$40 / month</h3><p>Twenty-five additional credits on annual billing; $50 when billed monthly. A focused review spends 1 credit; a full assessment spends 5.</p></article></div>
   </div></section>
 
   <section class="pricing-section compact"><div class="container">
-    <div class="section-head"><div><div class="tag">Pricing FAQ</div><h2>Questions that come up before <em>purchase.</em></h2></div></div>
-    <div class="faq-list">${faqs.map(([question, answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`).join("")}</div>
+    <div class="section-head"><div><div class="tag">Pricing FAQ</div><h2>Pricing <em>questions.</em></h2></div></div>
+    <div class="faq-list">${faqs.map(([question, answer, id]) => `<details${id ? ` id="${id}"` : ""}><summary>${question}</summary><p>${answer}</p></details>`).join("")}</div>
   </div></section>
-  ${renderCta("Start with the product you are shipping now.", "Try one private product for 30 days without a card. Choose a paid plan only after the workflow has earned a place in your security operation.", signupUrls.general, "Start 30-day trial")}
+  ${renderCta("Start with the product you are shipping now.", "Try one private product for 30 days without a card. Pick a paid plan once you have seen what it finds.", signupUrls.general, "Start 30-day trial")}
   </main>`;
   const schemas = [breadcrumbData([{ name: "ZeroQuarry", href: "/" }, { name: "Pricing", href: "/pricing" }]), { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "ZeroQuarry", applicationCategory: "SecurityApplication", operatingSystem: "Web", url: `${siteUrl}/pricing`, offers: [{ "@type": "Offer", name: "OSS", price: "0", priceCurrency: "USD" }, { "@type": "Offer", name: "Developer", price: "480", priceCurrency: "USD", priceSpecification: { "@type": "UnitPriceSpecification", price: "480", priceCurrency: "USD", unitText: "YEAR" } }, { "@type": "Offer", name: "Coverage", price: "1920", priceCurrency: "USD", priceSpecification: { "@type": "UnitPriceSpecification", price: "1920", priceCurrency: "USD", unitText: "YEAR" } }, { "@type": "Offer", name: "Operations", price: "4800", priceCurrency: "USD", priceSpecification: { "@type": "UnitPriceSpecification", price: "4800", priceCurrency: "USD", unitText: "YEAR" } }, { "@type": "Offer", name: "Portfolio", price: "9600", priceCurrency: "USD", priceSpecification: { "@type": "UnitPriceSpecification", price: "9600", priceCurrency: "USD", unitText: "YEAR" } }] }];
   return layout({ title: "AI Security Review Pricing from $40 per Month | ZeroQuarry", description: "Try ZeroQuarry free for 30 days or protect a private product from $40 per month annually. Free accounts are also available for eligible open-source maintainers.", canonical: `${siteUrl}/pricing`, active: "pricing", body, schemas });
@@ -1758,12 +1750,12 @@ function pricingPage() {
 
 function requestScanPage() {
   const body = `<main>
-  <section class="pricing-hero"><div class="container pricing-hero-grid"><div><span class="eyebrow"><span class="tag">WORKING SESSION</span><span>Start with one real security decision</span></span><h1 class="headline pricing-headline"><span class="block">Show us where</span><span class="block thin">security work is</span><span class="block thin"><em>getting stuck.</em></span></h1><p class="lede">Bring a repository, release, authorized application, researcher report, or customer evidence request. We will map the workflow and show where ZeroQuarry can assess, validate, route, fix, retest, and prove the outcome.</p></div><div class="pricing-terminal" aria-label="ZeroQuarry working session"><div class="console-head"><span class="traffic"><span class="r"></span><span class="y"></span><span class="g"></span></span><span class="console-title"><span class="tbl">evaluate://</span>one-real-workflow</span><span class="console-meta"><span class="live">SCOPED</span></span></div><div class="pricing-terminal-body"><div><span class="muted">$</span> choose --moment merge,release,report,customer</div><div><span class="ok">ok</span> anchor the evaluation to a real decision</div><div><span class="muted">$</span> scope --target explicit --authority explicit</div><div><span class="ok">ok</span> boundaries stay controlled</div><div><span class="muted">$</span> follow --through validation,fix,retest,evidence</div><div><span class="ok">ok</span> evaluate the operating outcome, not a demo alert</div></div></div></div></section>
-  <section class="pricing-section compact"><div class="container"><div class="contact-panel"><div><div class="tag">Your workflow</div><h2>What should ZeroQuarry help you decide?</h2><p>Enough context to choose a useful starting point is better than a long requirements document. We will follow up to confirm authorization and scope before any testing.</p><ul class="contact-points"><li>What decision or handoff is slow, risky, or manual today?</li><li>Which code, artifact, application, or report is safe to use for evaluation?</li><li>Who needs the outcome: engineering, security, leadership, a customer, or an auditor?</li><li>What would make the evaluation credible enough to expand?</li></ul></div>
+  <section class="pricing-hero"><div class="container pricing-hero-grid"><div><span class="eyebrow"><span class="tag">TALK TO US</span><span>A working session on your own product</span></span><h1 class="headline pricing-headline"><span class="block">Tell us what you</span><span class="block thin">need tested.</span><span class="block thin"><em>Shane replies within a business day.</em></span></h1><p class="lede">Your request goes straight to Shane Connelly, ZeroQuarry's founder. You'll get a personal reply confirming what you are allowed to have tested and what you need from it. Then we run ZeroQuarry together on one real piece of work, such as a repository, a release, a researcher's report, or a customer's evidence request, and go through what it finds.</p></div><div class="pricing-terminal" aria-label="What happens after you submit"><div class="console-head"><span class="console-title">What happens after you submit</span></div><div class="pricing-terminal-body"><div><span class="ok">1</span> A reply from Shane within one business day, with any questions</div><div><span class="ok">2</span> Agreement on what may be tested and who owns the decision</div><div><span class="ok">3</span> A session where ZeroQuarry runs on that work and you see the results</div><div><span class="muted">No testing happens until authorization is confirmed.</span></div></div></div></div></section>
+  <section class="pricing-section compact"><div class="container"><div class="contact-panel"><div><div class="tag">Your workflow</div><h2>What should ZeroQuarry help you decide?</h2><p>Enough context to choose a useful starting point is better than a long requirements document. We will follow up to confirm authorization and scope before any testing.</p><ul class="contact-points"><li>What decision or handoff is slow, risky, or manual today?</li><li>Which code, artifact, application, or report is safe to use for evaluation?</li><li>Who needs the outcome: engineering, security, leadership, a customer, or an auditor?</li><li>What would you need to see to keep using it?</li></ul></div>
     <form class="enterprise-form" name="request-scan" method="POST" action="/request-scan/thanks/" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="request-scan"><p class="hidden-field"><label>Do not fill this out: <input name="bot-field"></label></p><label>Work email<input type="email" name="email" autocomplete="email" required></label><label>Company<input type="text" name="company" autocomplete="organization" required></label><label>Product, repo, or company URL<input type="text" name="target" autocomplete="url" required></label><label>Security moment<select name="security-moment" required><option value="baseline">Establish a product-security baseline</option><option value="pr-review">Review risky pull requests</option><option value="release">Review a release</option><option value="inbound-report">Handle an inbound vulnerability report</option><option value="customer-evidence">Answer a customer or auditor</option><option value="disclosure">Coordinate vulnerability disclosure</option><option value="other">Something else</option></select></label><label class="full">What is happening today, and what outcome do you need?<textarea name="message" rows="6" required></textarea></label><button class="btn btn-primary" type="submit">Request a working session <span class="arr">-&gt;</span></button></form>
   </div></div></section></main>`;
   const schemas = [breadcrumbData([{ name: "ZeroQuarry", href: "/" }, { name: "Working session", href: "/request-scan/" }])];
-  return layout({ title: "Evaluate ZeroQuarry on Your Product-Security Workflow", description: "Evaluate ZeroQuarry on a real repository, release, application, vulnerability report, or customer security workflow.", canonical: `${siteUrl}/request-scan/`, active: "", body, schemas });
+  return layout({ title: "Evaluate ZeroQuarry on Your Product-Security Workflow", description: "Send ZeroQuarry's founder a few details and get a working session on your own repository, release, app, or vulnerability report. Reply within one business day.", canonical: `${siteUrl}/request-scan/`, active: "", body, schemas });
 }
 
 function redirectPage(destination) {
