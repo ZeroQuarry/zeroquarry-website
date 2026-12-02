@@ -173,6 +173,35 @@
     }
   }
 
+  // On-page conversion steps that are not links or forms, reported by page
+  // scripts (connect.js) through window.zeroQuarryMarketing.track below.
+  //
+  // These ride captureMarketingEvent, so they obey the consent state exactly
+  // like marketing_cta_clicked: counted in the cookieless reduced mode before
+  // the banner is answered, full mode after an accept, nothing after a
+  // decline. They are never sent to the ChatGPT Ads pixel — a copied command
+  // is a step, not a lead, and feeding it to ad optimisation would teach the
+  // campaign to buy copy-clicks instead of accounts.
+  //
+  // The allowlists keep a page script from turning this into a free-form
+  // event pipe: only connect_* names, only short slug-like values for a
+  // handful of known keys. Nothing a visitor typed can reach an event.
+  const PAGE_EVENT_NAME = /^connect_[a-z_]{1,40}$/;
+  const PAGE_EVENT_KEYS = ['harness', 'step', 'command', 'target', 'method'];
+  const PAGE_EVENT_VALUE = /^[a-z0-9_-]{1,40}$/;
+
+  function trackPageEvent(name, properties) {
+    if (typeof name !== 'string' || !PAGE_EVENT_NAME.test(name)) return false;
+    const clean = { source_path: window.location.pathname };
+    const given = properties || {};
+    for (const key of PAGE_EVENT_KEYS) {
+      const value = given[key];
+      if (typeof value === 'string' && PAGE_EVENT_VALUE.test(value)) clean[key] = value;
+    }
+    captureMarketingEvent(name, clean);
+    return true;
+  }
+
   function setPartnerSubmissionMarker() {
     try {
       window.sessionStorage.setItem(partnerSubmissionMarker, '1');
@@ -570,6 +599,10 @@
       } catch (_) {}
       createBanner();
     },
+  };
+
+  window.zeroQuarryMarketing = {
+    track: trackPageEvent,
   };
 
   disableAnalytics();
