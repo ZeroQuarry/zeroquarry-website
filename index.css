@@ -2707,6 +2707,8 @@ section.section > .container { position: relative; z-index: 1; }
 }
 .trust-strip .trust-inner b { color: var(--ink-2); font-weight: 500; }
 .trust-strip .sep { color: var(--line-2); }
+.trust-strip a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.trust-strip a:hover, .trust-strip a:focus-visible { color: var(--ink); text-decoration-color: currentColor; }
 
 /* ============ FINDING REGISTER (hero panel) ============ */
 .finding-panel {
