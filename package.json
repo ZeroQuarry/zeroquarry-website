@@ -1,14 +1,16 @@
 {
   "scripts": {
-    "build": "node scripts/build-marketing.js && node scripts/build-research.js && node scripts/sync-static-shell.js && node scripts/generate-sitemap.js && node scripts/configure-analytics.js",
+    "build": "node scripts/build-marketing.js && node scripts/build-research.js && node scripts/sync-static-shell.js && node scripts/generate-sitemap.js && node scripts/configure-analytics.js && node scripts/stage-site.js",
     "build:marketing": "node scripts/build-marketing.js",
     "build:research": "node scripts/build-research.js",
     "build:sites": "npm run build && node scripts/build-sites-dist.js",
     "sync:shell": "node scripts/sync-static-shell.js",
     "generate:sitemap": "node scripts/generate-sitemap.js",
     "check:cta-attribution": "node scripts/check-cta-attribution.js",
-    "validate": "node scripts/validate-site.js && node scripts/check-cta-attribution.js && node scripts/check-analytics-consent.js && node scripts/check-oai-pixel.js",
+    "validate": "node scripts/validate-site.js && node scripts/check-cta-attribution.js && node scripts/check-analytics-consent.js && node scripts/check-oai-pixel.js && node scripts/check-site-stage.js",
     "check:analytics-consent": "node scripts/check-analytics-consent.js",
-    "check:oai-pixel": "node scripts/check-oai-pixel.js"
+    "check:oai-pixel": "node scripts/check-oai-pixel.js",
+    "stage": "node scripts/stage-site.js",
+    "check:site-stage": "node scripts/check-site-stage.js"
   }
 }
