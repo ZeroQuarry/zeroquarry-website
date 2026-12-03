@@ -3330,6 +3330,11 @@ html:not(.js) .connect-chips { display: none; }
   border-color: var(--green);
 }
 
+.connect-copy.copy-failed {
+  color: var(--red);
+  border-color: var(--red);
+}
+
 .connect-panel-lede code,
 .connect-note code,
 .connect-steps code,

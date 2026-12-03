@@ -109,29 +109,46 @@
     btn.addEventListener("click", function () {
       var target = document.getElementById(btn.getAttribute("data-copy-code"));
       if (!target) return;
-      var text = target.textContent;
-      track("connect_command_copied", {
-        harness: harnessOf(btn) || "none",
-        step: btn.closest(".connect-step-card") ? "ask_agent" : "add_server",
-        command: target.id.replace(/^cmd-/, "")
-      });
-      var done = function () {
-        btn.classList.add("copied");
-        var original = btn.textContent;
-        btn.textContent = "Copied \u2713";
+      var original = btn.getAttribute("data-label") || btn.textContent;
+      btn.setAttribute("data-label", original);
+      var flash = function (label, cls) {
+        btn.classList.add(cls);
+        btn.textContent = label;
         setTimeout(function () {
-          btn.classList.remove("copied");
+          btn.classList.remove(cls);
           btn.textContent = original;
-        }, 1600);
+        }, 2400);
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text); done(); });
-      } else {
-        legacyCopy(text);
-        done();
-      }
+      copyText(target.textContent, function () {
+        flash("Copied \u2713", "copied");
+        // Counted only when the clipboard actually took the command.
+        track("connect_command_copied", {
+          harness: harnessOf(btn) || "none",
+          step: btn.closest(".connect-step-card") ? "ask_agent" : "add_server",
+          command: target.id.replace(/^cmd-/, "")
+        });
+      }, function () {
+        // Never claim a copy that did not happen: the visitor would paste
+        // stale clipboard content into a terminal. Select the command so a
+        // manual copy is one keystroke away.
+        selectText(target);
+        flash(/mac/i.test(navigator.platform || "") ? "Press \u2318C to copy" : "Press Ctrl+C to copy", "copy-failed");
+      });
     });
   });
+
+  // Copies text, then calls onSuccess or onFailure. Tries the async clipboard
+  // API first and falls back to execCommand, whose result is checked rather
+  // than assumed.
+  function copyText(text, onSuccess, onFailure) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onSuccess, function () {
+        (legacyCopy(text) ? onSuccess : onFailure)();
+      });
+    } else {
+      (legacyCopy(text) ? onSuccess : onFailure)();
+    }
+  }
 
   function legacyCopy(text) {
     var ta = document.createElement("textarea");
@@ -141,8 +158,20 @@
     ta.style.opacity = "0";
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand("copy"); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand("copy") === true; } catch (e) { ok = false; }
     document.body.removeChild(ta);
+    return ok;
+  }
+
+  function selectText(node) {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(node);
+      var selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    } catch (e) {}
   }
 
   // Deep-link probe: if the click never blurs the page, the harness never
@@ -203,17 +232,13 @@
       var copy = note.querySelector('[data-handoff="copy"]');
       if (copy) {
         copy.addEventListener("click", function () {
-          var done = function () {
+          copyText(link, function () {
             copy.classList.add("copied");
             copy.textContent = "Link copied \u2713";
             track("connect_link_shared", { method: "copy" });
-          };
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(link).then(done, function () { legacyCopy(link); done(); });
-          } else {
-            legacyCopy(link);
-            done();
-          }
+          }, function () {
+            copy.textContent = "Couldn't copy \u2014 use Share or Email";
+          });
         });
       }
       var email = note.querySelector('[data-handoff="email"]');
