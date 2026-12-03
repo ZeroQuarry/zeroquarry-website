@@ -83,7 +83,20 @@ for (const file of staged.filter((f) => f.endsWith(".html"))) {
   }
 }
 
-// 4. The private side of the repository.
+// 4. llms.txt, the hand-maintained agent link list, matches the published
+// posts: every staged research post is listed, and every zeroquarry.com link
+// it carries is staged (an unpublished post must be removed by hand).
+const llms = fs.readFileSync(path.join(outDir, "llms.txt"), "utf8");
+const llmsPaths = [...llms.matchAll(/\(https:\/\/zeroquarry\.com(\/[^)\s]*)\)/g)].map((m) => m[1]);
+for (const url of llmsPaths) {
+  if (!resolves(url)) fail(`llms.txt links ${url}, which is not in the stage`);
+}
+for (const file of staged.filter((f) => /^research\/[^/]+\/index\.html$/.test(f))) {
+  const url = `/${file.replace(/index\.html$/, "")}`;
+  if (!llmsPaths.includes(url)) fail(`published post ${url} is missing from llms.txt`);
+}
+
+// 5. The private side of the repository.
 const FORBIDDEN = [
   [/^content\//, "research markdown sources (drafts included)"],
   [/^scripts\//, "build scripts"],
