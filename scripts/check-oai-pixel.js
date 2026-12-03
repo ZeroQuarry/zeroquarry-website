@@ -119,6 +119,7 @@ function run({ pageUrl = 'https://zeroquarry.com/', priorChoice = null, pixelId 
     commands: (name) => queue().filter((c) => c[0] === name),
     sdkRequested: () => scripts.some((s) => String(s.src || '').includes('bzrcdn.openai.com')),
     api: window.zeroQuarryCookieConsent,
+    marketing: window.zeroQuarryMarketing,
   };
 }
 
@@ -239,6 +240,18 @@ console.log('\nthe conversion is counted once, not on every reload');
   check('reload does not count it again',
     !reload.gtagCalls().some((c) => c[1] === 'request_scan_submitted'),
     JSON.stringify(reload.gtagCalls().filter((c) => c[0] === 'event').map((c) => c[1])));
+}
+
+console.log('\nconnect page events never reach the pixel, even after an accept');
+{
+  const r = run({ pageUrl: 'https://zeroquarry.com/connect/', priorChoice: 'accepted',
+    posthogKey: 'phc_test' });
+  r.marketing.track('connect_command_copied', { harness: 'chatgpt', step: 'add_server' });
+  r.marketing.track('connect_deeplink_clicked', { harness: 'cursor', target: 'cursor' });
+  check('no pixel measure for page steps', r.commands('measure').length === 0,
+    JSON.stringify(r.commands('measure')));
+  check('GA4 still records the step',
+    r.gtagCalls().some((c) => c[0] === 'event' && c[1] === 'connect_command_copied'));
 }
 
 console.log('');

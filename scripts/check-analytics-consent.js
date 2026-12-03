@@ -102,7 +102,14 @@ function run({ priorChoice = null } = {}) {
     },
     store: localStore,
     api: window.zeroQuarryCookieConsent,
+    marketing: window.zeroQuarryMarketing,
   };
+}
+
+function pageEvents(r, name) {
+  const ga = r.gtagCalls.filter(([cmd, n]) => cmd === 'event' && n === name).map(([, , p]) => p);
+  const ph = r.posthogCalls.filter(([cmd, n]) => cmd === 'capture' && n === name).map(([, , p]) => p);
+  return { ga, ph };
 }
 
 console.log('no prior choice -> GA4 runs reduced and cookieless');
@@ -172,6 +179,40 @@ console.log('\ndeclining after a reduced load switches GA4 off');
   r.api.decline();
   check('choice recorded as declined', r.store.get('zeroquarry_cookie_consent') === 'declined');
   check('ga-disable set', r.gaDisable === true);
+}
+
+console.log('\npage events (connect.js) follow the consent state');
+{
+  const r = run();
+  const sent = r.marketing.track('connect_command_copied',
+    { harness: 'cursor', step: 'add_server', command: 'cursor-json' });
+  const { ga, ph } = pageEvents(r, 'connect_command_copied');
+  check('accepted for an allowlisted name', sent === true);
+  check('counted in GA4 reduced mode before a choice', ga.length === 1, JSON.stringify(r.gtagCalls));
+  check('counted in PostHog reduced mode before a choice', ph.length === 1, JSON.stringify(r.posthogCalls));
+  check('carries the allowlisted properties',
+    ga[0] && ga[0].harness === 'cursor' && ga[0].step === 'add_server'
+      && ga[0].command === 'cursor-json' && ga[0].source_path === '/',
+    JSON.stringify(ga[0]));
+}
+{
+  const r = run();
+  const sent = r.marketing.track('request_scan_submitted', {});
+  check('a non-connect_ name is refused', sent === false);
+  check('and nothing is sent for it', pageEvents(r, 'request_scan_submitted').ga.length === 0);
+  r.marketing.track('connect_link_shared',
+    { method: 'Someone@Example.com', email: 'someone@example.com', harness: 'chatgpt' });
+  const [props] = pageEvents(r, 'connect_link_shared').ga;
+  check('free-form values are dropped', props && props.method === undefined, JSON.stringify(props));
+  check('unknown keys are dropped', props && props.email === undefined, JSON.stringify(props));
+  check('valid values on the same event survive', props && props.harness === 'chatgpt');
+}
+{
+  const r = run({ priorChoice: 'declined' });
+  r.marketing.track('connect_harness_selected', { harness: 'chatgpt' });
+  const { ga, ph } = pageEvents(r, 'connect_harness_selected');
+  check('declined -> no GA4 page event', ga.length === 0, JSON.stringify(r.gtagCalls));
+  check('declined -> no PostHog page event', ph.length === 0);
 }
 
 console.log('');

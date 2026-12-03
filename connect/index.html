@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Connect your agent to ZeroQuarry in about a minute | ZeroQuarry</title>
-<meta name="description" content="Most agents don't write secure code. Add the ZeroQuarry MCP server to Claude, Cursor, VS Code, Codex, or any MCP-capable harness in about a minute — approve the sign-in and your agent is ready for its first scan." />
+<meta name="description" content="Most agents don't write secure code. Add the ZeroQuarry MCP server to Claude, ChatGPT, Cursor, VS Code, Codex, or any MCP-capable harness in about a minute — approve the sign-in and your agent is ready for its first scan." />
 <link rel="canonical" href="https://zeroquarry.com/connect/" />
 <meta property="og:title" content="Connect your agent to ZeroQuarry in about a minute | ZeroQuarry" />
 <meta property="og:description" content="Most agents don't write secure code. Add the ZeroQuarry MCP server in about a minute — approve the sign-in and your agent is ready for its first scan." />
@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="../cookie-consent.css" />
 <script src="../cookie-consent.js" data-analytics-id="G-ZRT44MWJT1" data-oai-pixel-id="WqjLdm3BmjRHhvcd6Nnh1E" defer></script>
 <script src="../index.js?v=20261203-trust-links" defer></script>
-<script src="../connect.js?v=20261111-connect" defer></script>
+<script src="../connect.js?v=20261202-measure" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ZeroQuarry","item":"https://zeroquarry.com/"},{"@type":"ListItem","position":2,"name":"Connect your agent","item":"https://zeroquarry.com/connect/"}]}</script>
 </head>
 <body>
@@ -117,12 +117,20 @@
 
   <section class="connect-flow">
     <div class="container">
-      <div class="connect-mobile" id="connect-mobile">On a phone? Open <code>zeroquarry.com/connect</code> on the machine where your agent runs.</div>
+      <div class="connect-mobile" id="connect-mobile">
+        <p>On a phone? Your agent runs on your computer. Send yourself this page and finish there.</p>
+        <div class="connect-deeplink-row">
+          <button class="connect-copy" type="button" data-handoff="share" hidden>Share link</button>
+          <button class="connect-copy" type="button" data-handoff="copy">Copy link</button>
+          <a class="connect-copy" data-handoff="email" href="mailto:?subject=Connect%20my%20agent%20to%20ZeroQuarry&amp;body=https%3A%2F%2Fzeroquarry.com%2Fconnect%2F">Email it to myself</a>
+        </div>
+      </div>
 
       <h2 class="connect-stepbar"><span class="n">1</span> Add the server &mdash; pick your harness</h2>
       <div class="connect-picker" id="connect-picker">
         <div class="connect-chips" role="tablist" aria-label="Choose your agent harness">
           <button class="connect-chip" role="tab" id="tab-generic" aria-controls="panel-generic" data-harness="generic" type="button">Generic</button>
+          <button class="connect-chip" role="tab" id="tab-chatgpt" aria-controls="panel-chatgpt" data-harness="chatgpt" type="button">ChatGPT</button>
           <button class="connect-chip" role="tab" id="tab-claude-desktop" aria-controls="panel-claude-desktop" data-harness="claude-desktop" type="button">Claude Desktop</button>
           <button class="connect-chip" role="tab" id="tab-claude-code" aria-controls="panel-claude-code" data-harness="claude-code" type="button">Claude Code</button>
           <button class="connect-chip" role="tab" id="tab-cursor" aria-controls="panel-cursor" data-harness="cursor" type="button">Cursor</button>
@@ -148,6 +156,19 @@
                 <button class="connect-copy" type="button" data-copy-code="cmd-other-url">Copy</button>
               </div>
             </div>
+          </section>
+
+          <section class="connect-panel" role="tabpanel" id="panel-chatgpt" aria-labelledby="tab-chatgpt">
+            <!-- Unverified against OpenAI's live UI: the proxy blocked OpenAI's docs while this was written, and the menu names have changed more than once. Re-check against OpenAI's guide before naming exact menus here. -->
+            <p class="connect-panel-lede">In ChatGPT on the web, open your settings and add a custom app (ChatGPT has also called these connectors) for a remote MCP server. Menu names and which plans can do this change often &mdash; <a href="https://developers.openai.com/api/docs/guides/developer-mode" target="_blank" rel="noopener noreferrer">OpenAI's current steps</a>. Some plans need Developer mode turned on first.</p>
+            <div class="connect-cmd">
+              <span class="connect-cmd-label">Name it ZeroQuarry, paste this URL, choose OAuth</span>
+              <div class="connect-cmd-body">
+                <code id="cmd-chatgpt-url">https://mcp.zeroquarry.com/</code>
+                <button class="connect-copy" type="button" data-copy-code="cmd-chatgpt-url">Copy</button>
+              </div>
+            </div>
+            <p class="connect-note">Then turn ZeroQuarry on in a chat and approve the sign-in when ChatGPT opens it.</p>
           </section>
 
           <section class="connect-panel" role="tabpanel" id="panel-claude-desktop" aria-labelledby="tab-claude-desktop">
@@ -221,7 +242,7 @@
 
         </div>
       </div>
-      <p class="connect-fine">Your browser will ask you to approve the ZeroQuarry sign-in &mdash; approving creates your account and starts the 30-day trial. No form, no credit card. Prefer an account first? <a href="https://console.zeroquarry.com/login">Sign in</a>.</p>
+      <p class="connect-fine">Your browser will ask you to approve the ZeroQuarry sign-in &mdash; approving creates your account and starts the 30-day trial. No form, no credit card. Prefer an account first? <a href="https://console.zeroquarry.com/register?source=connect">Start your trial here</a>, then connect. Already have one? <a href="https://console.zeroquarry.com/login">Sign in</a>.</p>
 
       <div class="connect-step-card">
         <h2 class="connect-stepbar"><span class="n">2</span> Ask your agent</h2>

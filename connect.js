@@ -8,6 +8,21 @@
   var panels = Array.prototype.slice.call(picker.querySelectorAll(".connect-panel"));
   var chipsBox = picker.querySelector(".connect-chips");
 
+  // Conversion steps on this page are copies, harness picks and deep-link
+  // clicks, not links to the console, so cookie-consent.js never sees them on
+  // its own. It owns consent and the allowlist; this only names the step.
+  function track(name, props) {
+    try {
+      if (window.zeroQuarryMarketing && window.zeroQuarryMarketing.track) {
+        window.zeroQuarryMarketing.track(name, props || {});
+      }
+    } catch (e) {}
+  }
+  function harnessOf(el) {
+    var panel = el && el.closest && el.closest(".connect-panel");
+    return panel ? panel.id.replace(/^panel-/, "") : "";
+  }
+
   function detectOS() {
     var s = "";
     try { s = ((navigator.userAgentData && navigator.userAgentData.platform) || "") + " " + (navigator.userAgent || ""); } catch (e) {}
@@ -40,7 +55,26 @@
       if (chip) chipsBox.appendChild(chip);
     });
   }
-  var preferredChip = chipFor("generic") || chips[0];
+  // A campaign link can name the harness (?harness=chatgpt), and a visitor
+  // arriving from ChatGPT (an ad or a shared answer) starts on its panel.
+  // Read from this page's own URL and referrer only; nothing is stored.
+  function requestedHarness() {
+    var named = "";
+    var source = "";
+    try {
+      var params = new URLSearchParams(window.location.search);
+      named = (params.get("harness") || "").toLowerCase();
+      source = (params.get("utm_source") || "").toLowerCase();
+    } catch (e) {}
+    if (named && chipFor(named)) return named;
+    var referrerHost = "";
+    try { referrerHost = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+    if (/(^|\.)(chatgpt\.com|openai\.com)$/.test(referrerHost) || /chatgpt|openai/.test(source)) {
+      return chipFor("chatgpt") ? "chatgpt" : "";
+    }
+    return "";
+  }
+  var preferredChip = chipFor(requestedHarness()) || chipFor("generic") || chips[0];
 
   function activate(name) {
     chips.forEach(function (c) {
@@ -55,7 +89,9 @@
   }
   chips.forEach(function (chip) {
     chip.addEventListener("click", function () {
-      activate(chip.getAttribute("data-harness"));
+      var name = chip.getAttribute("data-harness");
+      activate(name);
+      track("connect_harness_selected", { harness: name });
     });
   });
   if (preferredChip) activate(preferredChip.getAttribute("data-harness"));
@@ -74,6 +110,11 @@
       var target = document.getElementById(btn.getAttribute("data-copy-code"));
       if (!target) return;
       var text = target.textContent;
+      track("connect_command_copied", {
+        harness: harnessOf(btn) || "none",
+        step: btn.closest(".connect-step-card") ? "ask_agent" : "add_server",
+        command: target.id.replace(/^cmd-/, "")
+      });
       var done = function () {
         btn.classList.add("copied");
         var original = btn.textContent;
@@ -110,11 +151,13 @@
     link.addEventListener("click", function () {
       var panel = link.closest(".connect-panel");
       var fallback = panel && panel.querySelector(".connect-fallback");
+      var scheme = (link.getAttribute("href") || "").split(":")[0].toLowerCase();
+      track("connect_deeplink_clicked", { harness: harnessOf(link), target: scheme });
       if (!fallback) return;
       fallback.classList.remove("show");
       var opened = false;
       var onOpen = function () { opened = true; cleanup(); };
-      var timer = setTimeout(function () { cleanup(); if (!opened) fallback.classList.add("show"); }, 1800);
+      var timer = setTimeout(function () { cleanup(); if (!opened) { fallback.classList.add("show"); track("connect_deeplink_fallback_shown", { harness: harnessOf(link), target: scheme }); } }, 1800);
       function cleanup() {
         clearTimeout(timer);
         window.removeEventListener("blur", onOpen);
@@ -126,9 +169,59 @@
     });
   });
 
-  // Phones and tablets: point the visitor at the machine their agent runs on.
+  // Phones and tablets: the agent runs on a computer, so give the visitor a
+  // way to carry this page there instead of a dead end. The link keeps this
+  // visit's campaign parameters so the later desktop visit is still counted
+  // against the ad or post that produced it. Share, copy and mailto collect
+  // nothing: the visitor picks the recipient in their own app.
+  function handoffUrl() {
+    var url = new URL(window.location.origin + window.location.pathname);
+    try {
+      var params = new URLSearchParams(window.location.search);
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "harness"].forEach(function (key) {
+        var value = params.get(key);
+        if (value) url.searchParams.set(key, value);
+      });
+    } catch (e) {}
+    url.searchParams.set("handoff", "mobile");
+    return url.toString();
+  }
   if (/android|iphone|ipad|ipod|mobile|silk/i.test(navigator.userAgent || "")) {
     var note = document.getElementById("connect-mobile");
-    if (note) note.classList.add("show");
+    if (note) {
+      note.classList.add("show");
+      var link = handoffUrl();
+      var share = note.querySelector('[data-handoff="share"]');
+      if (share && navigator.share) {
+        share.hidden = false;
+        share.addEventListener("click", function () {
+          navigator.share({ title: "Connect your agent to ZeroQuarry", url: link }).then(function () {
+            track("connect_link_shared", { method: "share" });
+          }, function () {});
+        });
+      }
+      var copy = note.querySelector('[data-handoff="copy"]');
+      if (copy) {
+        copy.addEventListener("click", function () {
+          var done = function () {
+            copy.classList.add("copied");
+            copy.textContent = "Link copied \u2713";
+            track("connect_link_shared", { method: "copy" });
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(link).then(done, function () { legacyCopy(link); done(); });
+          } else {
+            legacyCopy(link);
+            done();
+          }
+        });
+      }
+      var email = note.querySelector('[data-handoff="email"]');
+      if (email) {
+        email.setAttribute("href", "mailto:?subject=" + encodeURIComponent("Connect my agent to ZeroQuarry")
+          + "&body=" + encodeURIComponent("Open this on the computer where your agent runs: " + link));
+        email.addEventListener("click", function () { track("connect_link_shared", { method: "email" }); });
+      }
+    }
   }
 })();

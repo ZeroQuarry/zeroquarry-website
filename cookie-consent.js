@@ -173,6 +173,35 @@
     }
   }
 
+  // On-page conversion steps that are not links or forms, reported by page
+  // scripts (connect.js) through window.zeroQuarryMarketing.track below.
+  //
+  // These ride captureMarketingEvent, so they obey the consent state exactly
+  // like marketing_cta_clicked: counted in the cookieless reduced mode before
+  // the banner is answered, full mode after an accept, nothing after a
+  // decline. They are never sent to the ChatGPT Ads pixel — a copied command
+  // is a step, not a lead, and feeding it to ad optimisation would teach the
+  // campaign to buy copy-clicks instead of accounts.
+  //
+  // The allowlists keep a page script from turning this into a free-form
+  // event pipe: only connect_* names, only short slug-like values for a
+  // handful of known keys. Nothing a visitor typed can reach an event.
+  const PAGE_EVENT_NAME = /^connect_[a-z_]{1,40}$/;
+  const PAGE_EVENT_KEYS = ['harness', 'step', 'command', 'target', 'method'];
+  const PAGE_EVENT_VALUE = /^[a-z0-9_-]{1,40}$/;
+
+  function trackPageEvent(name, properties) {
+    if (typeof name !== 'string' || !PAGE_EVENT_NAME.test(name)) return false;
+    const clean = { source_path: window.location.pathname };
+    const given = properties || {};
+    for (const key of PAGE_EVENT_KEYS) {
+      const value = given[key];
+      if (typeof value === 'string' && PAGE_EVENT_VALUE.test(value)) clean[key] = value;
+    }
+    captureMarketingEvent(name, clean);
+    return true;
+  }
+
   function setPartnerSubmissionMarker() {
     try {
       window.sessionStorage.setItem(partnerSubmissionMarker, '1');
@@ -259,6 +288,44 @@
     return params;
   }
 
+  // The console, plus our own lead forms: a "Talk to us" or partner lead is
+  // otherwise a Netlify form row with no idea which page or campaign produced
+  // it. Each form copies utm (and ref, where it has the field) off its own URL.
+  const attributedFormPath = /^\/(?:request-scan|partners)\/?$/;
+
+  function isAttributedDestination(destination) {
+    if (destination.hostname === 'console.zeroquarry.com') return true;
+    return destination.hostname === window.location.hostname
+      && attributedFormPath.test(destination.pathname)
+      && destination.pathname !== window.location.pathname;
+  }
+
+  function sameSiteReferrerPath() {
+    try {
+      const referrer = new URL(document.referrer || '');
+      return referrer.hostname === window.location.hostname ? referrer.pathname : '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  // Fills the request form's hidden attribution fields from this page's own
+  // URL (stamped by the link that brought the visitor here), falling back to
+  // a same-site Referer path. Nothing is stored: it is submitted only if the
+  // visitor sends the form.
+  function fillRequestScanAttribution() {
+    const form = document.forms && document.forms[requestScanFormName];
+    if (!form || !form.elements) return;
+    const current = new URL(window.location.href);
+    for (const key of [...campaignParams, 'ref']) {
+      const field = form.elements[key];
+      if (!field) continue;
+      let value = current.searchParams.get(key) || '';
+      if (!value && key === 'ref') value = sameSiteReferrerPath();
+      if (value) field.value = value.slice(0, 160);
+    }
+  }
+
   function decorateConsoleLink(link) {
     if (!link || link.dataset.attributionStamped === '1') return;
     let destination;
@@ -267,7 +334,7 @@
     } catch (_) {
       return;
     }
-    if (destination.hostname !== 'console.zeroquarry.com') return;
+    if (!isAttributedDestination(destination)) return;
     if (destination.searchParams.has('ref')) return;
     link.dataset.attributionStamped = '1';
     for (const [key, value] of attributionParams()) {
@@ -330,6 +397,7 @@
     if (marketingTrackingInstalled) return;
     marketingTrackingInstalled = true;
     decorateConsoleLinks();
+    fillRequestScanAttribution();
     document.addEventListener('click', (event) => {
       const link = event.target && event.target.closest && event.target.closest('a[href]');
       if (!link) return;
@@ -570,6 +638,10 @@
       } catch (_) {}
       createBanner();
     },
+  };
+
+  window.zeroQuarryMarketing = {
+    track: trackPageEvent,
   };
 
   disableAnalytics();
