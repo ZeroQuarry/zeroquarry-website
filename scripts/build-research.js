@@ -709,15 +709,41 @@ function renderIndex(posts) {
   });
 }
 
-function loadPosts() {
+function loadAllPosts() {
   return fs.readdirSync(contentDir)
     .filter((file) => file.endsWith('.md'))
     .map((file) => {
       const raw = fs.readFileSync(path.join(contentDir, file), 'utf8');
       return parseFrontmatter(raw);
-    })
-    .filter((post) => post.data.published !== false && post.data.draft !== true)
+    });
+}
+
+function isPublished(post) {
+  return post.data.published !== false && post.data.draft !== true;
+}
+
+function loadPosts() {
+  return loadAllPosts()
+    .filter(isPublished)
     .sort((a, b) => String(b.data.date).localeCompare(String(a.data.date)));
+}
+
+// A post moved back to `draft: true` (or `published: false`) must come down:
+// its previously built page would otherwise stay on disk, deployed, and in
+// the sitemap (generate-sitemap.js lists every indexable page it finds).
+// Only built, indexable output is removed. An untracked draft preview carries
+// a noindex robots meta (see AGENTS.md) and is left alone.
+const NOINDEX = /<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i;
+function removeUnpublishedOutput(allPosts, publishedSlugs) {
+  for (const post of allPosts) {
+    const slug = post.data.slug;
+    if (!slug || isPublished(post) || publishedSlugs.has(slug)) continue;
+    const file = path.join(outputDir, slug, 'index.html');
+    if (!fs.existsSync(file) || NOINDEX.test(fs.readFileSync(file, 'utf8'))) continue;
+    fs.rmSync(file);
+    if (fs.readdirSync(path.dirname(file)).length === 0) fs.rmdirSync(path.dirname(file));
+    console.log(`removed ${path.relative(root, file)} (post is unpublished)`);
+  }
 }
 
 function ensureDir(dir) {
@@ -738,3 +764,4 @@ for (const post of posts) {
   }
   writeFile(path.join(outputDir, post.data.slug, 'index.html'), renderPost(post));
 }
+removeUnpublishedOutput(loadAllPosts(), new Set(posts.map((post) => post.data.slug)));
