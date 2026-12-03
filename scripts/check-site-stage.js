@@ -16,6 +16,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { stage } = require("./site-files");
+const { assetVersion } = require("./site-shell");
 
 let failures = 0;
 function fail(message) {
@@ -70,7 +71,19 @@ for (const file of staged.filter((f) => f.endsWith(".html"))) {
   }
 }
 
-// 3. The private side of the repository.
+// 3. Shared assets carry the current cache-busting version. Bumping
+// assetVersion only busts a cache for references that actually use it;
+// index.css was once left bare on 30 pages while research pages versioned it.
+const VERSIONED = /\s(?:href|src)=["']([^"']*\/?(?:index\.css|marketing\.css|index\.js)(?:\?[^"']*)?)["']/gi;
+for (const file of staged.filter((f) => f.endsWith(".html"))) {
+  const html = fs.readFileSync(path.join(outDir, file), "utf8");
+  for (const [, ref] of html.matchAll(VERSIONED)) {
+    if (/^(?:[a-z]+:)?\/\//i.test(ref)) continue;
+    if (!ref.endsWith(`?v=${assetVersion}`)) fail(`${file} loads ${ref} without ?v=${assetVersion}`);
+  }
+}
+
+// 4. The private side of the repository.
 const FORBIDDEN = [
   [/^content\//, "research markdown sources (drafts included)"],
   [/^scripts\//, "build scripts"],
