@@ -527,7 +527,11 @@
       // Spread last so the reduced settings win on every key they set.
       ...(posthogReduced ? REDUCED_MODE : {}),
     });
-    window.posthog.opt_in_capturing();
+    // opt_in_capturing() persists an opt-in flag to localStorage, so it is
+    // only called once the visitor has accepted. Capturing is on by default,
+    // which is all the reduced mode needs; calling it here wrote to the
+    // device before the banner was answered.
+    if (!posthogReduced) window.posthog.opt_in_capturing();
     trackCurrentPageMilestone('posthog');
   }
 
@@ -539,6 +543,9 @@
   function acceptAnalytics() {
     setChoice(acceptedValue);
     closeBanner();
+    // A decline or reset earlier on this page set the kill switch; an accept
+    // has to lift it, or a GA4 instance that is already loaded stays silent.
+    if (analyticsId) window['ga-disable-' + analyticsId] = false;
     loadAnalytics();
     upgradeAnalytics();
     loadPostHog();
@@ -553,7 +560,10 @@
   function upgradeAnalytics() {
     if (!analyticsId || !analyticsLoaded || !gaReduced || !window.gtag) return;
     gaReduced = false;
-    const config = { anonymize_ip: true };
+    // send_page_view: false — the reduced config already counted this page
+    // view; a second config with the default would count it again, splitting
+    // one visit across a cookieless and an identified client.
+    const config = { anonymize_ip: true, send_page_view: false };
     if (/(^|\.)zeroquarry\.com$/i.test(window.location.hostname)) {
       config.cookie_domain = 'zeroquarry.com';
     }
@@ -619,7 +629,10 @@
     // cookies, no localStorage, no recording, nothing that identifies anyone —
     // and still offer the full analytics option. GA4 runs in the same
     // cookieless, signal-free mode here, so traffic is countable before anyone
-    // answers; accepting only upgrades it to the full configuration.
+    // answers; accepting only upgrades it to the full configuration. Any
+    // identity cookies left from an earlier, lapsed choice are purged first,
+    // since nothing on this page has been agreed to yet.
+    deleteAnalyticsCookies();
     loadAnalytics(true);
     loadPostHog(true);
     trackRequestScanMilestone();
@@ -630,12 +643,18 @@
     accept: acceptAnalytics,
     decline: declineAnalytics,
     open: createBanner,
+    // Withdraws a stored choice. The consent cookie is authoritative (getChoice
+    // reads it first), so it has to go too, or the next page load would still
+    // see "accepted". Measurement on the current page stops immediately rather
+    // than running in full mode behind a fresh banner.
     reset: function () {
       if (window.oaiq) window.oaiq('consent', false);
       oaiPixelConsentGranted = false;
       try {
         window.localStorage.removeItem(storageKey);
       } catch (_) {}
+      deleteCookie(consentCookieName);
+      disableAnalytics();
       createBanner();
     },
   };
@@ -644,7 +663,14 @@
     track: trackPageEvent,
   };
 
-  disableAnalytics();
+  // Kill switch only. GA4 must not send anything before init() decides what
+  // this visitor agreed to, but the cookies are left alone: purging them here
+  // ran on every page view, so an accepted visitor's _ga / ph_* identity was
+  // destroyed before init() re-created it, minting a fresh client id and
+  // distinct_id per page and severing the marketing -> console join that
+  // accepting is supposed to grant. Cookies are purged only on the paths that
+  // withdraw or refuse consent (decline, reset, a page with no choice).
+  if (analyticsId) window['ga-disable-' + analyticsId] = true;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init, { once: true });

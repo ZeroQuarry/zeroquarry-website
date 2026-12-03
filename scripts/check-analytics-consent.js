@@ -30,8 +30,13 @@ function check(name, condition, detail) {
 }
 
 /* Run cookie-consent.js in a sandbox and hand back what GA was asked to do. */
-function run({ priorChoice = null } = {}) {
+function run({ priorChoice = null, cookies = {} } = {}) {
   const gtagCalls = [];
+  // A minimal cookie jar. A hard-coded '' made every cookie purge a silent
+  // no-op here, which is how a module-scope purge of the accepted visitor's
+  // identity cookies shipped unnoticed. Expired writes delete; Domain, Path
+  // and the rest are accepted and ignored (one jar for the whole host).
+  const jar = new Map(Object.entries(cookies));
   const head = { scripts: [], appendChild(node) { head.scripts.push(node); } };
   const localStore = new Map();
   if (priorChoice) localStore.set('zeroquarry_cookie_consent', priorChoice);
@@ -47,7 +52,19 @@ function run({ priorChoice = null } = {}) {
       getAttribute: () => null,
     },
     readyState: 'complete',
-    cookie: '',
+    get cookie() {
+      return [...jar].map(([k, v]) => `${k}=${v}`).join('; ');
+    },
+    set cookie(value) {
+      const [pair, ...attrs] = String(value).split(';');
+      const eq = pair.indexOf('=');
+      const name = pair.slice(0, eq).trim();
+      const val = pair.slice(eq + 1).trim();
+      const expired = attrs.some((a) => /^\s*expires=thu, 01 jan 1970/i.test(a))
+        || attrs.some((a) => /^\s*max-age=0\s*$/i.test(a));
+      if (expired) jar.delete(name);
+      else jar.set(name, val);
+    },
     forms: {},
     getElementById: () => null,
     createElement: () => ({ id: '', innerHTML: '', addEventListener() {}, remove() {},
@@ -101,6 +118,7 @@ function run({ priorChoice = null } = {}) {
       return Array.isArray(window.posthog) ? window.posthog.filter(Array.isArray) : [];
     },
     store: localStore,
+    jar,
     api: window.zeroQuarryCookieConsent,
     marketing: window.zeroQuarryMarketing,
   };
@@ -142,6 +160,37 @@ console.log('\nprior accepted -> GA4 runs in the full configuration');
         !r.posthogCalls.some(([op]) => op === 'set_config'));
 }
 
+console.log('\nprior accepted -> the identity cookies survive the page load');
+{
+  // The consent cookie is what the console and every page read first.
+  const r = run({
+    cookies: {
+      zq_analytics_consent: 'accepted',
+      _ga: 'GA1.1.111.222',
+      [`_ga_${MEASUREMENT_ID.slice(2)}`]: 'GS1.1.333',
+      ph_phc_test_posthog: '%7B%22distinct_id%22%3A%22abc%22%7D',
+    },
+  });
+  check('consent read from the cookie (full config)', r.configs.length === 1
+    && (r.configs[0].cfg || {}).client_storage === undefined);
+  check('_ga survives', r.jar.get('_ga') === 'GA1.1.111.222', JSON.stringify([...r.jar.keys()]));
+  check('_ga_<id> survives', r.jar.has(`_ga_${MEASUREMENT_ID.slice(2)}`));
+  check('ph_* survives', r.jar.has('ph_phc_test_posthog'));
+  check('ga-disable lifted', r.gaDisable === false);
+}
+
+console.log('\nno prior choice -> nothing written to the device, stale identity purged');
+{
+  const r = run({ cookies: { _ga: 'GA1.1.stale', ph_phc_test_posthog: 'stale' } });
+  check('stale _ga purged', !r.jar.has('_ga'));
+  check('stale ph_* purged', !r.jar.has('ph_phc_test_posthog'));
+  // opt_in_capturing() persists an opt-in flag to localStorage.
+  check('PostHog opt_in_capturing not called before a choice',
+    !r.posthogCalls.some(([op]) => op === 'opt_in_capturing'),
+    JSON.stringify(r.posthogCalls.map(([op]) => op)));
+  check('no consent choice stored', r.store.size === 0 && !r.jar.has('zq_analytics_consent'));
+}
+
 console.log('\nprior declined -> GA4 never loads');
 {
   const r = run({ priorChoice: 'declined' });
@@ -156,6 +205,11 @@ console.log('\naccepting after a reduced load actually upgrades');
   r.api.accept();
   check('two configs now', r.configs.length === 2, `got ${r.configs.length}`);
   const upgraded = (r.configs[1] || {}).cfg || {};
+  // The reduced config already sent this page's page_view.
+  check('upgrade does not count the page view again', upgraded.send_page_view === false,
+        JSON.stringify(upgraded.send_page_view));
+  check('PostHog opted in once accepted',
+        r.posthogCalls.some(([op]) => op === 'opt_in_capturing'));
   check('upgrade drops client_storage none', upgraded.client_storage === undefined,
         JSON.stringify(upgraded.client_storage));
   check('upgrade sets cookie_domain', upgraded.cookie_domain === 'zeroquarry.com');
@@ -179,6 +233,26 @@ console.log('\ndeclining after a reduced load switches GA4 off');
   r.api.decline();
   check('choice recorded as declined', r.store.get('zeroquarry_cookie_consent') === 'declined');
   check('ga-disable set', r.gaDisable === true);
+}
+{
+  const r = run({ priorChoice: 'accepted', cookies: { zq_analytics_consent: 'accepted' } });
+  r.jar.set('_ga', 'GA1.1.written-after-accept');
+  r.api.decline();
+  check('decline purges identity cookies', !r.jar.has('_ga'));
+}
+
+console.log('\nreset() withdraws a stored choice');
+{
+  const r = run({ priorChoice: 'accepted', cookies: { zq_analytics_consent: 'accepted' } });
+  r.jar.set('_ga', 'GA1.1.after-accept');
+  r.api.reset();
+  check('consent cookie removed', !r.jar.has('zq_analytics_consent'), JSON.stringify([...r.jar]));
+  check('stored choice removed', !r.store.has('zeroquarry_cookie_consent'));
+  check('GA4 stopped on this page', r.gaDisable === true);
+  check('PostHog opted out on this page', r.posthogCalls.some(([op]) => op === 'opt_out_capturing'));
+  check('identity cookies purged', !r.jar.has('_ga'));
+  r.api.accept();
+  check('a later accept on the same page lifts the kill switch', r.gaDisable === false);
 }
 
 console.log('\npage events (connect.js) follow the consent state');
