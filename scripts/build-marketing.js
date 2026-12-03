@@ -1397,6 +1397,15 @@ function homePage() {
 }
 
 
+// One array feeds both the visible FAQ and its FAQPage schema, so the
+// structured data can never describe questions the page does not show
+// (Google requires FAQ markup to match visible content).
+const securityPartnerFaqs = [
+  ["Is this a reseller program?", "No. The first step is one bounded, paid client engagement. ZeroQuarry and the partner decide whether a repeatable commercial relationship is justified only after reviewing the delivery outcome and economics."],
+  ["Who owns the client relationship?", "The partner keeps its client relationship. Before an introduction, both sides agree whether ZeroQuarry is direct, bundled, subcontracted, white-labeled, or jointly presented."],
+  ["Can the work run inside the client environment?", "ZeroQuarry supports customer-controlled private runners for eligible internal source and targets. The deployment and result-return policy is agreed during scoping."],
+];
+
 function securityPartnerPage() {
   const body = `<main class="marketing-main">
   <section class="buyer-hero">
@@ -1479,6 +1488,13 @@ function securityPartnerPage() {
     </div>
   </section>
 
+  <section class="buyer-section soft">
+    <div class="container">
+      <div class="buyer-section-head"><div><div class="section-label">Partner FAQ</div><h2>Questions firms ask <em>first.</em></h2></div></div>
+      ${renderFaqs(securityPartnerFaqs)}
+    </div>
+  </section>
+
   <section class="pricing-section compact" id="partner-apply">
     <div class="container">
       <div class="contact-panel">
@@ -1526,11 +1542,7 @@ function securityPartnerPage() {
   </main>`;
   const schemas = [
     breadcrumbData([{ name: "ZeroQuarry", href: "/" }, { name: "Security partner pilot", href: securityPartnerPath }]),
-    faqData([
-      { q: "Is this a reseller program?", a: "No. The first step is one bounded, paid client engagement. ZeroQuarry and the partner decide whether a repeatable commercial relationship is justified only after reviewing the delivery outcome and economics." },
-      { q: "Who owns the client relationship?", a: "The partner keeps its client relationship. Before an introduction, both sides agree whether ZeroQuarry is direct, bundled, subcontracted, white-labeled, or jointly presented." },
-      { q: "Can the work run inside the client environment?", a: "ZeroQuarry supports customer-controlled private runners for eligible internal source and targets. The deployment and result-return policy is agreed during scoping." },
-    ]),
+    faqData(securityPartnerFaqs.map(([q, a]) => ({ q, a }))),
   ];
   return layout({
     title: "Security Partner Pilot for vCISO, Compliance, and Pentest Firms | ZeroQuarry",
@@ -1744,7 +1756,7 @@ function pricingPage() {
   </div></section>
   ${renderCta("Start with the product you are shipping now.", "Try one private product for 30 days without a card. Pick a paid plan once you have seen what it finds.", signupUrls.general, "Start 30-day trial")}
   </main>`;
-  const schemas = [breadcrumbData([{ name: "ZeroQuarry", href: "/" }, { name: "Pricing", href: "/pricing" }]), { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "ZeroQuarry", applicationCategory: "SecurityApplication", operatingSystem: "Web", url: `${siteUrl}/pricing`, offers: [{ "@type": "Offer", name: "OSS", price: "0", priceCurrency: "USD" }, { "@type": "Offer", name: "Developer", price: "480", priceCurrency: "USD", priceSpecification: { "@type": "UnitPriceSpecification", price: "480", priceCurrency: "USD", unitText: "YEAR" } }, { "@type": "Offer", name: "Coverage", price: "1920", priceCurrency: "USD", priceSpecification: { "@type": "UnitPriceSpecification", price: "1920", priceCurrency: "USD", unitText: "YEAR" } }, { "@type": "Offer", name: "Operations", price: "4800", priceCurrency: "USD", priceSpecification: { "@type": "UnitPriceSpecification", price: "4800", priceCurrency: "USD", unitText: "YEAR" } }, { "@type": "Offer", name: "Portfolio", price: "9600", priceCurrency: "USD", priceSpecification: { "@type": "UnitPriceSpecification", price: "9600", priceCurrency: "USD", unitText: "YEAR" } }] }];
+  const schemas = [breadcrumbData([{ name: "ZeroQuarry", href: "/" }, { name: "Pricing", href: "/pricing" }]), faqData(faqs.map(([q, a]) => ({ q, a }))), { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "ZeroQuarry", applicationCategory: "SecurityApplication", operatingSystem: "Web", url: `${siteUrl}/pricing`, offers: [{ "@type": "Offer", name: "OSS", price: "0", priceCurrency: "USD" }, { "@type": "Offer", name: "Developer", price: "480", priceCurrency: "USD", priceSpecification: { "@type": "UnitPriceSpecification", price: "480", priceCurrency: "USD", unitText: "YEAR" } }, { "@type": "Offer", name: "Coverage", price: "1920", priceCurrency: "USD", priceSpecification: { "@type": "UnitPriceSpecification", price: "1920", priceCurrency: "USD", unitText: "YEAR" } }, { "@type": "Offer", name: "Operations", price: "4800", priceCurrency: "USD", priceSpecification: { "@type": "UnitPriceSpecification", price: "4800", priceCurrency: "USD", unitText: "YEAR" } }, { "@type": "Offer", name: "Portfolio", price: "9600", priceCurrency: "USD", priceSpecification: { "@type": "UnitPriceSpecification", price: "9600", priceCurrency: "USD", unitText: "YEAR" } }] }];
   return layout({ title: "AI Security Review Pricing from $40 per Month | ZeroQuarry", description: "Try ZeroQuarry free for 30 days or protect a private product from $40 per month annually. Free accounts are also available for eligible open-source maintainers.", canonical: `${siteUrl}/pricing`, active: "pricing", body, schemas });
 }
 

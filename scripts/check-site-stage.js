@@ -96,7 +96,29 @@ for (const file of staged.filter((f) => /^research\/[^/]+\/index\.html$/.test(f)
   if (!llmsPaths.includes(url)) fail(`published post ${url} is missing from llms.txt`);
 }
 
-// 5. The private side of the repository.
+// 5. FAQPage structured data matches the FAQ a visitor can see. Google
+// requires the marked-up questions to be visible; /partners/ once shipped
+// FAQ schema with no FAQ on the page, and pricing a FAQ with no schema.
+const decode = (t) => t.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"')
+  .replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
+for (const file of staged.filter((f) => f.endsWith(".html"))) {
+  const html = fs.readFileSync(path.join(outDir, file), "utf8");
+  const visible = [...html.matchAll(/<div class="faq-list">([\s\S]*?)<\/div>/g)]
+    .flatMap((m) => [...m[1].matchAll(/<summary>([\s\S]*?)<\/summary>/g)].map((x) => decode(x[1])));
+  const marked = [];
+  for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    let data;
+    try { data = JSON.parse(json); } catch (_) { fail(`${file} has unparseable JSON-LD`); continue; }
+    for (const node of [].concat(data)) {
+      if (node && node["@type"] === "FAQPage") marked.push(...node.mainEntity.map((q) => decode(String(q.name))));
+    }
+  }
+  if (visible.length && !marked.length) fail(`${file} shows an FAQ but has no FAQPage schema`);
+  if (marked.length && !visible.length) fail(`${file} has FAQPage schema but no visible FAQ`);
+  for (const q of marked) if (visible.length && !visible.includes(q)) fail(`${file} marks up "${q}", which is not a visible FAQ question`);
+}
+
+// 6. The private side of the repository.
 const FORBIDDEN = [
   [/^content\//, "research markdown sources (drafts included)"],
   [/^scripts\//, "build scripts"],
