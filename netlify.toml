@@ -1,6 +1,9 @@
 [build]
 command = "npm run build"
-publish = "."
+# A staged copy, never the repository root: publishing "." served every
+# tracked file, including draft research markdown and the build scripts.
+# The page list lives in scripts/site-files.js.
+publish = "dist/site"
 
 [[redirects]]
   from = "/features"
@@ -58,3 +61,20 @@ publish = "."
   to = "/pricing"
   status = 301
   force = true
+
+# Baseline security headers for every page. Referrer-Policy states the browser
+# default explicitly: the console attributes signups from the Referer origin,
+# and strict-origin-when-cross-origin keeps sending it. No script-src CSP yet:
+# every page carries inline scripts (theme init, JSON-LD, form helpers) and
+# loads GA4, PostHog and the ChatGPT Ads pixel, so an enforced policy needs a
+# hash inventory first. frame-ancestors is safe on its own: the site is never
+# meant to be framed.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "frame-ancestors 'none'"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"

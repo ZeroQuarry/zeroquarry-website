@@ -25,7 +25,12 @@
   };
 
   apply();
-  media.addEventListener("change", () => { if (!stored()) apply(); syncButtons(); });
+  // Safari/iOS 13 and older only have the deprecated addListener; calling
+  // addEventListener there throws, which aborted this block before the
+  // toggle's click handler was ever registered.
+  const onSchemeChange = () => { if (!stored()) apply(); syncButtons(); };
+  if (media.addEventListener) media.addEventListener("change", onSchemeChange);
+  else if (media.addListener) media.addListener(onSchemeChange);
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".theme-toggle").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -230,4 +235,5 @@
 
   const resetFlyouts = () => clusters.forEach((cluster) => cluster.removeAttribute("open"));
   if (desktopPointer.addEventListener) desktopPointer.addEventListener("change", resetFlyouts);
+  else if (desktopPointer.addListener) desktopPointer.addListener(resetFlyouts);
 })();

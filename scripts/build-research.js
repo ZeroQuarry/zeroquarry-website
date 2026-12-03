@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { assetVersion, siteFooter, siteNav } = require('./site-shell');
+const { assetVersion, siteFooter, siteNav, themeInitScript } = require('./site-shell');
 
 const root = path.resolve(__dirname, '..');
 const contentDir = path.join(root, 'content', 'research');
@@ -332,6 +332,7 @@ function layout({ title, description, canonical, ogTitle, ogDescription, ogImage
 <meta property="og:url" content="${escapeAttr(canonical)}" />
 ${imageMeta}
 <link rel="icon" type="image/png" href="${relativePrefix}assets/favicon.png" />
+${themeInitScript}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -709,15 +710,41 @@ function renderIndex(posts) {
   });
 }
 
-function loadPosts() {
+function loadAllPosts() {
   return fs.readdirSync(contentDir)
     .filter((file) => file.endsWith('.md'))
     .map((file) => {
       const raw = fs.readFileSync(path.join(contentDir, file), 'utf8');
       return parseFrontmatter(raw);
-    })
-    .filter((post) => post.data.published !== false && post.data.draft !== true)
+    });
+}
+
+function isPublished(post) {
+  return post.data.published !== false && post.data.draft !== true;
+}
+
+function loadPosts() {
+  return loadAllPosts()
+    .filter(isPublished)
     .sort((a, b) => String(b.data.date).localeCompare(String(a.data.date)));
+}
+
+// A post moved back to `draft: true` (or `published: false`) must come down:
+// its previously built page would otherwise stay on disk, deployed, and in
+// the sitemap (generate-sitemap.js lists every indexable page it finds).
+// Only built, indexable output is removed. An untracked draft preview carries
+// a noindex robots meta (see AGENTS.md) and is left alone.
+const NOINDEX = /<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i;
+function removeUnpublishedOutput(allPosts, publishedSlugs) {
+  for (const post of allPosts) {
+    const slug = post.data.slug;
+    if (!slug || isPublished(post) || publishedSlugs.has(slug)) continue;
+    const file = path.join(outputDir, slug, 'index.html');
+    if (!fs.existsSync(file) || NOINDEX.test(fs.readFileSync(file, 'utf8'))) continue;
+    fs.rmSync(file);
+    if (fs.readdirSync(path.dirname(file)).length === 0) fs.rmdirSync(path.dirname(file));
+    console.log(`removed ${path.relative(root, file)} (post is unpublished)`);
+  }
 }
 
 function ensureDir(dir) {
@@ -738,3 +765,4 @@ for (const post of posts) {
   }
   writeFile(path.join(outputDir, post.data.slug, 'index.html'), renderPost(post));
 }
+removeUnpublishedOutput(loadAllPosts(), new Set(posts.map((post) => post.data.slug)));

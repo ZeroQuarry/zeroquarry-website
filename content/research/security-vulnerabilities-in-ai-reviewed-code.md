@@ -158,6 +158,8 @@ Two things follow from cases like this. First, AI coding tools produce code quic
 
 That is the gap a dedicated model and harness is built to fill. It reads the repository the way a product is read, with the tenant model, the deployment, and the attacker in view, rather than as a diff. That is the role ZeroQuarry is built to play, regardless of which AI coding tools are in use elsewhere in the workflow.
 
+None of this is a claim about who wrote the code. What ZeroQuarry can do is inventory what the code hands control to — the model providers, agent frameworks, MCP configurations, and instruction files a product carries — and run the rules over that surface. The [AI surface analysis documentation](https://docs.zeroquarry.com/scans/ai-surface) sets out what it detects and, just as importantly, what it does not claim.
+
 This is the kind of security review I want ZeroQuarry to perform:
 
 1. Work out what the product promises.

@@ -1,44 +1,17 @@
 const fs = require("fs");
 const path = require("path");
+const { root, stage } = require("./site-files");
 
-const root = path.resolve(__dirname, "..");
 const dist = path.join(root, "dist");
 const client = path.join(dist, "client");
 const server = path.join(dist, "server");
 
-const rootFiles = [
-  "404.html",
-  "about.html",
-  "continuous-testing.html",
-  "cookie-consent.css",
-  "cookie-consent.js",
-  "evidence-reports.html",
-  "features.html",
-  "index.css",
-  "index.html",
-  "index.js",
-  "marketing.css",
-  "platform.html",
-  "pricing.html",
-  "privacy.html",
-  "robots.txt",
-  "sitemap.xml",
-  "styles.css",
-  "terms.html",
-];
-const directories = ["assets", "open-source", "platform", "request-scan", "research", "use-cases"];
-
+// The page list is shared with the Netlify stage (scripts/site-files.js), so
+// the two deployments cannot drift apart: this one used to omit connect/,
+// partners/ and connect.js, which 404'd pages linked from every footer.
 fs.rmSync(dist, { recursive: true, force: true });
-fs.mkdirSync(client, { recursive: true });
+const { files, directories } = stage(client);
 fs.mkdirSync(server, { recursive: true });
-
-for (const file of rootFiles) fs.copyFileSync(path.join(root, file), path.join(client, file));
-for (const directory of directories) {
-  fs.cpSync(path.join(root, directory), path.join(client, directory), {
-    recursive: true,
-    filter: (source) => path.basename(source) !== ".DS_Store",
-  });
-}
 fs.copyFileSync(path.join(__dirname, "sites-worker.js"), path.join(server, "index.js"));
 
-console.log(`Built Sites package with ${rootFiles.length} root files and ${directories.length} route/asset directories.`);
+console.log(`Built Sites package with ${files} root files and ${directories} route/asset directories.`);

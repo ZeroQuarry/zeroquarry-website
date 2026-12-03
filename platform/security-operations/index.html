@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>AI Security Operations: Intake, Triage, Tickets, and Audit History | ZeroQuarry</title>
-<meta name="description" content="Automate lean security operations with vulnerability-report intake, finding lifecycle, Jira, ServiceNow, GitHub, Slack, search, and audit history." />
+<meta name="description" content="Forward researcher reports to a project inbox and track each finding to a decision, with the reason recorded." />
 <link rel="canonical" href="https://zeroquarry.com/platform/security-operations/" />
 <meta property="og:title" content="AI Security Operations: Intake, Triage, Tickets, and Audit History | ZeroQuarry" />
-<meta property="og:description" content="Automate lean security operations with vulnerability-report intake, finding lifecycle, Jira, ServiceNow, GitHub, Slack, search, and audit history." />
+<meta property="og:description" content="Forward researcher reports to a project inbox and track each finding to a decision, with the reason recorded." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://zeroquarry.com/platform/security-operations/" />
 <meta property="og:image" content="https://zeroquarry.com/assets/og-zeroquarry.png" />
@@ -20,11 +20,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/index.css" />
-<link rel="stylesheet" href="/marketing.css?v=20261119-proof" />
+<link rel="stylesheet" href="/index.css?v=20261203-review-fixes" />
+<link rel="stylesheet" href="/marketing.css?v=20261203-review-fixes" />
 <link rel="stylesheet" href="/cookie-consent.css" />
 <script src="/cookie-consent.js" data-analytics-id="G-ZRT44MWJT1" data-oai-pixel-id="WqjLdm3BmjRHhvcd6Nnh1E" defer></script>
-<script src="/index.js?v=20261119-proof" defer></script>
+<script src="/index.js?v=20261203-review-fixes" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ZeroQuarry","item":"https://zeroquarry.com/"},{"@type":"ListItem","position":2,"name":"Platform","item":"https://zeroquarry.com/platform"},{"@type":"ListItem","position":3,"name":"AI security operations","item":"https://zeroquarry.com/platform/security-operations/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is ZeroQuarry a SIEM or incident-response platform?","acceptedAnswer":{"@type":"Answer","text":"No. ZeroQuarry focuses on product-security assessment and the operating workflow around vulnerabilities, not production threat telemetry or incident containment."}},{"@type":"Question","name":"Can external email trigger arbitrary scans?","acceptedAnswer":{"@type":"Answer","text":"No. Email processing requires an assigned project address, an allowed sender, approved repositories, and an explicit setting for remote targets. Only reports that pass those checks can start assessment work."}},{"@type":"Question","name":"Does ZeroQuarry sync ticket status back automatically?","acceptedAnswer":{"@type":"Answer","text":"Current integrations create or prefill work and preserve the creation record. The finding lifecycle remains the explicit source of truth for the security decision."}}]}</script>
 </head>
@@ -44,7 +44,7 @@
           <div class="nav-mega-intro">
             <span class="nav-overline">Platform</span>
             <strong>What ZeroQuarry does</strong>
-            <p>Finds security problems in your product and keeps the record of what happened to each one.</p>
+            <p>Tests your product, drops the findings that do not hold up, and gets the rest fixed.</p>
             <a href="/platform">Platform overview <span aria-hidden="true">-&gt;</span></a>
           </div>
           <div class="nav-mega-links">
@@ -55,7 +55,7 @@
             <a href="/platform/security-operations/"><strong>Security operations</strong><span>Track each finding from intake to audit</span></a>
             <a href="/platform/remediation/"><strong>Remediation</strong><span>Turn findings into reviewed fixes</span></a>
             <a href="/platform/private-execution/"><strong>Private execution</strong><span>Run scans inside your own network</span></a>
-            <a href="/platform/evidence-reporting/"><strong>Evidence and reporting</strong><span>Give customers and auditors the evidence</span></a>
+            <a href="/platform/evidence-reporting/"><strong>Evidence and reporting</strong><span>Reports for customers and auditors</span></a>
           </div>
         </div>
       </details>
@@ -113,7 +113,7 @@
         <div>
           <div class="buyer-kicker">AI security operations</div>
           <h1 class="buyer-title detail-title">Give every vulnerability a path from <em>intake to resolution.</em></h1>
-          <p class="buyer-lede">ZeroQuarry receives work, investigates it, records accountable decisions, routes accepted findings into the systems teams already use, and preserves the evidence needed later.</p>
+          <p class="buyer-lede">Reports, scans, and pull-request reviews land in one queue. Each finding is investigated, someone decides what to do, and the work goes to your engineers&#39; tracker.</p>
           <div class="buyer-actions">
             <a class="btn btn-primary" href="https://console.zeroquarry.com/register/report-triage">Start free trial <span class="arr">-&gt;</span></a>
             <a class="btn btn-ghost" href="https://docs.zeroquarry.com">Read the documentation</a>
@@ -121,7 +121,7 @@
           <div class="buyer-proofline"><span>Bounded report intake</span><span>Finding lifecycle</span><span>Ticket and chat integrations</span></div>
         </div>
         <div class="motion-system motion-security-operations" role="img" aria-label="Reports leave a shared inbox, pass beneath the investigating lens one by one, and turn into validated or disputed entries in the ledger">
-    <div class="motion-head"><span>operations://intake-route</span><span class="motion-live">processing</span></div>
+    <div class="motion-head"><span>Example: four reports triaged</span><span class="motion-live">illustrative</span></div>
     <div class="motion-canvas">
       <div class="motion-grid" aria-hidden="true"></div>
       
@@ -142,7 +142,7 @@
 
   <section class="buyer-section soft">
     <div class="container">
-      <div class="buyer-section-head"><div><div class="section-label">Capabilities</div><h2>Where intake, decisions, and history meet</h2></div><p class="section-intro">Security operations fail when intake, technical validation, ownership, and evidence live in separate systems with no durable connection.</p></div>
+      <div class="buyer-section-head"><div><div class="section-label">Capabilities</div><h2>Where intake, decisions, and history meet</h2></div><p class="section-intro">When the report, the investigation, and the fix live in three tools, nobody can say later what happened.</p></div>
       <div class="capability-grid"><article class="capability-card">
     <div class="card-code">01</div>
     <h3>Incoming email triage</h3>
@@ -150,8 +150,8 @@
   </article>
 <article class="capability-card">
     <div class="card-code">02</div>
-    <h3>Finding lifecycle</h3>
-    <p>Move work through candidate, validation, mitigation, retest, regression, accepted risk, dispute, and archive states.</p>
+    <h3>Finding status</h3>
+    <p>Every finding has a current state, such as validated, disputed, fixed, or accepted risk, and the reason it got there.</p>
   </article>
 <article class="capability-card">
     <div class="card-code">03</div>
@@ -166,12 +166,12 @@
 <article class="capability-card">
     <div class="card-code">05</div>
     <h3>Audit history</h3>
-    <p>Retain actors, models, stages, outcomes, errors, lifecycle changes, and reasons at report and finding level.</p>
+    <p>See who or what changed a finding, when, and why.</p>
   </article>
 <article class="capability-card">
     <div class="card-code">06</div>
     <h3>Account-wide search</h3>
-    <p>Find projects, scans, findings, repositories, and disclosures across the operating record.</p>
+    <p>Search every project, scan, finding, and disclosure in one place.</p>
   </article></div>
       
     </div>
@@ -198,7 +198,7 @@
 <article class="workflow-card">
     <span>STEP 04</span>
     <h3>Route</h3>
-    <p>Create remediation work, monitor the lifecycle, retest, and preserve evidence.</p>
+    <p>Open the ticket or fix, then retest once it ships.</p>
   </article></div>
       
     </div>
@@ -209,7 +209,7 @@
       <div class="buyer-section-head"><div><div class="section-label">Outcomes</div><h2>Capacity the team did not have before</h2></div><p class="section-intro">Clear ownership per finding, and far less history to reconstruct at the end of the quarter.</p></div>
       <div class="outcome-grid"><article class="outcome-card"><h3>More security capacity</h3><p>Automate repeatable investigation and coordination while keeping authorization and business judgment human.</p></article>
 <article class="outcome-card"><h3>Clear accountability</h3><p>Give each important finding a current decision, a reason, and an owner in the existing system of work.</p></article>
-<article class="outcome-card"><h3>Less reconstruction</h3><p>Answer later questions from one connected record instead of tickets, inboxes, exports, and chat fragments.</p></article></div>
+<article class="outcome-card"><h3>Less digging later</h3><p>When someone asks what happened to a report, the answer is on the finding.</p></article></div>
     </div>
   </section>
 

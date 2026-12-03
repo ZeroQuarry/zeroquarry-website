@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Adversarial Vulnerability Validation and False-Positive Reduction | ZeroQuarry</title>
-<meta name="description" content="Challenge AI security findings with skeptical vendor-style review, rebuttal, confidence scoring, evidence, and accountable human decisions." />
+<meta name="description" content="A second agent tries to disprove each finding before you see it, so what reaches your team comes with a reproduction." />
 <link rel="canonical" href="https://zeroquarry.com/platform/adversarial-validation/" />
 <meta property="og:title" content="Adversarial Vulnerability Validation and False-Positive Reduction | ZeroQuarry" />
-<meta property="og:description" content="Challenge AI security findings with skeptical vendor-style review, rebuttal, confidence scoring, evidence, and accountable human decisions." />
+<meta property="og:description" content="A second agent tries to disprove each finding before you see it, so what reaches your team comes with a reproduction." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://zeroquarry.com/platform/adversarial-validation/" />
 <meta property="og:image" content="https://zeroquarry.com/assets/og-zeroquarry.png" />
@@ -20,11 +20,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/index.css" />
-<link rel="stylesheet" href="/marketing.css?v=20261119-proof" />
+<link rel="stylesheet" href="/index.css?v=20261203-review-fixes" />
+<link rel="stylesheet" href="/marketing.css?v=20261203-review-fixes" />
 <link rel="stylesheet" href="/cookie-consent.css" />
 <script src="/cookie-consent.js" data-analytics-id="G-ZRT44MWJT1" data-oai-pixel-id="WqjLdm3BmjRHhvcd6Nnh1E" defer></script>
-<script src="/index.js?v=20261119-proof" defer></script>
+<script src="/index.js?v=20261203-review-fixes" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ZeroQuarry","item":"https://zeroquarry.com/"},{"@type":"ListItem","position":2,"name":"Platform","item":"https://zeroquarry.com/platform"},{"@type":"ListItem","position":3,"name":"Adversarial validation","item":"https://zeroquarry.com/platform/adversarial-validation/"}]}</script>
 </head>
 <body>
@@ -43,7 +43,7 @@
           <div class="nav-mega-intro">
             <span class="nav-overline">Platform</span>
             <strong>What ZeroQuarry does</strong>
-            <p>Finds security problems in your product and keeps the record of what happened to each one.</p>
+            <p>Tests your product, drops the findings that do not hold up, and gets the rest fixed.</p>
             <a href="/platform">Platform overview <span aria-hidden="true">-&gt;</span></a>
           </div>
           <div class="nav-mega-links">
@@ -54,7 +54,7 @@
             <a href="/platform/security-operations/"><strong>Security operations</strong><span>Track each finding from intake to audit</span></a>
             <a href="/platform/remediation/"><strong>Remediation</strong><span>Turn findings into reviewed fixes</span></a>
             <a href="/platform/private-execution/"><strong>Private execution</strong><span>Run scans inside your own network</span></a>
-            <a href="/platform/evidence-reporting/"><strong>Evidence and reporting</strong><span>Give customers and auditors the evidence</span></a>
+            <a href="/platform/evidence-reporting/"><strong>Evidence and reporting</strong><span>Reports for customers and auditors</span></a>
           </div>
         </div>
       </details>
@@ -112,7 +112,7 @@
         <div>
           <div class="buyer-kicker">Adversarial validation</div>
           <h1 class="buyer-title detail-title">Make every finding survive a <em>skeptical counterparty.</em></h1>
-          <p class="buyer-lede">A confident AI can still be wrong. ZeroQuarry separates discovery from validation: researcher agents build the claim, vendor-style reviewers try to reject it, and rebuttal must answer with evidence or concede.</p>
+          <p class="buyer-lede">A confident AI can still be wrong. In ZeroQuarry, one agent files the finding and a separate reviewer tries to reject it. The finding only reaches you if it survives with evidence.</p>
           <div class="buyer-actions">
             <a class="btn btn-primary" href="https://console.zeroquarry.com/register">Start free trial <span class="arr">-&gt;</span></a>
             <a class="btn btn-ghost" href="https://docs.zeroquarry.com">Read the documentation</a>
@@ -120,7 +120,7 @@
           <div class="buyer-proofline"><span>Evidence-first findings</span><span>Vendor-style challenge</span><span>Human decision history</span></div>
         </div>
         <div class="motion-system motion-adversarial-validation" role="img" aria-label="A vulnerability claim rallies between a researcher building it and a vendor challenging it until it is sustained with confidence 0.94">
-    <div class="motion-head"><span>review://claim-challenge</span><span class="motion-live">processing</span></div>
+    <div class="motion-head"><span>Example: a claim challenged and sustained</span><span class="motion-live">illustrative</span></div>
     <div class="motion-canvas">
       <div class="motion-grid" aria-hidden="true"></div>
       
@@ -210,7 +210,7 @@
 <article class="workflow-card">
     <span>STEP 04</span>
     <h3>Revisit</h3>
-    <p>Retests and regressions update the record, and past disputes stay auditable instead of silently deleted.</p>
+    <p>Retests and regressions are added to the same finding, and past disputes stay on file.</p>
   </article></div>
       
     </div>
@@ -219,7 +219,7 @@
   <section class="buyer-section soft">
     <div class="container">
       <div class="buyer-section-head"><div><div class="section-label">Outcomes</div><h2>Less noise in the engineering backlog</h2></div><p class="section-intro">Reviewed findings with visible evidence, and a written reason attached to every decision.</p></div>
-      <div class="outcome-grid"><article class="outcome-card"><h3>Less alert fatigue</h3><p>Engineering sees reviewed claims with a visible evidence trail. Unsupported suggestions are filtered out earlier.</p></article>
+      <div class="outcome-grid"><article class="outcome-card"><h3>Less alert fatigue</h3><p>Engineers only see findings that held up, with the argument attached. Unsupported ones are dropped first.</p></article>
 <article class="outcome-card"><h3>Defensible decisions</h3><p>Disputes and accepted risks carry reasons that can be understood later.</p></article>
 <article class="outcome-card"><h3>Safer external sharing</h3><p>Challenge high-impact findings before they reach customers, vendors, or bounty programs.</p></article></div>
     </div>

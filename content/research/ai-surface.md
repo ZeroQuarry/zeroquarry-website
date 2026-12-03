@@ -58,4 +58,6 @@ This initial release has 2 dedicated built-in prompt injection detection capabil
 
 One design decision we made when building this: this is a capability of the existing code scan, not a new module, scan type, or SKU. You run a source scan the way you already do and the AI surface inventory, the injection leads, and the hallucinated-dependency checks run inside it.  AI findings land in the report tagged so you can filter them and the AIBOM download sits beside the SBOM download. Reports get an AI surface section and a coverage-card addition so "did you scan for what AI introduces?" has an artifact as an answer.
 
+The full capability page — what the inventory records, the two rule packs, the AIBOM export, and the boundary between a lead and a finding — is in the [AI surface analysis documentation](https://docs.zeroquarry.com/scans/ai-surface).
+
 [Scan your first project for free](https://console.zeroquarry.com/register?utm_source=zeroquarry&utm_medium=research&utm_campaign=ai-surface): 30 days, 1 private product, no credit card. If you need more than a self-serve scan, [get in touch](https://zeroquarry.com/request-scan/?utm_source=zeroquarry&utm_medium=research&utm_campaign=ai-surface).

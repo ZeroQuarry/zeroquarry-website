@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Agentic Security for Your Coding Agents | ZeroQuarry</title>
-<meta name="description" content="The security layer your coding agents call: run scans over MCP, load security skills, catch agent mistakes like slopsquatting, and export model licenses with your SBOM." />
+<meta name="description" content="The security layer your coding agents call: run scans over MCP, give every agent your SDLC and compliance policy as skills, catch agent mistakes like slopsquatting, and export model licenses with your SBOM." />
 <link rel="canonical" href="https://zeroquarry.com/platform/agents/" />
 <meta property="og:title" content="Agentic Security for Your Coding Agents | ZeroQuarry" />
-<meta property="og:description" content="The security layer your coding agents call: run scans over MCP, load security skills, catch agent mistakes like slopsquatting, and export model licenses with your SBOM." />
+<meta property="og:description" content="The security layer your coding agents call: run scans over MCP, give every agent your SDLC and compliance policy as skills, catch agent mistakes like slopsquatting, and export model licenses with your SBOM." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://zeroquarry.com/platform/agents/" />
 <meta property="og:image" content="https://zeroquarry.com/assets/og-zeroquarry.png" />
@@ -20,12 +20,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/index.css" />
-<link rel="stylesheet" href="../../marketing.css?v=20261119-proof" />
-<link rel="stylesheet" href="/marketing.css?v=20261102-agents" />
+<link rel="stylesheet" href="/index.css?v=20261203-review-fixes" />
+<link rel="stylesheet" href="../../marketing.css?v=20261203-review-fixes" />
 <link rel="stylesheet" href="/cookie-consent.css" />
 <script src="/cookie-consent.js" data-analytics-id="G-ZRT44MWJT1" data-oai-pixel-id="WqjLdm3BmjRHhvcd6Nnh1E" defer></script>
-<script src="/index.js?v=20261119-proof" defer></script>
+<script src="/index.js?v=20261203-review-fixes" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ZeroQuarry","item":"https://zeroquarry.com/"},{"@type":"ListItem","position":2,"name":"Platform","item":"https://zeroquarry.com/platform"},{"@type":"ListItem","position":3,"name":"By agents, for agents","item":"https://zeroquarry.com/platform/agents/"}]}</script>
 </head>
 <body>
@@ -44,7 +43,7 @@
           <div class="nav-mega-intro">
             <span class="nav-overline">Platform</span>
             <strong>What ZeroQuarry does</strong>
-            <p>Finds security problems in your product and keeps the record of what happened to each one.</p>
+            <p>Tests your product, drops the findings that do not hold up, and gets the rest fixed.</p>
             <a href="/platform">Platform overview <span aria-hidden="true">-&gt;</span></a>
           </div>
           <div class="nav-mega-links">
@@ -55,7 +54,7 @@
             <a href="/platform/security-operations/"><strong>Security operations</strong><span>Track each finding from intake to audit</span></a>
             <a href="/platform/remediation/"><strong>Remediation</strong><span>Turn findings into reviewed fixes</span></a>
             <a href="/platform/private-execution/"><strong>Private execution</strong><span>Run scans inside your own network</span></a>
-            <a href="/platform/evidence-reporting/"><strong>Evidence and reporting</strong><span>Give customers and auditors the evidence</span></a>
+            <a href="/platform/evidence-reporting/"><strong>Evidence and reporting</strong><span>Reports for customers and auditors</span></a>
           </div>
         </div>
       </details>
@@ -113,12 +112,12 @@
         <div>
           <div class="buyer-kicker">By agents, for agents</div>
           <h1 class="buyer-title detail-title">Agentic security for <em>your agents.</em></h1>
-          <p class="buyer-lede">Your agents write a growing share of your product. They are good at making it work and bad at making it safe. ZeroQuarry is the security layer they can call: an MCP server that runs real scans, skills that teach them what to look for, and checks for the mistakes agents actually make.</p>
+          <p class="buyer-lede">Your agents write a growing share of your product. They are good at making it work and bad at making it safe, and they have never read your security policy. ZeroQuarry is the security layer they can call: an MCP server that runs real scans, your team's policy delivered as skills, and checks for the mistakes agents actually make.</p>
           <div class="buyer-actions">
             <a class="btn btn-primary" href="/connect/">Connect your agent <span class="arr">-&gt;</span></a>
             <a class="btn btn-ghost" href="https://docs.zeroquarry.com">Read the skills docs</a>
           </div>
-          <div class="buyer-proofline"><span>Scans over MCP</span><span>Skills over the wire</span><span>AIBOM with model licenses</span></div>
+          <div class="buyer-proofline"><span>Scans over MCP</span><span>Your policy as skills</span><span>AIBOM with model licenses</span></div>
         </div>
         <div class="agent-chat" role="img" aria-label="A developer asks their agent to vet a GitHub repository before integrating it, the agent runs a ZeroQuarry scan over MCP, and the answer reports two validated findings">
           <div class="chat-msg user">
@@ -152,13 +151,21 @@
       <div class="deploy-pipeline"><div class="pipeline-step">
     <small>01</small>
     <div class="pipeline-body">
+      <h3>Your security policy, loaded every session</h3>
+      <p>Pick the practices your team follows in the console, such as security regression tests, private security fixes, and leaked-secret response, plus SOC 2 or ISO 27001. Every connected agent loads them at the start of each session, written for your tracker, secrets manager, and CI. <a href="#policy">How it works</a>.</p>
+    </div>
+    <span class="pipeline-tag">Policy skills</span>
+  </div>
+<div class="pipeline-step">
+    <small>02</small>
+    <div class="pipeline-body">
       <h3>Run real scans over MCP</h3>
       <p>Your agent starts scans, watches progress, and reads validated results as tools. No dashboard required and nothing to copy-paste: the findings arrive where the code does.</p>
     </div>
     <span class="pipeline-tag">MCP server</span>
   </div>
 <div class="pipeline-step">
-    <small>02</small>
+    <small>03</small>
     <div class="pipeline-body">
       <h3>Security skills, delivered over the wire</h3>
       <p>ZeroQuarry serves its skill pack over MCP, so your agent learns how to run the right scan and read it correctly: code review, dependency checks, firmware, authorized remote testing. Load them from the server or install them from the public docs, and every connected agent picks up the new playbook.</p>
@@ -166,7 +173,7 @@
     <span class="pipeline-tag">MCP skills</span>
   </div>
 <div class="pipeline-step">
-    <small>03</small>
+    <small>04</small>
     <div class="pipeline-body">
       <h3>An inventory of your AI surface</h3>
       <p>Scans now find the AI in your code: agent frameworks, LLM SDKs, MCP client and server configs, embedded system prompts, and tool registrations with their permissions. Including the risky defaults, like auto-approve flags and secrets an agent can reach.</p>
@@ -174,7 +181,7 @@
     <span class="pipeline-tag">AI surface</span>
   </div>
 <div class="pipeline-step">
-    <small>04</small>
+    <small>05</small>
     <div class="pipeline-body">
       <h3>Prompt-injection paths, checked</h3>
       <p>Untrusted content that reaches a prompt, and model output that reaches exec, shell, SQL, or HTML: that injection-to-execution chain generates candidates like any other finding, then faces the same adversarial validation.</p>
@@ -182,15 +189,15 @@
     <span class="pipeline-tag">Prompt injection</span>
   </div>
 <div class="pipeline-step">
-    <small>05</small>
+    <small>06</small>
     <div class="pipeline-body">
       <h3>The mistakes agents actually make</h3>
-      <p>An import that does not resolve in the public registry is a hallucinated dependency and a slopsquatting target. Those become investigated leads with evidence, never silent passes and never a checklist checkbox.</p>
+      <p>An import that does not resolve in the public registry is a hallucinated dependency and a slopsquatting target. Each one is investigated and reported with what was found, so a missing package can't slip through quietly.</p>
     </div>
     <span class="pipeline-tag">Slopsquatting</span>
   </div>
 <div class="pipeline-step">
-    <small>06</small>
+    <small>07</small>
     <div class="pipeline-body">
       <h3>Licenses for the AI stack</h3>
       <p>A pinned model carries a license and provider terms that no dependency manifest records. ZeroQuarry captures model and provider licenses, including terms like training-on-input and retention, and exports them beside your SBOM as CycloneDX ML-BOM and SPDX 3.0 AI profile.</p>
@@ -204,7 +211,35 @@
     </div>
   </section>
 
-  <section class="buyer-section soft">
+  <section class="buyer-section soft" id="policy">
+    <div class="container">
+      <div class="buyer-section-head"><div><div class="section-label">Policy for your agents</div><h2>Your agents never took the security training.</h2></div><p class="section-intro">SOC 2 and ISO 27001 assume the person making a change has read your secure development policy, signed the acknowledgment, and sat through the training. A coding agent did none of that, and in many harnesses it starts every session with no memory of the last one. ZeroQuarry hands it the policy instead.</p></div>
+      <div class="workflow-grid"><article class="workflow-card">
+    <span>IN THE CONSOLE</span>
+    <h3>Pick your practices</h3>
+    <p>An owner or admin chooses from eleven practices, such as Conventional Commits, code review and approvals, threat modeling, and dependency updates, plus a SOC 2 or ISO 27001 mapping. Each one is filled in for your ticket tracker, secrets manager, and CI platform.</p>
+  </article>
+<article class="workflow-card">
+    <span>IN EVERY SESSION</span>
+    <h3>Agents load it before they work</h3>
+    <p>When an agent connects, ZeroQuarry tells it which policy skills to load before it proposes a change, even if the developer only asked for a bug fix. Change a practice once and every agent gets the new version next session, in every repository.</p>
+  </article>
+<article class="workflow-card">
+    <span>WHEN THE AUDITOR ASKS</span>
+    <h3>Show what agents were told</h3>
+    <p>Each approved version of the policy is stored with its digest and who approved it, so you can show what your agents were told and when. It does not make you compliant. It gives you a real answer to "how do agents follow your SDLC?"</p>
+  </article>
+<article class="workflow-card">
+    <span>IN ANY CLIENT</span>
+    <h3>Works before your harness catches up</h3>
+    <p>Clients without MCP skills support get the same policy through two fallback tools. In Claude Code, <code>/zeroquarry:policy</code> loads it mid-task. For repositories with no connection, the console generates a block for your <code>AGENTS.md</code>.</p>
+  </article></div>
+      <p class="section-intro" style="margin-top:20px">Nothing typed into a free-text field becomes an agent instruction, and each account's policy is served only to that account.</p>
+      <div class="buyer-actions"><a class="card-link" href="/research/skills-over-mcp/">Read how it works <span aria-hidden="true">-&gt;</span></a> <a class="card-link" href="https://www.youtube.com/watch?v=_QJznt6nsKc">Watch the walkthrough <span aria-hidden="true">-&gt;</span></a></div>
+    </div>
+  </section>
+
+  <section class="buyer-section">
     <div class="container">
       <div class="buyer-section-head"><div><div class="section-label">Wire it up</div><h2>Four steps and your agent has security</h2></div><p class="section-intro">Everything runs through the harness your team already uses. If your agent can call tools, it can call ZeroQuarry.</p></div>
       <div class="workflow-grid"><article class="workflow-card">
@@ -215,7 +250,7 @@
 <article class="workflow-card">
     <span>STEP 02</span>
     <h3>Load the skills</h3>
-    <p>Pull the skill pack from the server over MCP, or install the skill directories from the public docs.</p>
+    <p>Pull the skill pack from the server over MCP, or install the skill directories from the public docs. Your team's policy skills come over the same connection.</p>
   </article>
 <article class="workflow-card">
     <span>STEP 03</span>
@@ -230,7 +265,7 @@
     </div>
   </section>
 
-  <section class="buyer-section">
+  <section class="buyer-section soft">
     <div class="container">
       <div class="buyer-section-head"><div><div class="section-label">Related workflows</div><h2>Behind the tools your agent calls</h2></div></div>
       <div class="related-grid"><a class="related-card" href="/platform/security-testing/">

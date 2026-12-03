@@ -9,7 +9,7 @@ The operating loop is Receive → Assess → Validate → Decide → Remediate �
 The capabilities of the platform. Each is a step in the same workflow and writes to the same record.
 
 - [Platform overview](https://zeroquarry.com/platform): all capabilities and the operating loop
-- [For agents](https://zeroquarry.com/platform/agents/): agentic security for coding agents — run scans over MCP, security skills delivered over MCP, AI-surface inventory, prompt-injection paths, hallucinated-dependency (slopsquatting) detection, and model/provider license export (AIBOM)
+- [For agents](https://zeroquarry.com/platform/agents/): agentic security for coding agents — run scans over MCP, your SDLC and compliance policy (11 practices plus SOC 2 or ISO 27001) served to every connected agent as skills, security skills delivered over MCP, AI-surface inventory, prompt-injection paths, hallucinated-dependency (slopsquatting) detection, and model/provider license export (AIBOM)
 - [AI security testing](https://zeroquarry.com/platform/security-testing/): source, binary, and authorized live-app testing with hybrid SAST plus agent investigation
 - [Adversarial validation](https://zeroquarry.com/platform/adversarial-validation/): every finding must survive skeptical vendor-style review, rebuttal, and reproduction; confidence scored separately from severity
 - [Continuous application security](https://zeroquarry.com/platform/continuous-security/): PR and delta scans via GitHub Actions, schedules, and a public API
@@ -41,6 +41,7 @@ Published, coordinated-disclosure research by founder Shane Connelly.
 - [Agentic Development Loops at ZeroQuarry](https://zeroquarry.com/research/agent-development-loops/)
 - [Every finding has to survive a reviewer whose job is to reject it](https://zeroquarry.com/research/the-claim-loop/)
 - [The attack surface your SBOM can't see](https://zeroquarry.com/research/ai-surface/)
+- [Eleven months a year unwatched: what SAST, DAST and SCA actually look at](https://zeroquarry.com/research/security-scanning-cadence/)
 - [I built a game with LLMs in a weekend. Internet scanners hacked it in two hours.](https://zeroquarry.com/research/mechquarry-hacked-in-two-hours/)
 - [Of course it escapes: how ZeroQuarry contains security agents](https://zeroquarry.com/research/agent-containment/)
 - [Confirming blind findings: the out-of-band collector](https://zeroquarry.com/research/confirming-blind-findings/)
@@ -57,7 +58,7 @@ Published, coordinated-disclosure research by founder Shane Connelly.
 - [About](https://zeroquarry.com/about): company story, method, and founder background
 - [Security partners](https://zeroquarry.com/partners/): delivery pilot for vCISO, compliance, and pentest firms
 - [Talk to us](https://zeroquarry.com/request-scan/): request a working session on a real security decision
-- [Connect your agent](https://zeroquarry.com/connect/): add the ZeroQuarry MCP server to your harness (Claude Code, Cursor, VS Code, Codex, Claude Desktop, or anything MCP-capable) in about a minute — one-click deep links, per-harness commands, and the get_started handoff
+- [Connect your agent](https://zeroquarry.com/connect/): add the ZeroQuarry MCP server to your harness (Claude Code, Cursor, VS Code, Codex, Claude Desktop, or anything MCP-capable) in about a minute — one-click deep links, per-harness commands, the get_started handoff, and an optional step to give the agent your team's security policy
 - [Privacy](https://zeroquarry.com/privacy) and [Terms](https://zeroquarry.com/terms)
 - [Documentation](https://docs.zeroquarry.com): product docs, playbooks, workflows, and API reference
 - [Status](https://status.zeroquarry.com): service status

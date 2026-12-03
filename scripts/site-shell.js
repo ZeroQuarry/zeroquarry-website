@@ -6,7 +6,7 @@ const platformLinks = [
   ["/platform/security-operations/", "Security operations", "Track each finding from intake to audit"],
   ["/platform/remediation/", "Remediation", "Turn findings into reviewed fixes"],
   ["/platform/private-execution/", "Private execution", "Run scans inside your own network"],
-  ["/platform/evidence-reporting/", "Evidence and reporting", "Give customers and auditors the evidence"],
+  ["/platform/evidence-reporting/", "Evidence and reporting", "Reports for customers and auditors"],
 ];
 
 const useCaseLinks = [
@@ -21,7 +21,7 @@ const useCaseLinks = [
 ];
 
 // Keep shell behavior and styles on the same cache generation after deploys.
-const assetVersion = "20261119-proof";
+const assetVersion = "20261203-review-fixes";
 
 function linkCurrent(active, value) {
   return active === value ? ' aria-current="page"' : "";
@@ -50,7 +50,7 @@ function siteNav(active = "") {
           <div class="nav-mega-intro">
             <span class="nav-overline">Platform</span>
             <strong>What ZeroQuarry does</strong>
-            <p>Finds security problems in your product and keeps the record of what happened to each one.</p>
+            <p>Tests your product, drops the findings that do not hold up, and gets the rest fixed.</p>
             <a href="/platform">Platform overview <span aria-hidden="true">-&gt;</span></a>
           </div>
           <div class="nav-mega-links">
@@ -140,8 +140,15 @@ function siteFooter() {
 </footer>`;
 }
 
+// Pre-paint theme init, inlined in every page head so a stored or ?theme=
+// choice applies before first paint (no flash of the wrong theme). One
+// copy for every builder: build-marketing.js, build-research.js and
+// sync-static-shell.js all insert this.
+const themeInitScript = `<script>function __zqTheme(){var t=null;try{var q=new URLSearchParams(location.search).get("theme");var s=localStorage.getItem("zq-theme");t=q==="light"||q==="dark"?q:(s==="light"||s==="dark"?s:null)}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.classList.add("js")}__zqTheme()</` + `script>`;
+
 module.exports = {
   assetVersion,
+  themeInitScript,
   platformLinks,
   siteFooter,
   siteNav,

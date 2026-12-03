@@ -12,14 +12,15 @@
 <meta property="og:url" content="https://zeroquarry.com/research/security-vulnerabilities-in-ai-reviewed-code" />
 
 <link rel="icon" type="image/png" href="../../assets/favicon.png" />
+<script>function __zqTheme(){var t=null;try{var q=new URLSearchParams(location.search).get("theme");var s=localStorage.getItem("zq-theme");t=q==="light"||q==="dark"?q:(s==="light"||s==="dark"?s:null)}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.classList.add("js")}__zqTheme()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../index.css?v=20261119-proof" />
-<link rel="stylesheet" href="../../marketing.css?v=20261119-proof" />
+<link rel="stylesheet" href="../../index.css?v=20261203-review-fixes" />
+<link rel="stylesheet" href="../../marketing.css?v=20261203-review-fixes" />
 <link rel="stylesheet" href="../../cookie-consent.css" />
 <script src="../../cookie-consent.js" data-analytics-id="G-ZRT44MWJT1" data-oai-pixel-id="WqjLdm3BmjRHhvcd6Nnh1E" defer></script>
-<script src="../../index.js?v=20261119-proof" defer></script>
+<script src="../../index.js?v=20261203-review-fixes" defer></script>
 </head>
 <body>
 
@@ -42,7 +43,7 @@
           <div class="nav-mega-intro">
             <span class="nav-overline">Platform</span>
             <strong>What ZeroQuarry does</strong>
-            <p>Finds security problems in your product and keeps the record of what happened to each one.</p>
+            <p>Tests your product, drops the findings that do not hold up, and gets the rest fixed.</p>
             <a href="/platform">Platform overview <span aria-hidden="true">-&gt;</span></a>
           </div>
           <div class="nav-mega-links">
@@ -53,7 +54,7 @@
             <a href="/platform/security-operations/"><strong>Security operations</strong><span>Track each finding from intake to audit</span></a>
             <a href="/platform/remediation/"><strong>Remediation</strong><span>Turn findings into reviewed fixes</span></a>
             <a href="/platform/private-execution/"><strong>Private execution</strong><span>Run scans inside your own network</span></a>
-            <a href="/platform/evidence-reporting/"><strong>Evidence and reporting</strong><span>Give customers and auditors the evidence</span></a>
+            <a href="/platform/evidence-reporting/"><strong>Evidence and reporting</strong><span>Reports for customers and auditors</span></a>
           </div>
         </div>
       </details>
@@ -233,7 +234,7 @@ http://169.254.169.254/latest/meta-data/</code></pre>
 <p>The link takeover required following authentication through domain resolution, link lookup, JSON parsing, database update behavior, and URL safety checks. The custom-domain issue required understanding that Vercel&#39;s verification scope and iShortn&#39;s tenant scope were different. The SSRF findings appeared in product features that had legitimate reasons to fetch URLs.</p>
 <p>Two things follow from cases like this. First, AI coding tools produce code quickly, and that code is not less likely to be wrong than any other code. The same volume of features that makes the work go faster also makes the surface area for security mistakes larger. Second, AI code review does not catch all of those mistakes, because it is structurally looking at a diff rather than at a product. A setting on a review tool does not turn a code reviewer into a product security assessor.</p>
 <p>That is the gap a dedicated model and harness is built to fill. It reads the repository the way a product is read, with the tenant model, the deployment, and the attacker in view, rather than as a diff. That is the role ZeroQuarry is built to play, regardless of which AI coding tools are in use elsewhere in the workflow.</p>
-<p>None of this is a claim about who wrote the code. What ZeroQuarry can do is inventory what the code hands control to &mdash; the model providers, agent frameworks, MCP configurations, and instruction files a product carries &mdash; and run the rules over that surface. The <a href="https://docs.zeroquarry.com/scans/ai-surface">AI surface analysis documentation</a> sets out what it detects and, just as importantly, what it does not claim.</p>
+<p>None of this is a claim about who wrote the code. What ZeroQuarry can do is inventory what the code hands control to — the model providers, agent frameworks, MCP configurations, and instruction files a product carries — and run the rules over that surface. The <a href="https://docs.zeroquarry.com/scans/ai-surface">AI surface analysis documentation</a> sets out what it detects and, just as importantly, what it does not claim.</p>
 <p>This is the kind of security review I want ZeroQuarry to perform:</p>
 <ol>
 <li>Work out what the product promises.</li>

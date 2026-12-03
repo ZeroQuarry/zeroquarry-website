@@ -79,6 +79,7 @@ Makes security work provable when a customer, buyer, or auditor asks.
 The agentic-development surface: security for teams whose coding agents write a large share of the product.
 - An MCP server agents use to start, monitor, and read scans as tools.
 - A security skills pack served over MCP (SEP-2640) and published in the public docs, so agents learn how to run the right scan and interpret it.
+- Org policy as skills: an owner or admin picks SDLC practices in the console (11 today, such as security regression tests, private security fixes, and leaked-secret response) plus a SOC 2 or ISO 27001 mapping; every connected agent loads the rendered policy at session start, with fallback tools and a `/zeroquarry:policy` prompt for clients without MCP skills support. Each approved version is stored with its digest and approver. Not plan-gated today. It tells agents the policy; it does not make anyone compliant. Detail: [/research/skills-over-mcp/](https://zeroquarry.com/research/skills-over-mcp/).
 - AI-surface inventory in code scans: agent frameworks, LLM SDKs, MCP client/server configs, embedded system prompts, tool registrations and permissions, plus hygiene leads like auto-approve flags and agent-reachable secrets.
 - Prompt-injection surface rules: untrusted content reaching prompts, and model output reaching exec/shell/SQL/HTML sinks.
 - Hallucinated-dependency (slopsquatting) detection: imports that do not resolve in the authoritative registry become investigated leads.
@@ -123,7 +124,7 @@ This is a static site served from [zeroquarry.com](https://zeroquarry.com). The 
 
 | URL | What it covers |
 |---|---|
-| [/](https://zeroquarry.com/) | Positioning, the detect-contest-prove-patch loop, capability and "moments" grids |
+| [/](https://zeroquarry.com/) | Positioning for small teams shipping with AI coding agents: pentest-style testing, policy for agents, adversarial validation, links out to other segments |
 | [/platform](https://zeroquarry.com/platform) | Platform overview: all seven capabilities and the operating loop |
 | [/platform/&lt;capability&gt;/](https://zeroquarry.com/platform/security-testing/) | Seven capability deep-dives (see capability map above) |
 | [/use-cases/](https://zeroquarry.com/use-cases/) | Use-case library with a maturity model (establish → operate → prove) |
@@ -131,7 +132,7 @@ This is a static site served from [zeroquarry.com](https://zeroquarry.com). The 
 | [/pricing](https://zeroquarry.com/pricing) | Plans, run metric, comparison table, add-ons, trial terms |
 | [/about](https://zeroquarry.com/about) | Company story, four-phase method, founder background |
 | [/partners/](https://zeroquarry.com/partners/) | Security-partner pilot for vCISO, compliance, and pentest firms |
-| [/connect/](https://zeroquarry.com/connect/) | Agent onboarding: per-harness MCP setup (Claude Code, Cursor, VS Code, Codex, Claude Desktop, or anything MCP-capable) — add the server, approve the sign-in, run `get_started` |
+| [/connect/](https://zeroquarry.com/connect/) | Agent onboarding: per-harness MCP setup (Claude Code, Cursor, VS Code, Codex, Claude Desktop, or anything MCP-capable) — add the server, approve the sign-in, run `get_started`, optionally load the team's policy skills |
 | [/request-scan/](https://zeroquarry.com/request-scan/) | "Talk to us" — request a working session on a real security decision |
 | [/privacy](https://zeroquarry.com/privacy), [/terms](https://zeroquarry.com/terms) | Legal |
 
@@ -158,9 +159,10 @@ When describing ZeroQuarry, stay inside these facts:
 
 ## Working in this repository
 
-For coding agents: this is the zeroquarry.com marketing site, a static HTML/CSS/JS repo deployed on Netlify (`publish` is the repo root, build command `npm run build`).
+For coding agents: this is the zeroquarry.com marketing site, a static HTML/CSS/JS repo deployed on Netlify (build command `npm run build`, `publish` is the staged `dist/site`, never the repo root).
 
-- Build: `npm run build` runs `scripts/build-marketing.js`, `scripts/build-research.js`, `scripts/sync-static-shell.js`, `scripts/generate-sitemap.js`, and `scripts/configure-analytics.js` in order. `npm run validate` checks the site.
+- Build: `npm run build` runs `scripts/build-marketing.js`, `scripts/build-research.js`, `scripts/sync-static-shell.js`, `scripts/generate-sitemap.js`, `scripts/configure-analytics.js`, and `scripts/stage-site.js` in order. `npm run validate` checks the site.
+- Publishing: both deployments (Netlify's `dist/site` and the Sites package's `dist/client`) publish a staged copy built from the allowlist in `scripts/site-files.js`. **A new page directory or root asset must be added there**, or it will not deploy; `npm run validate` (`scripts/check-site-stage.js`) fails when a sitemap URL or any local link or asset is missing from the stage, or when a private file (`content/`, `scripts/`, repo config, markdown other than this file) gets into it.
 - Several root HTML files are **build outputs** of `scripts/build-marketing.js` — edit the copy in that script's `platformPages`/`useCasePages` data (and `motionVisuals` for hero visuals), not the generated file: `index.html`, `platform.html`, `pricing.html`, `request-scan/index.html`, `partners/`, `open-source/index.html`, `use-cases/index.html`, every `platform/<slug>/index.html`, every `use-cases/<slug>/index.html`, and the redirect stubs (`features.html`, `continuous-testing.html`, `evidence-reports.html`). Hand-maintained pages are `about.html`, `privacy.html`, `terms.html`, `404.html`, `platform/agents/index.html`, `connect/index.html`, and the research pages (built from `content/research/*.md` by `scripts/build-research.js`). Never edit anything under `dist/` — build output there can be stale. Shared CSS lives in `index.css` and `marketing.css`; bump `assetVersion` in `scripts/site-shell.js` when either changes so deploys bust caches.
 - `sitemap.xml` is generated by `scripts/generate-sitemap.js`; update that script's page list when adding or removing pages, not the XML by hand. The same script appends the agent resources (`/AGENTS.md`, `/llms.txt`) to every generated sitemap.
 - Shared header/footer markup is synced across pages by `scripts/sync-static-shell.js` — change the shell in `scripts/site-shell.js`, then run `npm run sync:shell`.
@@ -169,7 +171,7 @@ For coding agents: this is the zeroquarry.com marketing site, a static HTML/CSS/
 
 ### Publishing a research post
 
-Posts live in `content/research/*.md`. The build skips any post whose frontmatter has `draft: true`, so an unpublished post is invisible to the site, the sitemap, and `llms.txt`.
+Posts live in `content/research/*.md`. The build skips any post whose frontmatter has `draft: true`, and removes the built page of a post moved back to draft, so an unpublished post is absent from the site and the sitemap. The markdown sources are never published. `llms.txt` is hand-maintained: remove an unpublished post from it by hand.
 
 1. In the frontmatter, set `status` (`Shipped` / `Mitigation available` / `Account` / `Research`) and flip `draft` to `false`.
 2. Export an OG image from the post's hero SVG into `assets/research/<slug>-og.png` and add `image` / `ogImageWidth` / `ogImageHeight`. Render every diagram in the post and look at it before shipping — screenshot the SVG at 2x (headless Chrome: `--headless --force-device-scale-factor=2 --screenshot=out.png --window-size=760,490 file://<svg>`) and check the rendered image, not the markup. A text baseline that lands on a box border gets clipped by it, and the source will not show it; two such defects shipped to a draft in the 2026-10-28 batch and were only caught at render-check.

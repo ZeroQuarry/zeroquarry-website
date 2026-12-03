@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Connect your agent to ZeroQuarry in about a minute | ZeroQuarry</title>
-<meta name="description" content="Most agents don't write secure code. Add the ZeroQuarry MCP server to Claude, Cursor, VS Code, Codex, or any MCP-capable harness in about a minute — approve the sign-in and your agent is ready for its first scan." />
+<meta name="description" content="Most agents don't write secure code. Add the ZeroQuarry MCP server to Claude, ChatGPT, Cursor, VS Code, Codex, or any MCP-capable harness in about a minute — approve the sign-in and your agent is ready for its first scan." />
 <link rel="canonical" href="https://zeroquarry.com/connect/" />
 <meta property="og:title" content="Connect your agent to ZeroQuarry in about a minute | ZeroQuarry" />
 <meta property="og:description" content="Most agents don't write secure code. Add the ZeroQuarry MCP server in about a minute — approve the sign-in and your agent is ready for its first scan." />
@@ -20,12 +20,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../index.css" />
-<link rel="stylesheet" href="../marketing.css?v=20261119-proof" />
+<link rel="stylesheet" href="../index.css?v=20261203-review-fixes" />
+<link rel="stylesheet" href="../marketing.css?v=20261203-review-fixes" />
 <link rel="stylesheet" href="../cookie-consent.css" />
 <script src="../cookie-consent.js" data-analytics-id="G-ZRT44MWJT1" data-oai-pixel-id="WqjLdm3BmjRHhvcd6Nnh1E" defer></script>
-<script src="../index.js?v=20261119-proof" defer></script>
-<script src="../connect.js?v=20261111-connect" defer></script>
+<script src="../index.js?v=20261203-review-fixes" defer></script>
+<script src="../connect.js?v=20261203-copy" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ZeroQuarry","item":"https://zeroquarry.com/"},{"@type":"ListItem","position":2,"name":"Connect your agent","item":"https://zeroquarry.com/connect/"}]}</script>
 </head>
 <body>
@@ -44,7 +44,7 @@
           <div class="nav-mega-intro">
             <span class="nav-overline">Platform</span>
             <strong>What ZeroQuarry does</strong>
-            <p>Finds security problems in your product and keeps the record of what happened to each one.</p>
+            <p>Tests your product, drops the findings that do not hold up, and gets the rest fixed.</p>
             <a href="/platform">Platform overview <span aria-hidden="true">-&gt;</span></a>
           </div>
           <div class="nav-mega-links">
@@ -55,7 +55,7 @@
             <a href="/platform/security-operations/"><strong>Security operations</strong><span>Track each finding from intake to audit</span></a>
             <a href="/platform/remediation/"><strong>Remediation</strong><span>Turn findings into reviewed fixes</span></a>
             <a href="/platform/private-execution/"><strong>Private execution</strong><span>Run scans inside your own network</span></a>
-            <a href="/platform/evidence-reporting/"><strong>Evidence and reporting</strong><span>Give customers and auditors the evidence</span></a>
+            <a href="/platform/evidence-reporting/"><strong>Evidence and reporting</strong><span>Reports for customers and auditors</span></a>
           </div>
         </div>
       </details>
@@ -117,12 +117,20 @@
 
   <section class="connect-flow">
     <div class="container">
-      <div class="connect-mobile" id="connect-mobile">On a phone? Open <code>zeroquarry.com/connect</code> on the machine where your agent runs.</div>
+      <div class="connect-mobile" id="connect-mobile">
+        <p>On a phone? Your agent runs on your computer. Send yourself this page and finish there.</p>
+        <div class="connect-deeplink-row">
+          <button class="connect-copy" type="button" data-handoff="share" hidden>Share link</button>
+          <button class="connect-copy" type="button" data-handoff="copy">Copy link</button>
+          <a class="connect-copy" data-handoff="email" href="mailto:?subject=Connect%20my%20agent%20to%20ZeroQuarry&amp;body=https%3A%2F%2Fzeroquarry.com%2Fconnect%2F">Email it to myself</a>
+        </div>
+      </div>
 
       <h2 class="connect-stepbar"><span class="n">1</span> Add the server &mdash; pick your harness</h2>
       <div class="connect-picker" id="connect-picker">
         <div class="connect-chips" role="tablist" aria-label="Choose your agent harness">
           <button class="connect-chip" role="tab" id="tab-generic" aria-controls="panel-generic" data-harness="generic" type="button">Generic</button>
+          <button class="connect-chip" role="tab" id="tab-chatgpt" aria-controls="panel-chatgpt" data-harness="chatgpt" type="button">ChatGPT</button>
           <button class="connect-chip" role="tab" id="tab-claude-desktop" aria-controls="panel-claude-desktop" data-harness="claude-desktop" type="button">Claude Desktop</button>
           <button class="connect-chip" role="tab" id="tab-claude-code" aria-controls="panel-claude-code" data-harness="claude-code" type="button">Claude Code</button>
           <button class="connect-chip" role="tab" id="tab-cursor" aria-controls="panel-cursor" data-harness="cursor" type="button">Cursor</button>
@@ -148,6 +156,19 @@
                 <button class="connect-copy" type="button" data-copy-code="cmd-other-url">Copy</button>
               </div>
             </div>
+          </section>
+
+          <section class="connect-panel" role="tabpanel" id="panel-chatgpt" aria-labelledby="tab-chatgpt">
+            <!-- Unverified against OpenAI's live UI: the proxy blocked OpenAI's docs while this was written, and the menu names have changed more than once. Re-check against OpenAI's guide before naming exact menus here. -->
+            <p class="connect-panel-lede">In ChatGPT on the web, open your settings and add a custom app (ChatGPT has also called these connectors) for a remote MCP server. Menu names and which plans can do this change often &mdash; <a href="https://developers.openai.com/api/docs/guides/developer-mode" target="_blank" rel="noopener noreferrer">OpenAI's current steps</a>. Some plans need Developer mode turned on first.</p>
+            <div class="connect-cmd">
+              <span class="connect-cmd-label">Name it ZeroQuarry, paste this URL, choose OAuth</span>
+              <div class="connect-cmd-body">
+                <code id="cmd-chatgpt-url">https://mcp.zeroquarry.com/</code>
+                <button class="connect-copy" type="button" data-copy-code="cmd-chatgpt-url">Copy</button>
+              </div>
+            </div>
+            <p class="connect-note">Then turn ZeroQuarry on in a chat and approve the sign-in when ChatGPT opens it.</p>
           </section>
 
           <section class="connect-panel" role="tabpanel" id="panel-claude-desktop" aria-labelledby="tab-claude-desktop">
@@ -221,7 +242,7 @@
 
         </div>
       </div>
-      <p class="connect-fine">Your browser will ask you to approve the ZeroQuarry sign-in &mdash; approving creates your account and starts the 30-day trial. No form, no credit card. Prefer an account first? <a href="https://console.zeroquarry.com/login">Sign in</a>.</p>
+      <p class="connect-fine">Your browser will ask you to approve the ZeroQuarry sign-in &mdash; approving creates your account and starts the 30-day trial. No form, no credit card. Prefer an account first? <a href="https://console.zeroquarry.com/register?source=connect">Start your trial here</a>, then connect. Already have one? <a href="https://console.zeroquarry.com/login">Sign in</a>.</p>
 
       <div class="connect-step-card">
         <h2 class="connect-stepbar"><span class="n">2</span> Ask your agent</h2>
@@ -237,6 +258,12 @@
           <summary>What your agent gets &mdash; and never gets</summary>
           <p>Your agent receives a refreshable token scoped to ZeroQuarry's tools: it can start scans, read validated results, and load skills. It never gets your code &mdash; on a source scan your repository stays put &mdash; and when a scan needs credentials, the zq CLI holds them on your machine while the platform attaches them server-side. Secret values never pass through the model. Fixes arrive as pull requests your agent opens; you review and merge. Nothing merges itself.</p>
         </details>
+      </div>
+
+      <div class="connect-step-card" id="policy">
+        <h2 class="connect-stepbar"><span class="n">3</span> Optional: give it your team's policy</h2>
+        <p class="connect-note">Your agent never read your secure development policy, and SOC 2 and ISO 27001 auditors check that whoever changes the code follows it. In the console, under <b>Account &rarr; Skills</b>, pick the practices your team follows (security regression tests, private security fixes, leaked-secret response, and eight more) and SOC 2 or ISO 27001. Every agent connected above loads them at the start of each session. In Claude Code, <code>/zeroquarry:policy</code> loads them mid-task.</p>
+        <p class="connect-fine"><a href="/research/skills-over-mcp/">How policy reaches your agents</a> &middot; <a href="https://www.youtube.com/watch?v=_QJznt6nsKc">Watch the walkthrough</a></p>
       </div>
 
       <div class="connect-footlinks">

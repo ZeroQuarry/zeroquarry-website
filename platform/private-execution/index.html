@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Private Security Scanning Runners for Internal Networks | ZeroQuarry</title>
-<meta name="description" content="Run AI security scans from customer-controlled Docker runners for private Git repositories and authorized internal applications, with outbound-only connectivity and minimized result return." />
+<meta name="description" content="Run scans from a Docker runner inside your network so they can reach private repositories and internal apps." />
 <link rel="canonical" href="https://zeroquarry.com/platform/private-execution/" />
 <meta property="og:title" content="Private Security Scanning Runners for Internal Networks | ZeroQuarry" />
-<meta property="og:description" content="Run AI security scans from customer-controlled Docker runners for private Git repositories and authorized internal applications, with outbound-only connectivity and minimized result return." />
+<meta property="og:description" content="Run scans from a Docker runner inside your network so they can reach private repositories and internal apps." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://zeroquarry.com/platform/private-execution/" />
 <meta property="og:image" content="https://zeroquarry.com/assets/og-zeroquarry.png" />
@@ -20,11 +20,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/index.css" />
-<link rel="stylesheet" href="/marketing.css?v=20261119-proof" />
+<link rel="stylesheet" href="/index.css?v=20261203-review-fixes" />
+<link rel="stylesheet" href="/marketing.css?v=20261203-review-fixes" />
 <link rel="stylesheet" href="/cookie-consent.css" />
 <script src="/cookie-consent.js" data-analytics-id="G-ZRT44MWJT1" data-oai-pixel-id="WqjLdm3BmjRHhvcd6Nnh1E" defer></script>
-<script src="/index.js?v=20261119-proof" defer></script>
+<script src="/index.js?v=20261203-review-fixes" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ZeroQuarry","item":"https://zeroquarry.com/"},{"@type":"ListItem","position":2,"name":"Platform","item":"https://zeroquarry.com/platform"},{"@type":"ListItem","position":3,"name":"Private execution","item":"https://zeroquarry.com/platform/private-execution/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a private runner fully on-premise or air-gapped?","acceptedAnswer":{"@type":"Answer","text":"No. It executes scans on a customer-controlled Docker host but makes outbound HTTPS calls to ZeroQuarry and directly to the model provider you selected."}},{"@type":"Question","name":"Which scans can use private runners?","acceptedAnswer":{"@type":"Answer","text":"Private pools support Git-backed source scans and authorized remote targets. Source file uploads, archives uploaded through the browser, and binary uploads are not private-runner inputs."}},{"@type":"Question","name":"Can a failed private job fall back to ZeroQuarry Cloud?","acceptedAnswer":{"@type":"Answer","text":"No. A failed or expired attempt is retried in the same private pool. Cloud execution occurs only when a scan creator explicitly selects an allowed cloud environment."}},{"@type":"Question","name":"Do private runners require bring-your-own model keys?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every selected scan, review, and artifact model needs an account-managed provider key so the runner can call that provider directly."}},{"@type":"Question","name":"Can we evaluate private runners before buying Enterprise?","acceptedAnswer":{"@type":"Answer","text":"Yes. The 30-day commercial trial includes self-serve private runner pools. Create a pool, run the generated Docker command, and evaluate a Git-backed source scan or authorized internal target before discussing Enterprise rollout terms."}}]}</script>
 </head>
@@ -44,7 +44,7 @@
           <div class="nav-mega-intro">
             <span class="nav-overline">Platform</span>
             <strong>What ZeroQuarry does</strong>
-            <p>Finds security problems in your product and keeps the record of what happened to each one.</p>
+            <p>Tests your product, drops the findings that do not hold up, and gets the rest fixed.</p>
             <a href="/platform">Platform overview <span aria-hidden="true">-&gt;</span></a>
           </div>
           <div class="nav-mega-links">
@@ -55,7 +55,7 @@
             <a href="/platform/security-operations/"><strong>Security operations</strong><span>Track each finding from intake to audit</span></a>
             <a href="/platform/remediation/"><strong>Remediation</strong><span>Turn findings into reviewed fixes</span></a>
             <a href="/platform/private-execution/"><strong>Private execution</strong><span>Run scans inside your own network</span></a>
-            <a href="/platform/evidence-reporting/"><strong>Evidence and reporting</strong><span>Give customers and auditors the evidence</span></a>
+            <a href="/platform/evidence-reporting/"><strong>Evidence and reporting</strong><span>Reports for customers and auditors</span></a>
           </div>
         </div>
       </details>
@@ -121,7 +121,7 @@
           <div class="buyer-proofline"><span>Customer-controlled Docker hosts</span><span>Outbound HTTPS only</span><span>Minimized or standard results</span></div>
         </div>
         <div class="motion-system motion-private-execution" role="img" aria-label="A runner works inside the customer network against private code and internal services, shipping only a minimized result out">
-    <div class="motion-head"><span>execution://private-pool</span><span class="motion-live">processing</span></div>
+    <div class="motion-head"><span>Example: a runner inside your network</span><span class="motion-live">illustrative</span></div>
     <div class="motion-canvas">
       <div class="motion-grid" aria-hidden="true"></div>
       
