@@ -149,6 +149,11 @@ check(
   'https://zeroquarry.com/request-scan/?ref=%2Fconnect%2F&utm_source=chatgpt&utm_campaign=spring',
 );
 check(
+  'partners link gets ref and utm (its form reads utm off the URL)',
+  run('https://zeroquarry.com/pricing?utm_source=linkedin', ['/partners/']).hrefs[0],
+  'https://zeroquarry.com/partners/?ref=%2Fpricing&utm_source=linkedin',
+);
+check(
   'request-scan thanks page link untouched',
   run('https://zeroquarry.com/', ['/request-scan/thanks/']).hrefs[0],
   '/request-scan/thanks/',

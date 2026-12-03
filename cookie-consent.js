@@ -288,15 +288,15 @@
     return params;
   }
 
-  // The console, plus our own request form: a "Talk to us" lead is otherwise
-  // a Netlify form row with no idea which page or campaign produced it. The
-  // form copies ref/utm off its own URL into hidden fields (below).
-  const requestScanPath = /^\/request-scan\/?$/;
+  // The console, plus our own lead forms: a "Talk to us" or partner lead is
+  // otherwise a Netlify form row with no idea which page or campaign produced
+  // it. Each form copies utm (and ref, where it has the field) off its own URL.
+  const attributedFormPath = /^\/(?:request-scan|partners)\/?$/;
 
   function isAttributedDestination(destination) {
     if (destination.hostname === 'console.zeroquarry.com') return true;
     return destination.hostname === window.location.hostname
-      && requestScanPath.test(destination.pathname)
+      && attributedFormPath.test(destination.pathname)
       && destination.pathname !== window.location.pathname;
   }
 
