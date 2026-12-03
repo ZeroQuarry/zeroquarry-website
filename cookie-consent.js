@@ -288,6 +288,44 @@
     return params;
   }
 
+  // The console, plus our own request form: a "Talk to us" lead is otherwise
+  // a Netlify form row with no idea which page or campaign produced it. The
+  // form copies ref/utm off its own URL into hidden fields (below).
+  const requestScanPath = /^\/request-scan\/?$/;
+
+  function isAttributedDestination(destination) {
+    if (destination.hostname === 'console.zeroquarry.com') return true;
+    return destination.hostname === window.location.hostname
+      && requestScanPath.test(destination.pathname)
+      && destination.pathname !== window.location.pathname;
+  }
+
+  function sameSiteReferrerPath() {
+    try {
+      const referrer = new URL(document.referrer || '');
+      return referrer.hostname === window.location.hostname ? referrer.pathname : '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  // Fills the request form's hidden attribution fields from this page's own
+  // URL (stamped by the link that brought the visitor here), falling back to
+  // a same-site Referer path. Nothing is stored: it is submitted only if the
+  // visitor sends the form.
+  function fillRequestScanAttribution() {
+    const form = document.forms && document.forms[requestScanFormName];
+    if (!form || !form.elements) return;
+    const current = new URL(window.location.href);
+    for (const key of [...campaignParams, 'ref']) {
+      const field = form.elements[key];
+      if (!field) continue;
+      let value = current.searchParams.get(key) || '';
+      if (!value && key === 'ref') value = sameSiteReferrerPath();
+      if (value) field.value = value.slice(0, 160);
+    }
+  }
+
   function decorateConsoleLink(link) {
     if (!link || link.dataset.attributionStamped === '1') return;
     let destination;
@@ -296,7 +334,7 @@
     } catch (_) {
       return;
     }
-    if (destination.hostname !== 'console.zeroquarry.com') return;
+    if (!isAttributedDestination(destination)) return;
     if (destination.searchParams.has('ref')) return;
     link.dataset.attributionStamped = '1';
     for (const [key, value] of attributionParams()) {
@@ -359,6 +397,7 @@
     if (marketingTrackingInstalled) return;
     marketingTrackingInstalled = true;
     decorateConsoleLinks();
+    fillRequestScanAttribution();
     document.addEventListener('click', (event) => {
       const link = event.target && event.target.closest && event.target.closest('a[href]');
       if (!link) return;

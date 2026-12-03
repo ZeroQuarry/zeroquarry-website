@@ -17,7 +17,7 @@ function makeLink(href) {
   };
 }
 
-function run(pageUrl, hrefs, storageChoice) {
+function run(pageUrl, hrefs, storageChoice, { forms = {}, referrer = '' } = {}) {
   const links = hrefs.map(makeLink);
   const context = {
     console,
@@ -38,7 +38,8 @@ function run(pageUrl, hrefs, storageChoice) {
       },
       readyState: 'complete',
       cookie: '',
-      forms: {},
+      forms,
+      referrer,
       getElementById: () => null,
       createElement: () => ({
         id: '',
@@ -138,6 +139,53 @@ check(
   run('https://zeroquarry.com/', ['https://console.zeroquarry.com/register#top']).hrefs[0],
   'https://console.zeroquarry.com/register?ref=%2F#top',
 );
+
+// 5b. "Talk to us" links carry the page and campaign to the request form,
+//     whose leads otherwise arrive with no source at all.
+check(
+  'request-scan link gets ref and utm',
+  run('https://zeroquarry.com/connect/?utm_source=chatgpt&utm_campaign=spring', ['/request-scan/'])
+    .hrefs[0],
+  'https://zeroquarry.com/request-scan/?ref=%2Fconnect%2F&utm_source=chatgpt&utm_campaign=spring',
+);
+check(
+  'request-scan thanks page link untouched',
+  run('https://zeroquarry.com/', ['/request-scan/thanks/']).hrefs[0],
+  '/request-scan/thanks/',
+);
+check(
+  'other internal links untouched',
+  run('https://zeroquarry.com/', ['/pricing']).hrefs[0],
+  '/pricing',
+);
+
+function requestForm() {
+  const elements = {};
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'ref']) {
+    elements[key] = { value: '' };
+  }
+  return { elements, addEventListener() {} };
+}
+{
+  const form = requestForm();
+  run('https://zeroquarry.com/request-scan/?ref=%2Fpricing%2F&utm_source=chatgpt', [], null,
+    { forms: { 'request-scan': form } });
+  check('request form receives ref from the stamped link', form.elements.ref.value, '/pricing/');
+  check('request form receives utm_source', form.elements.utm_source.value, 'chatgpt');
+  check('absent params stay empty', form.elements.utm_term.value, '');
+}
+{
+  const form = requestForm();
+  run('https://zeroquarry.com/request-scan/', [], null,
+    { forms: { 'request-scan': form }, referrer: 'https://zeroquarry.com/platform/agents/?x=1' });
+  check('same-site referrer path is the fallback ref', form.elements.ref.value, '/platform/agents/');
+}
+{
+  const form = requestForm();
+  run('https://zeroquarry.com/request-scan/', [], null,
+    { forms: { 'request-scan': form }, referrer: 'https://evil.example.net/path' });
+  check('off-site referrer is not recorded', form.elements.ref.value, '');
+}
 
 console.log('\nconsent-free reduced mode\n');
 
