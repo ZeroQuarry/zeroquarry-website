@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const { assetVersion, siteFooter, siteNav } = require("./site-shell");
+const { assetVersion, siteFooter, siteNav, themeInitScript } = require("./site-shell");
 
 const root = path.resolve(__dirname, "..");
 const pages = [
@@ -64,8 +64,8 @@ function ensureShellBehavior(html, relativePath) {
 
 function ensureThemeInit(html) {
   if (html.includes("__zqTheme")) return html;
-  const script = `<script>function __zqTheme(){var t=null;try{var q=new URLSearchParams(location.search).get("theme");var s=localStorage.getItem("zq-theme");t=q==="light"||q==="dark"?q:(s==="light"||s==="dark"?s:null)}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.classList.add("js")}__zqTheme()</` + `script>`;
-  return html.replace(/<link rel="icon"[^>]*>/, (m) => `${m}\n${script}`);
+  return html.replace(/<link rel="icon"[^>]*>/, (m) => `${m}
+${themeInitScript}`);
 }
 
 for (const [relativePath, active] of pages) {

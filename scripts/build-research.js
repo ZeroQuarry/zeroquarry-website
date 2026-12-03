@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { assetVersion, siteFooter, siteNav } = require('./site-shell');
+const { assetVersion, siteFooter, siteNav, themeInitScript } = require('./site-shell');
 
 const root = path.resolve(__dirname, '..');
 const contentDir = path.join(root, 'content', 'research');
@@ -332,6 +332,7 @@ function layout({ title, description, canonical, ogTitle, ogDescription, ogImage
 <meta property="og:url" content="${escapeAttr(canonical)}" />
 ${imageMeta}
 <link rel="icon" type="image/png" href="${relativePrefix}assets/favicon.png" />
+${themeInitScript}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">

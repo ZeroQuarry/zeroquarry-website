@@ -21,7 +21,7 @@ const useCaseLinks = [
 ];
 
 // Keep shell behavior and styles on the same cache generation after deploys.
-const assetVersion = "20261203-trust-links";
+const assetVersion = "20261203-review-fixes";
 
 function linkCurrent(active, value) {
   return active === value ? ' aria-current="page"' : "";
@@ -140,8 +140,15 @@ function siteFooter() {
 </footer>`;
 }
 
+// Pre-paint theme init, inlined in every page head so a stored or ?theme=
+// choice applies before first paint (no flash of the wrong theme). One
+// copy for every builder: build-marketing.js, build-research.js and
+// sync-static-shell.js all insert this.
+const themeInitScript = `<script>function __zqTheme(){var t=null;try{var q=new URLSearchParams(location.search).get("theme");var s=localStorage.getItem("zq-theme");t=q==="light"||q==="dark"?q:(s==="light"||s==="dark"?s:null)}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.classList.add("js")}__zqTheme()</` + `script>`;
+
 module.exports = {
   assetVersion,
+  themeInitScript,
   platformLinks,
   siteFooter,
   siteNav,

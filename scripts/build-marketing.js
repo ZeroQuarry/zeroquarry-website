@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const { assetVersion, siteFooter, siteNav } = require("./site-shell");
+const { assetVersion, siteFooter, siteNav, themeInitScript } = require("./site-shell");
 
 const root = path.resolve(__dirname, "..");
 const siteUrl = "https://zeroquarry.com";
@@ -97,7 +97,7 @@ function layout({
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="${socialImageUrl}" />
 <link rel="icon" type="image/png" href="/assets/favicon.png" />
-<script>function __zqTheme(){var t=null;try{var q=new URLSearchParams(location.search).get("theme");var s=localStorage.getItem("zq-theme");t=q==="light"||q==="dark"?q:(s==="light"||s==="dark"?s:null)}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.classList.add("js")}__zqTheme()</script>
+${themeInitScript}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1243,7 +1243,7 @@ function renderDetail(page, type) {
 
   <section class="buyer-section soft">
     <div class="container">
-      <div class="buyer-section-head"><div><div class="section-label">${page.sectionLabel || "Capabilities"}</div><h2>${page.sectionTitle}</h2></div><p class="section-intro">${escapeHtml(page.sectionIntro)}</p></div>
+      <div class="buyer-section-head"><div><div class="section-label">${escapeHtml(page.sectionLabel || "Capabilities")}</div><h2>${escapeHtml(page.sectionTitle)}</h2></div><p class="section-intro">${escapeHtml(page.sectionIntro)}</p></div>
       ${page.pipeline ? renderPipeline(page.pipeline) : page.flow ? renderFlow(page.flow) : renderCards(page.capabilities)}
       ${page.sectionExtra || ""}
     </div>
@@ -1251,7 +1251,7 @@ function renderDetail(page, type) {
 
   <section class="buyer-section">
     <div class="container">
-      <div class="buyer-section-head"><div><div class="section-label">${page.workflowLabel || "How it runs"}</div><h2>${page.workflowTitle || "How it runs"}</h2></div><p class="section-intro">${page.workflowIntro || ""}</p></div>
+      <div class="buyer-section-head"><div><div class="section-label">${escapeHtml(page.workflowLabel || "How it runs")}</div><h2>${escapeHtml(page.workflowTitle || "How it runs")}</h2></div><p class="section-intro">${escapeHtml(page.workflowIntro || "")}</p></div>
       ${renderWorkflow(page.workflow)}
       ${page.workflowNote ? `<p class="section-note">${page.workflowNote}</p>` : ""}
     </div>
@@ -1259,21 +1259,21 @@ function renderDetail(page, type) {
 
   <section class="buyer-section soft">
     <div class="container">
-      <div class="buyer-section-head"><div><div class="section-label">Outcomes</div><h2>${page.outcomesTitle || "Outcomes"}</h2></div><p class="section-intro">${page.outcomesIntro || ""}</p></div>
+      <div class="buyer-section-head"><div><div class="section-label">Outcomes</div><h2>${escapeHtml(page.outcomesTitle || "Outcomes")}</h2></div><p class="section-intro">${escapeHtml(page.outcomesIntro || "")}</p></div>
       <div class="outcome-grid">${page.outcomes.map(([title, text]) => `<article class="outcome-card"><h3>${escapeHtml(title)}</h3><p>${escapeHtml(text)}</p></article>`).join("\n")}</div>
     </div>
   </section>
 ${hasFaqs ? `
   <section class="buyer-section">
     <div class="container">
-      <div class="buyer-section-head"><div><div class="section-label">Evaluation FAQ</div><h2>${page.faqTitle || "Evaluation FAQ"}</h2></div><p class="section-intro">${page.faqIntro || ""}</p></div>
+      <div class="buyer-section-head"><div><div class="section-label">Evaluation FAQ</div><h2>${escapeHtml(page.faqTitle || "Evaluation FAQ")}</h2></div><p class="section-intro">${escapeHtml(page.faqIntro || "")}</p></div>
       ${renderFaqs(page.faqs)}
     </div>
   </section>
 ` : ""}
   <section class="${hasFaqs ? "buyer-section soft" : "buyer-section"}">
     <div class="container">
-      <div class="buyer-section-head"><div><div class="section-label">Related workflows</div><h2>${page.relatedTitle || "Related workflows"}</h2></div></div>
+      <div class="buyer-section-head"><div><div class="section-label">Related workflows</div><h2>${escapeHtml(page.relatedTitle || "Related workflows")}</h2></div></div>
       ${renderRelated(page.related)}
     </div>
   </section>
