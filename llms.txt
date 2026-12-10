@@ -2,7 +2,7 @@
 
 > ZeroQuarry is an AI security-operations platform that continuously tests software products and proves every finding before it becomes your team's work. It tests source code, shipped binaries, and authorized live applications, challenges every finding with adversarial vendor-style review, proposes fixes as reviewed pull requests, retests remediation, and packages the full history as evidence for customers and auditors.
 
-The operating loop is Receive → Assess → Validate → Decide → Remediate → Retest → Prove. Every step writes to the same project record. Pricing is per account, not per seat, measured in credits (a focused PR or changed-file review spends 1 credit; a full assessment spends 5; reports, decisions, and sharing spend none), with a permanent free plan for open-source maintainers and a 30-day trial that requires no credit card. A machine-readable site and product guide is at [AGENTS.md](https://zeroquarry.com/AGENTS.md).
+The operating loop is Receive → Assess → Validate → Decide → Remediate → Retest → Prove. Every step writes to the same project record. Pricing is per account, not per seat, measured in credits (a focused PR or changed-file review spends 1 credit; a full assessment spends 5; reports, decisions, and sharing spend none), with a permanent free plan for open-source maintainers and a 30-day trial that requires no credit card. A Basic campaign plan, not listed on the pricing page, is $10 per project a month with no trial and a card required to start. A machine-readable site and product guide is at [AGENTS.md](https://zeroquarry.com/AGENTS.md).
 
 ## Platform
 
@@ -55,6 +55,7 @@ Published, coordinated-disclosure research by founder Shane Connelly.
 ## Company and commercial
 
 - [Pricing](https://zeroquarry.com/pricing): plans from free OSS to Enterprise, run allowances, comparison table, trial terms
+- [Basic plan](https://console.zeroquarry.com/my-security-aint-basic): campaign sign-up for a plan that is not on the pricing page — $10 per project a month, monthly only, no trial, card required to start; 20 credits a month, source review only
 - [About](https://zeroquarry.com/about): company story, method, and founder background
 - [Security partners](https://zeroquarry.com/partners/): delivery pilot for vCISO, compliance, and pentest firms
 - [Talk to us](https://zeroquarry.com/request-scan/): request a working session on a real security decision
