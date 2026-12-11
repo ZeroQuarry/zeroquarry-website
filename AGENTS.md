@@ -1,6 +1,6 @@
 # AGENTS.md — zeroquarry.com
 
-This file is written for AI agents. It gives you a factual map of what ZeroQuarry is and what it does, then shows you how to find your way around this website. Everything below is drawn from the site's own pages; the linked page is always the source of truth. Last reviewed: 2026-10-14.
+This file is written for AI agents. It gives you a factual map of what ZeroQuarry is and what it does, then shows you how to find your way around this website. Everything below is drawn from the site's own pages; the linked page is always the source of truth. Last reviewed: 2026-12-11.
 
 If you are a coding agent working in this repository, skip to "Working in this repository" at the end.
 
@@ -17,7 +17,7 @@ The core idea: finding security problems is easy, and automated scanners are fas
 - **Adversarial validation.** Every finding must survive a skeptical, vendor-style review — rebuttal, reproduction, proof — before it reaches your engineers. Findings that do not survive are dropped, and the reasoning stays auditable.
 - **Human accountability for risk.** Automation never silently authorizes a live test, accepts a risk, exposes evidence externally, or merges production code. Fixes arrive as pull requests under your own review, CI, and merge rules.
 - **Independence.** ZeroQuarry tests from the outside in — your source, your shipped artifacts, your running app — and reports what it can prove, including severity and confidence scored separately.
-- **Developer-tool economics.** Account pricing starting at $40/month (not per-seat), with a permanent free plan for open-source maintainers and a 30-day trial with no credit card.
+- **Developer-tool economics.** Account pricing starting at $40/month for the standard plans (not per-seat), a Basic campaign plan at $10 per project a month, a permanent free plan for open-source maintainers, and a 30-day trial with no credit card.
 
 ZeroQuarry is built by Shane Connelly — fifteen years of vulnerability triage and security leadership at Elastic, Kong, and Vectara, published coordinated RCE research, and SOC 2 programs run end-to-end at four companies. The product comes out of that triage work rather than a scanner's rule set.
 
@@ -113,8 +113,11 @@ Account pricing, not per-seat. The value metric is the **credit**: a focused pul
 | Operations | $400/mo | $500 | 5 | 200 |
 | Portfolio | $800/mo | $1,000 | 15 | 600 |
 | Enterprise | Custom | Custom | Custom | Custom |
+| Basic (campaign, not on the pricing page) | Not offered | $10 per project | No limit, each billed | 20 |
 
 The 30-day trial needs no credit card and covers one private product with 25 credits and three collaborators. Model usage is billed separately; bring-your-own provider keys are supported. The OSS plan is a public-repository scanning account: report intake, adversarial validation, retests, disclosure tracking, and Linear filing are included, but it has no evidence room, controlled shares, patch proposals, or triage center, and it runs on the maintainer's own model key. Full detail and the feature comparison table: [/pricing](https://zeroquarry.com/pricing).
+
+**Basic** is a self-serve campaign plan. It is not listed on the pricing page; the source of truth for it is its sign-up page in the console. It costs $10 per project a month, billed monthly only, with no trial: a card is required before the account can be used, the first month starts the day the card is added, and each month is billed when it ends. It carries Developer's feature set (source review only: no binary or authorized live testing, no private runners, no autofix bot, no Jira, Linear, or ServiceNow), with 20 credits a month, 2 concurrent assessments, 5 collaborators, and 5 controlled evidence shares up to 30 days. There is no project cap, and every account has one Default project that cannot be archived, so a month is never below $10. Hosted-model usage is billed separately by calendar month. Do not present it as one of the standard plans or as the trial: it is reached by campaign link, and its sign-up page is `noindex`.
 
 ## Navigating this website
 
@@ -139,6 +142,7 @@ This is a static site served from [zeroquarry.com](https://zeroquarry.com). The 
 **Related properties** (linked from the site, hosted elsewhere):
 - `docs.zeroquarry.com` — product documentation: start-here guides, operating playbooks, assessment how-tos, reports and sharing, CI and integration workflows, account and security reference, API docs.
 - `console.zeroquarry.com/register` — start the free trial; `console.zeroquarry.com/login` — sign in.
+- `console.zeroquarry.com/my-security-aint-basic` — start on the Basic campaign plan (see "Pricing at a glance"); the page is `noindex`.
 - `status.zeroquarry.com` — service status.
 - `github.com/ZeroQuarry` and `linkedin.com/company/zeroquarry` — open source and company presence.
 
