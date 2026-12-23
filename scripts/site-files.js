@@ -62,11 +62,15 @@ const NOINDEX = /<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i;
 // Unpublished research previews live as untracked, noindex directories under
 // research/ (see AGENTS.md). They must never reach a deploy, whichever
 // checkout it is built from.
+const REDIRECT = /<meta\s+http-equiv=["']refresh["']/i;
+
 function isUnpublishedResearchPreview(source) {
   const relative = path.relative(path.join(root, "research"), source);
   if (relative.startsWith("..") || relative === "" || relative.includes(path.sep)) return false;
   const index = path.join(source, "index.html");
-  return fs.existsSync(index) && NOINDEX.test(fs.readFileSync(index, "utf8"));
+  if (!fs.existsSync(index)) return false;
+  const html = fs.readFileSync(index, "utf8");
+  return NOINDEX.test(html) && !REDIRECT.test(html);
 }
 
 function stage(outDir) {
@@ -82,4 +86,4 @@ function stage(outDir) {
   return { files: rootFiles.length, directories: directories.length };
 }
 
-module.exports = { root, rootFiles, directories, stage, NOINDEX };
+module.exports = { root, rootFiles, directories, stage, NOINDEX, REDIRECT };

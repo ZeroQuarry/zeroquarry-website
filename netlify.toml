@@ -62,6 +62,21 @@ publish = "dist/site"
   status = 301
   force = true
 
+# Retitled research post. scripts/build-research.js writes the matching stub
+# (from the post's redirectFrom) for the Sites deployment, which has no
+# redirect rules.
+[[redirects]]
+  from = "/research/model-price-vs-recall"
+  to = "/research/nobody-should-pay-for-cybersecurity-models-from-frontier-labs/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/research/model-price-vs-recall/"
+  to = "/research/nobody-should-pay-for-cybersecurity-models-from-frontier-labs/"
+  status = 301
+  force = true
+
 # Baseline security headers for every page. Referrer-Policy states the browser
 # default explicitly: the console attributes signups from the Referer origin,
 # and strict-origin-when-cross-origin keeps sending it. No script-src CSP yet:

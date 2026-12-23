@@ -490,6 +490,14 @@ ${rendered.html}
   });
 }
 
+// A post whose slug changed names its old one in `redirectFrom`. The stub left
+// there redirects on hosts without redirect rules (the Sites deployment);
+// Netlify answers with the 301 in netlify.toml first.
+function renderRedirect(slug) {
+  const path = `/research/${slug}/`;
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><link rel="canonical" href="https://zeroquarry.com/research/${slug}"><meta http-equiv="refresh" content="0; url=${path}"><title>Moved | ZeroQuarry</title></head><body><p>This page moved to <a href="${path}">${path}</a>.</p></body></html>\n`;
+}
+
 function renderIndex(posts) {
   const cards = posts
     .map((post) => {
@@ -764,5 +772,8 @@ for (const post of posts) {
     throw new Error('Research posts require title and slug frontmatter.');
   }
   writeFile(path.join(outputDir, post.data.slug, 'index.html'), renderPost(post));
+  if (post.data.redirectFrom) {
+    writeFile(path.join(outputDir, post.data.redirectFrom, 'index.html'), renderRedirect(post.data.slug));
+  }
 }
 removeUnpublishedOutput(loadAllPosts(), new Set(posts.map((post) => post.data.slug)));

@@ -37,7 +37,7 @@ Workflows keyed to the moment security becomes urgent. Each links to a playbook 
 Published, coordinated-disclosure research by founder Shane Connelly.
 
 - [Research index](https://zeroquarry.com/research/)
-- [The $495 security scan found no more than the $24 one](https://zeroquarry.com/research/model-price-vs-recall/)
+- [Nobody should pay for cybersecurity models from frontier labs](https://zeroquarry.com/research/nobody-should-pay-for-cybersecurity-models-from-frontier-labs/)
 - [Your agents never took the security training: org policy as skills over MCP](https://zeroquarry.com/research/skills-over-mcp/)
 - [Agentic Development Loops at ZeroQuarry](https://zeroquarry.com/research/agent-development-loops/)
 - [Every finding has to survive a reviewer whose job is to reject it](https://zeroquarry.com/research/the-claim-loop/)

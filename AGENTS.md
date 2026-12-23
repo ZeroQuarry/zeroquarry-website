@@ -175,7 +175,7 @@ For coding agents: this is the zeroquarry.com marketing site, a static HTML/CSS/
 
 ### Publishing a research post
 
-Posts live in `content/research/*.md`. The build skips any post whose frontmatter has `draft: true`, and removes the built page of a post moved back to draft, so an unpublished post is absent from the site and the sitemap. The markdown sources are never published. `llms.txt` is hand-maintained: remove an unpublished post from it by hand.
+Posts live in `content/research/*.md`. The build skips any post whose frontmatter has `draft: true`, and removes the built page of a post moved back to draft, so an unpublished post is absent from the site and the sitemap. The markdown sources are never published. `llms.txt` is hand-maintained: remove an unpublished post from it by hand. To change a published post's URL, change `slug`, set `redirectFrom` to the old slug, and add the 301 to `netlify.toml`.
 
 1. In the frontmatter, set `status` (`Shipped` / `Mitigation available` / `Account` / `Research`) and flip `draft` to `false`.
 2. Export an OG image from the post's hero SVG into `assets/research/<slug>-og.png` and add `image` / `ogImageWidth` / `ogImageHeight`. Render every diagram in the post and look at it before shipping — screenshot the SVG at 2x (headless Chrome: `--headless --force-device-scale-factor=2 --screenshot=out.png --window-size=760,490 file://<svg>`) and check the rendered image, not the markup. A text baseline that lands on a box border gets clipped by it, and the source will not show it; two such defects shipped to a draft in the 2026-10-28 batch and were only caught at render-check.
