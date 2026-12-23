@@ -74,9 +74,11 @@ So here's what I think is important to take away from this.
 
 ## Open-weight vs. closed-weight models
 
-Several of the open-weight models perform *very* well at vulnerability hunting, in my testing often better than closed-weight and restricted models. There's one caveat: right now you generally have to run open-weight models on max thinking to get good results (DeepSeek, at 85% on high, is the exception in this table). That's a change from [what I reported in June](/research/models-capabilities/), when forcing High or XHigh reasoning on the closed models of the time, Opus 4.8 and GPT-5.5, made results *worse*. My hypothesis is that there's been a general shift away from LLM memorization and into how reasoning actually works: the open-weight models do sometimes “overthink” on max, as people complain (it's why they take so long), but the thinking itself is much better than what we got from high or XHigh before.
+Several of the open-weight models perform *very* well at vulnerability hunting, in my testing often better than closed-weight and restricted models. There's one caveat: right now you generally have to run open-weight models on max thinking to get good results (DeepSeek, at 85% on high, is the exception in this table).
 
-The way thinking levels work is probably different between closed-weight and open-weight models, too. The one closed model in this table still shows the old pattern: moving GPT-6 Sol Daybreak from medium to XHigh took it from $25.36 and 22 minutes to $97.80 and 121 minutes, while recall went from 77% to 76% and it fell for more of the false positives (5%, up from 2%). Severity ratings did improve, from 55% correct to 61%.
+Closed models haven't behaved that way for me. [In June I reported](/research/models-capabilities/) that forcing High or XHigh reasoning on the closed models of the time, Opus 4.8 and GPT-5.5, made results *worse*. The one closed model in this table still mostly follows that pattern: moving GPT-6 Sol Daybreak from medium to XHigh took it from $25.36 and 22 minutes to $97.80 and 121 minutes, while recall went from 77% to 76% and it fell for more of the false positives (5%, up from 2%). The one gain was in severity ratings, from 55% correct to 61%.
+
+The open-weight models buck that trend. My hypothesis is that they've shifted away from LLM memorization and into how reasoning actually works. They do sometimes “overthink” on max, as people complain (it's why they take so long), but the thinking itself is much better than what high or XHigh used to get us.
 
 But I think what matters for finding vulnerabilities in your software comes down to practical considerations:
 
