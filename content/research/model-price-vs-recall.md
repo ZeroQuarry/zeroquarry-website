@@ -117,6 +117,8 @@ The value of penetration testing is well established. Many organizations have *b
 
 What's changed is that AI models and tools can now often do the same jobs as the legacy scanners, but better. Many legacy scanners were extremely expensive, had *so* many false positives that the noise made them barely useful, and had gaps that required you to buy 5 to 10 different tools *and* hire an external penetration testing company at least once, if not several times, per year.
 
+The proof is in the pudding: if all of these organizations used all of these security scanners (and they did), and all of them did third-party pentests (they did), and all of them passed the secure development and software lifecycle portions of their compliance audits (they did – otherwise they wouldn't have those certifications and reports), why is there a wave of cyberattacks finding so many vulnerabilities? The answer is obvious when you think about it: these systems and structures simply didn't provide the depth of testing that AI-driven vulnerability hunting can.
+
 With AI, testing your own software for vulnerabilities has become *practical* to do *quickly* and *cheaply*, often letting you discard a large tool suite, or at least get as good or better results with a smaller footprint. That's amazing! It means we can build much more secure code!
 
 Unfortunately, the thing that made it practical for companies to test themselves more often and with higher quality has also made it practical for more amateur attackers to ramp up their malicious activity for the cost of tokens. But the “frontier” is already here: that ship sailed months ago.
