@@ -4,7 +4,7 @@ slug: "model-price-vs-recall"
 date: "2026-12-23"
 author: "Shane Connelly"
 status: "Research"
-draft: true
+draft: false
 disclosure: false
 description: "We benchmark models against planted vulnerabilities. A $495 run and a $24 run found the same share of them. Thinking level, prompts and harness matter more than the price tag."
 ogTitle: "The $495 security scan found no more than the $24 one"
