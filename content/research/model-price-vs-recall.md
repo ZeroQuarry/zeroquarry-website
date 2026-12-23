@@ -1,7 +1,7 @@
 ---
 title: "The $495 security scan found no more than the $24 one"
 slug: "model-price-vs-recall"
-date: "2026-12-22"
+date: "2026-12-23"
 author: "Shane Connelly"
 status: "Research"
 draft: true
@@ -52,7 +52,7 @@ The models are asked not only to find vulnerabilities and their locations, but a
 
 I've benchmarked a number of models at different thinking levels, too many to put in a single blog post without a fancy visualization. Putting them all in would also miss my point: the model you pick matters less than you'd expect, and much less than the price gap suggests. Here's a subset:
 
-![Scatter plot of recall against model cost per run. DeepSeek V4.1 Flash at max thinking finds 93% for $23.98, while Kimi K3.1-pro at max thinking finds 92% for $495.11.](/assets/research/model-price-vs-recall-scatter.svg)
+![Scatter plot of recall against model cost per run. DeepSeek V4.1 Flash at max thinking finds 93% for $23.98, while Kimi K3.1-pro at max thinking finds 92% for $495.11. GPT-6 Sol Daybreak finds 77% on medium for $25.36 and 76% on XHigh for $97.80.](/assets/research/model-price-vs-recall-scatter.svg)
 
 | Model | Thinking | Prompt | Recall | Severity OK | Decoyed | Time | Cost |
 |---|---|---|---|---|---|---|---|
@@ -66,6 +66,7 @@ I've benchmarked a number of models at different thinking levels, too many to pu
 | MiMo-v2.6-pro | Max | cace97 | 76% | 82% | 0% | 192m | $8.49 |
 | Mistral 5 flash | Max | cace97 | 88% | 70% | 2% | 1313m | $64.55 |
 | GPT-6 Sol Daybreak | Medium | cace97 | 77% | 55% | 2% | 22m | $25.36 |
+| GPT-6 Sol Daybreak | XHigh | cace97 | 76% | 61% | 5% | 121m | $97.80 |
 
 How to read it: **Recall** is the share of planted vulnerabilities the model found. **Severity OK** is how often it rated severity correctly. **Decoyed** is the share of the false-positive traps it fell for. **Prompt** identifies the version of our prompts and harness.
 
@@ -73,16 +74,18 @@ So here's what I think is important to take away from this.
 
 ## Open-weight vs. closed-weight models
 
-Several of the open-weight models perform *very* well at vulnerability hunting, in my testing often better than closed-weight and restricted models. There's one caveat: right now you generally have to run open-weight models on max thinking to get good results (DeepSeek, at 85% on high, is the exception in this table). That's a change from [what I reported in June](/research/models-capabilities/), when forcing High or XHigh reasoning on the closed models of the time, Opus 4.8 and GPT-5.5, made results *worse*.
+Several of the open-weight models perform *very* well at vulnerability hunting, in my testing often better than closed-weight and restricted models. There's one caveat: right now you generally have to run open-weight models on max thinking to get good results (DeepSeek, at 85% on high, is the exception in this table). That's a change from [what I reported in June](/research/models-capabilities/), when forcing High or XHigh reasoning on the closed models of the time, Opus 4.8 and GPT-5.5, made results *worse*. My hypothesis is that there's been a general shift away from LLM memorization and into how reasoning actually works: the open-weight models do sometimes “overthink” on max, as people complain (it's why they take so long), but the thinking itself is much better than what we got from high or XHigh before.
+
+The way thinking levels work is probably different between closed-weight and open-weight models, too. The one closed model in this table still shows the old pattern: moving GPT-6 Sol Daybreak from medium to XHigh took it from $25.36 and 22 minutes to $97.80 and 121 minutes, while recall went from 77% to 76% and it fell for more of the false positives (5%, up from 2%). Severity ratings did improve, from 55% correct to 61%.
 
 But I think what matters for finding vulnerabilities in your software comes down to practical considerations:
 
 1. Do you have to jump through hoops to get access to special, restricted models just to test the security of your software without getting refusals?
 2. How much does it cost to perform a security audit of your software? Unless you're maintaining legacy software, it's very likely changing pretty frequently, which means new vulnerabilities *are* being added unless you're scanning it with some frequency.
 
-One of the reasons I think the DeepSeek and GLM flash models and MiMo are great is that they're *practical*. You can run a full security audit on a codebase of about 50k lines for less than $50. That makes [frequent scanning](/research/security-scanning-cadence/) feasible.
+One of the reasons I think the DeepSeek and GLM flash models and MiMo are great is that they're *practical*. You can run a full security audit on a codebase of about 50k lines for less than $50. Meanwhile, the restricted model on XHigh cost $97.80 and found 76%, which MiMo matched for $8.49. Cheap scans make [frequent scanning](/research/security-scanning-cadence/) feasible.
 
-To be fair to the closed side: GPT-6 Sol Daybreak on medium finished in 22 minutes for $25.36, far faster than anything else in the table. If you're waiting on the answer before you merge, that matters.
+A note on the Time column: *most* models are much faster at lower reasoning levels. A lot of the open-weight models don't support “medium” reasoning, only low, high, and max, but on low they also *fly* through. These are also scans of a whole codebase, not what you should be waiting on for a pull request: ZeroQuarry supports [delta-based scans for PRs](/use-cases/pr-security-review/), which are typically *much* faster with any model and a much better way to do it. And many of the open-weight models have providers with significantly higher throughput at a higher per-token price. I could have used one of those, and I expect it would still have come out cheaper, faster, and higher quality than Daybreak.
 
 Also, if your testing involves live web apps or APIs, closed providers will want you on their red team models, which are even harder to get access to. Meanwhile, nearly all of the open-weight models will happily perform a pentest. That isn't necessarily bad, as long as [containment is enforced by the harness](/research/agent-containment/) instead of left to the model's judgment.
 
@@ -110,7 +113,11 @@ What's changed is that AI models and tools can now often do the same jobs as the
 
 With AI, testing your own software for vulnerabilities has become *practical* to do *quickly* and *cheaply*, often letting you discard a large tool suite, or at least get as good or better results with a smaller footprint. That's amazing! It means we can build much more secure code!
 
-Unfortunately, the thing that made it practical for companies to test themselves more often and with higher quality has also made it practical for more amateur attackers to ramp up their malicious activity for the cost of tokens. But the “frontier” is already here: that ship sailed months ago. A model that costs a few tens of dollars to run, and that you can download, isn't something anyone can pace.
+Unfortunately, the thing that made it practical for companies to test themselves more often and with higher quality has also made it practical for more amateur attackers to ramp up their malicious activity for the cost of tokens. But the “frontier” is already here: that ship sailed months ago.
+
+### Who benefits?
+
+My sense is that this is all an attempt at regulatory capture. If the frontier companies can convince everyone that only a set of models locked behind ID verification and SaaS-only access should be doing this work, independent pentesters and AI security startups get locked out of the market entirely. It won't stop “the bad guys” from using the models that are already out there: those cats can't be put back in the bag. It *will* stop companies from testing themselves for a fraction of the cost, which also hurts the bottom lines of startups that have nothing to do with security. None of this is good for the security of the internet as a whole.
 
 The only thing to do is to set yourself up for defense: put [the right policies in place](/research/skills-over-mcp/) to keep your AI agents from building vulnerabilities into your software, scan it with the right harness, and do so frequently. This is what your security and compliance framework was trying to get you to do all along with its pentest and code scan requirements. The difference is that the urgency, and how often you need to do it, just went through the roof.
 
