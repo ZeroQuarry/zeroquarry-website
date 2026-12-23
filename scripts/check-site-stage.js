@@ -15,7 +15,7 @@
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { stage } = require("./site-files");
+const { stage, REDIRECT } = require("./site-files");
 const { assetVersion } = require("./site-shell");
 
 let failures = 0;
@@ -92,6 +92,7 @@ for (const url of llmsPaths) {
   if (!resolves(url)) fail(`llms.txt links ${url}, which is not in the stage`);
 }
 for (const file of staged.filter((f) => /^research\/[^/]+\/index\.html$/.test(f))) {
+  if (REDIRECT.test(fs.readFileSync(path.join(outDir, file), "utf8"))) continue; // a moved post's stub
   const url = `/${file.replace(/index\.html$/, "")}`;
   if (!llmsPaths.includes(url)) fail(`published post ${url} is missing from llms.txt`);
 }

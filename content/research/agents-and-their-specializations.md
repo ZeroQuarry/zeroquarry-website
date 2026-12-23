@@ -16,7 +16,7 @@ tags:
   - llm-security
 disclosure: false
 ---
-*Update, December 2026:* I have since [benchmarked newer models, including open-weight models on max thinking](/research/model-price-vs-recall/), and some of them behave differently from what I describe below.
+*Update, December 2026:* I have since [benchmarked newer models, including open-weight models on max thinking](/research/nobody-should-pay-for-cybersecurity-models-from-frontier-labs/), and some of them behave differently from what I describe below.
 
 As part of building out and testing ZeroQuarry, I've run a *lot* of security scans using a *lot* of models across various open source repositories.  There are a lot of
 misconceptions swirling at the time of this writing about the different models and their capabilities with respect to cybersecurity and I wanted to show some *actual*

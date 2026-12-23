@@ -1,13 +1,14 @@
 ---
-title: "The $495 security scan found no more than the $24 one"
-slug: "model-price-vs-recall"
+title: "Nobody should pay for cybersecurity models from frontier labs"
+slug: "nobody-should-pay-for-cybersecurity-models-from-frontier-labs"
+redirectFrom: "model-price-vs-recall"
 date: "2026-12-23"
 author: "Shane Connelly"
 status: "Research"
 draft: false
 disclosure: false
 description: "We benchmark models against planted vulnerabilities. A $495 run and a $24 run found the same share of them. Thinking level, prompts and harness matter more than the price tag."
-ogTitle: "The $495 security scan found no more than the $24 one"
+ogTitle: "Nobody should pay for cybersecurity models from frontier labs"
 ogDescription: "What our vulnerability-hunting benchmarks say about open-weight models, thinking levels, harnesses, price, and why \"pacing the frontier\" won't protect your software."
 image: "/assets/research/model-price-vs-recall-og.png"
 ogImageWidth: 1520
@@ -129,4 +130,4 @@ My sense is that this is all an attempt at regulatory capture. If the frontier c
 
 The only thing to do is to set yourself up for defense: put [the right policies in place](/research/skills-over-mcp/) to keep your AI agents from building vulnerabilities into your software, scan it with the right harness, and do so frequently. This is what your security and compliance framework was trying to get you to do all along with its pentest and code scan requirements. The difference is that the urgency, and how often you need to do it, just went through the roof.
 
-[Scan your first project for free](https://console.zeroquarry.com/register?utm_source=zeroquarry&utm_medium=research&utm_campaign=model-price-vs-recall): 30 days, 1 private product, no credit card. If you think I've got this wrong, have a model you want in the next round, or need more than a self-serve scan, [get in touch](https://zeroquarry.com/request-scan/?utm_source=zeroquarry&utm_medium=research&utm_campaign=model-price-vs-recall).
+[Scan your first project for free](https://console.zeroquarry.com/register?utm_source=zeroquarry&utm_medium=research&utm_campaign=nobody-should-pay-for-cybersecurity-models-from-frontier-labs): 30 days, 1 private product, no credit card. If you think I've got this wrong, have a model you want in the next round, or need more than a self-serve scan, [get in touch](https://zeroquarry.com/request-scan/?utm_source=zeroquarry&utm_medium=research&utm_campaign=nobody-should-pay-for-cybersecurity-models-from-frontier-labs).
