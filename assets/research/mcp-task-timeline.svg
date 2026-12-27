@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <filter id="ds" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="440" fill="#ffffff"/>
+
+  <text x="28" y="40" font-size="19" font-weight="700" fill="#0f172a">The task id is the scan id</text>
+  <text x="28" y="62" font-size="14" fill="#475569">A chat turn is minutes long; a scan is not. The Tasks extension makes the launch durable.</text>
+
+  <!-- timeline spine -->
+  <line x1="60" y1="250" x2="700" y2="250" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="712" y="254" font-size="11" fill="#64748b">time</text>
+
+  <!-- node 1: launch (above) -->
+  <circle cx="100" cy="250" r="6" fill="#16a34a"/>
+  <rect x="48" y="120" width="180" height="104" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#ds)"/>
+  <text x="60" y="144" font-size="12" font-weight="700" fill="#166534">1. The agent launches</text>
+  <text x="60" y="164" font-size="11" fill="#334155" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace">create_scan</text>
+  <text x="60" y="184" font-size="11" fill="#475569">returns a task handle:</text>
+  <text x="60" y="200" font-size="11" fill="#475569">the scan id itself</text>
+  <line x1="100" y1="224" x2="100" y2="244" stroke="#475569" stroke-width="1.5"/>
+
+  <!-- node 2: chat ends (below) -->
+  <circle cx="240" cy="250" r="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="168" y="286" width="160" height="88" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2" filter="url(#ds)"/>
+  <text x="180" y="310" font-size="12" font-weight="700" fill="#334155">2. The turn ends</text>
+  <text x="180" y="330" font-size="11" fill="#475569">laptop closed, client</text>
+  <text x="180" y="346" font-size="11" fill="#475569">restarted, context</text>
+  <text x="180" y="362" font-size="11" fill="#475569">compacted</text>
+  <line x1="240" y1="256" x2="240" y2="286" stroke="#475569" stroke-width="1.5"/>
+
+  <!-- node 3: scan runs (above) -->
+  <circle cx="380" cy="250" r="6" fill="#16a34a"/>
+  <rect x="308" y="120" width="160" height="104" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="2" filter="url(#ds)"/>
+  <text x="320" y="144" font-size="12" font-weight="700" fill="#5b21b6">3. The scan runs</text>
+  <text x="320" y="164" font-size="11" fill="#475569">on ZeroQuarry's side:</text>
+  <text x="320" y="180" font-size="11" fill="#475569">durable, tenant-scoped,</text>
+  <text x="320" y="196" font-size="11" fill="#475569">a row that was already</text>
+  <text x="320" y="212" font-size="11" fill="#475569">built to survive</text>
+  <line x1="380" y1="224" x2="380" y2="244" stroke="#475569" stroke-width="1.5"/>
+
+  <!-- node 4: reconnect (below) -->
+  <circle cx="520" cy="250" r="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="448" y="286" width="160" height="88" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2" filter="url(#ds)"/>
+  <text x="460" y="310" font-size="12" font-weight="700" fill="#334155">4. Reconnect</text>
+  <text x="460" y="330" font-size="11" fill="#475569">the agent polls</text>
+  <text x="460" y="346" font-size="11" fill="#475569" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, monospace">tasks/get</text>
+  <text x="460" y="362" font-size="11" fill="#475569">with the same id</text>
+  <line x1="520" y1="256" x2="520" y2="286" stroke="#475569" stroke-width="1.5"/>
+
+  <!-- node 5: result (above) -->
+  <circle cx="660" cy="250" r="6" fill="#16a34a"/>
+  <rect x="560" y="120" width="180" height="104" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#ds)"/>
+  <text x="572" y="144" font-size="12" font-weight="700" fill="#166534">5. Result, inline</text>
+  <text x="572" y="164" font-size="11" fill="#475569">the terminal poll carries</text>
+  <text x="572" y="180" font-size="11" fill="#475569">the final tool result --</text>
+  <text x="572" y="196" font-size="11" fill="#475569">no re-launch, nothing</text>
+  <text x="572" y="212" font-size="11" fill="#475569">to rebuild</text>
+  <line x1="660" y1="224" x2="660" y2="244" stroke="#475569" stroke-width="1.5"/>
+
+  <text x="28" y="424" font-size="11.5" font-style="italic" fill="#64748b">No new task table: scans were already durable rows, so a task is a view over a scan.</text>
+</svg>

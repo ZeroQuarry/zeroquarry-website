@@ -1746,7 +1746,7 @@ function pricingPage() {
 
   <section class="pricing-section compact"><div class="container">
     <div class="section-head"><div><div class="tag">Add capacity</div><h2>Add products or credits <em>without changing plans.</em></h2></div></div>
-    <div class="pricing-addon-grid"><article><span>Product coverage</span><h3>+$80 / month</h3><p>One additional ${term("protected product", "One product or service with its own codebase, release boundary, and evidence history. A monorepo can count as one; unrelated products with separate owners count separately.")} on annual billing; $100 when billed monthly.</p></article><article><span>Assessment capacity</span><h3>+$40 / month</h3><p>Twenty-five additional credits on annual billing; $50 when billed monthly. A focused review spends 1 credit; a full assessment spends 5.</p></article></div>
+    <div class="pricing-addon-grid"><article><span>Product coverage</span><h3>+$8 / month</h3><p>One additional ${term("protected product", "One product or service with its own codebase, release boundary, and evidence history. A monorepo can count as one; unrelated products with separate owners count separately.")} on annual billing; $10 when billed monthly.</p></article><article><span>Assessment capacity</span><h3>+$40 / month</h3><p>Twenty-five additional credits on annual billing; $50 when billed monthly. A focused review spends 1 credit; a full assessment spends 5.</p></article></div>
   </div></section>
 
   <section class="pricing-section compact"><div class="container">

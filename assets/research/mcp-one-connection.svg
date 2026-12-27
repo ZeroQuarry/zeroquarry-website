@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <filter id="ds" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="440" fill="#ffffff"/>
+
+  <text x="28" y="40" font-size="19" font-weight="700" fill="#0f172a">One connection, four kinds of capability</text>
+  <text x="28" y="62" font-size="14" fill="#475569">The MCP channel between a coding agent and ZeroQuarry carries more than tool calls.</text>
+
+  <!-- Left: the coding agent -->
+  <rect x="28" y="86" width="210" height="250" rx="14" fill="#f8fafc" stroke="#475569" stroke-width="2" filter="url(#ds)"/>
+  <text x="44" y="112" font-size="14" font-weight="700" fill="#334155">The coding agent</text>
+  <rect x="42" y="126" width="182" height="28" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="133" y="145" font-size="11.5" fill="#334155" text-anchor="middle">Claude Code</text>
+  <rect x="42" y="162" width="182" height="28" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="133" y="181" font-size="11.5" fill="#334155" text-anchor="middle">Cursor</text>
+  <rect x="42" y="198" width="182" height="28" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="133" y="217" font-size="11.5" fill="#334155" text-anchor="middle">ChatGPT / Codex</text>
+  <rect x="42" y="234" width="182" height="28" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="133" y="253" font-size="11.5" fill="#334155" text-anchor="middle">any MCP client</text>
+  <text x="44" y="288" font-size="12" fill="#475569">writes most of the code</text>
+  <text x="44" y="308" font-size="12" fill="#475569">its review loop checks</text>
+  <text x="44" y="326" font-size="12" fill="#475569">whether it works</text>
+
+  <!-- Center: the channel -->
+  <rect x="292" y="86" width="176" height="330" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5" filter="url(#ds)"/>
+  <text x="380" y="112" font-size="14" font-weight="700" fill="#166534" text-anchor="middle">the MCP channel</text>
+  <rect x="304" y="126" width="152" height="62" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="380" y="146" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">tools</text>
+  <text x="380" y="162" font-size="10.5" fill="#475569" text-anchor="middle">run real scans,</text>
+  <text x="380" y="176" font-size="10.5" fill="#475569" text-anchor="middle">read findings</text>
+  <rect x="304" y="196" width="152" height="62" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="380" y="216" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">skills</text>
+  <text x="380" y="232" font-size="10.5" fill="#475569" text-anchor="middle">learn what to check,</text>
+  <text x="380" y="246" font-size="10.5" fill="#475569" text-anchor="middle">kept current on deploy</text>
+  <rect x="304" y="266" width="152" height="62" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="380" y="286" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">tasks</text>
+  <text x="380" y="302" font-size="10.5" fill="#475569" text-anchor="middle">scans that outlive</text>
+  <text x="380" y="316" font-size="10.5" fill="#475569" text-anchor="middle">the conversation</text>
+  <rect x="304" y="336" width="152" height="62" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="380" y="356" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">webhooks</text>
+  <text x="380" y="372" font-size="10.5" fill="#475569" text-anchor="middle">signed results</text>
+  <text x="380" y="386" font-size="10.5" fill="#475569" text-anchor="middle">routed to your systems</text>
+
+  <!-- Right: ZeroQuarry -->
+  <rect x="522" y="86" width="210" height="330" rx="14" fill="#faf5ff" stroke="#7c3aed" stroke-width="2.5" filter="url(#ds)"/>
+  <text x="627" y="112" font-size="14" font-weight="700" fill="#5b21b6" text-anchor="middle">ZeroQuarry</text>
+  <rect x="536" y="126" width="182" height="100" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="548" y="148" font-size="12" font-weight="700" fill="#334155">Real scans</text>
+  <text x="548" y="168" font-size="11" fill="#475569">deterministic stages,</text>
+  <text x="548" y="184" font-size="11" fill="#475569">agent investigation,</text>
+  <text x="548" y="200" font-size="11" fill="#475569">adversarial review,</text>
+  <text x="548" y="216" font-size="11" fill="#475569">proof-of-concept artifacts</text>
+  <rect x="536" y="238" width="182" height="118" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="548" y="260" font-size="12" font-weight="700" fill="#334155">The record</text>
+  <text x="548" y="280" font-size="11" fill="#475569">same projects, scans,</text>
+  <text x="548" y="296" font-size="11" fill="#475569">findings and verdicts</text>
+  <text x="548" y="312" font-size="11" fill="#475569">as the console --</text>
+  <text x="548" y="328" font-size="11" fill="#475569">readable by humans,</text>
+  <text x="548" y="344" font-size="11" fill="#475569">auditors, customers</text>
+
+  <!-- Arrows agent <-> channel <-> ZeroQuarry -->
+  <line x1="240" y1="200" x2="290" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <line x1="470" y1="200" x2="520" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+  <text x="28" y="432" font-size="11.5" font-style="italic" fill="#64748b">The agent acts as a ZeroQuarry user with that user's live permissions -- the same gates as the console.</text>
+</svg>

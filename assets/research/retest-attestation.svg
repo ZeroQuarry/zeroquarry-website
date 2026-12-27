@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 550" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <filter id="ds" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="550" fill="#ffffff"/>
+
+  <text x="28" y="40" font-size="19" font-weight="700" fill="#0f172a">A verification, not a re-pentest</text>
+  <text x="28" y="62" font-size="14" fill="#475569">A page from a remediation verification attestation (illustrative).</text>
+
+  <rect x="28" y="90" width="430" height="440" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" filter="url(#ds)"/>
+  <text x="48" y="122" font-size="14" font-weight="700" fill="#0f172a">VERIFICATION TEST: shop.example.com</text>
+  <text x="48" y="142" font-size="10.5" fill="#475569">parties: ZeroQuarry (verification) · shop.example.com (operator)</text>
+  <text x="48" y="158" font-size="10.5" fill="#475569">environment: production · reported 14 Mar 2026 · rechecked 12 Oct 2026</text>
+  <line x1="48" y1="172" x2="438" y2="172" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="48" y="194" font-size="10.5" font-weight="700" fill="#334155">FIXED 4 · PARTIALLY FIXED 1 · REMAINING 2 · UNABLE TO VERIFY 1</text>
+  <line x1="48" y1="208" x2="438" y2="208" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="48" y="228" font-size="10.5" font-weight="700" fill="#64748b">CONTENTS</text>
+  <text x="48" y="246" font-size="11" fill="#0f172a">1042 · HIGH · PARTIALLY FIXED · residual medium (5.3)</text>
+  <text x="64" y="262" font-size="11" fill="#475569">IDOR on /api/orders/{id}</text>
+  <line x1="48" y1="276" x2="438" y2="276" stroke="#cbd5e1" stroke-width="1"/>
+
+  <rect x="44" y="286" width="398" height="150" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="56" y="308" font-size="12" font-weight="700" fill="#0f172a">1042 · IDOR on /api/orders/{id} · high 8.1</text>
+  <text x="56" y="328" font-size="11.5" font-weight="700" fill="#92400e">PARTIALLY FIXED · residual medium (5.3)</text>
+  <text x="56" y="350" font-size="10" font-weight="700" fill="#64748b">VERIFICATION NOTE</text>
+  <text x="56" y="366" font-size="10.5" fill="#334155">The cited request chain now returns 403; a garbage value under</text>
+  <text x="56" y="382" font-size="10.5" fill="#334155">the same cookie name and a no-credential probe both fail, so</text>
+  <text x="56" y="398" font-size="10.5" fill="#334155">the gate checks the credential&apos;s value. Residual:</text>
+  <text x="56" y="414" font-size="10.5" fill="#334155">/api/orders/{id}/history still accepts another account&apos;s</text>
+  <text x="56" y="430" font-size="10.5" fill="#334155">order id and returns its line items.</text>
+  <text x="56" y="452" font-size="10" fill="#94a3b8">original description follows, capped at two paragraphs</text>
+
+  <text x="48" y="512" font-size="10.5" fill="#475569">A shortened version of the original report · baseline: the March scan</text>
+
+  <rect x="486" y="90" width="246" height="440" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2" filter="url(#ds)"/>
+  <text x="609" y="118" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">The only five verdicts</text>
+
+  <rect x="502" y="132" width="214" height="34" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="609" y="154" font-size="12.5" font-weight="700" fill="#166534" text-anchor="middle">FIXED</text>
+
+  <rect x="502" y="174" width="214" height="34" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="609" y="196" font-size="12.5" font-weight="700" fill="#92400e" text-anchor="middle">PARTIALLY FIXED</text>
+
+  <rect x="502" y="216" width="214" height="34" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="609" y="238" font-size="12.5" font-weight="700" fill="#991b1b" text-anchor="middle">REMAINING</text>
+
+  <rect x="502" y="258" width="214" height="34" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="609" y="280" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">UNABLE TO VERIFY</text>
+
+  <rect x="502" y="300" width="214" height="34" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="609" y="322" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">ACCEPTED RISK</text>
+
+  <text x="609" y="360" font-size="11.5" fill="#475569" text-anchor="middle">a partially-fixed row carries</text>
+  <text x="609" y="376" font-size="11.5" fill="#475569" text-anchor="middle">its residual on the badge:</text>
+  <text x="609" y="392" font-size="11.5" fill="#475569" text-anchor="middle">&quot;residual medium (5.3)&quot;</text>
+  <text x="609" y="424" font-size="11.5" fill="#475569" text-anchor="middle">no unjudged row ever</text>
+  <text x="609" y="440" font-size="11.5" fill="#475569" text-anchor="middle">reaches a sealed</text>
+  <text x="609" y="456" font-size="11.5" fill="#475569" text-anchor="middle">document, and no</text>
+  <text x="609" y="472" font-size="11.5" fill="#475569" text-anchor="middle">document exists for a</text>
+  <text x="609" y="488" font-size="11.5" fill="#475569" text-anchor="middle">scan that never ran</text>
+  <text x="609" y="508" font-size="11.5" fill="#475569" text-anchor="middle">the attestor&apos;s own entries</text>
+  <text x="609" y="524" font-size="11.5" fill="#475569" text-anchor="middle">beat the automated import</text>
+</svg>

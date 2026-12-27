@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <filter id="ds" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="500" fill="#ffffff"/>
+
+  <text x="28" y="40" font-size="19" font-weight="700" fill="#0f172a">One prior finding, reopened</text>
+  <text x="28" y="62" font-size="14" fill="#475569">The recheck walks the cited evidence and returns exactly one of three outcomes.</text>
+
+  <rect x="180" y="88" width="400" height="56" rx="14" fill="#faf5ff" stroke="#7c3aed" stroke-width="2.5" filter="url(#ds)"/>
+  <text x="380" y="112" font-size="13.5" font-weight="700" fill="#5b21b6" text-anchor="middle">The finding&apos;s cited evidence, reopened now</text>
+  <text x="380" y="132" font-size="12" fill="#4c1d95" text-anchor="middle">the cited file and call path, or the cited HTTP chain</text>
+
+  <line x1="260" y1="144" x2="108" y2="186" stroke="#475569" stroke-width="1.75" marker-end="url(#arrow)"/>
+  <line x1="316" y1="144" x2="268" y2="186" stroke="#475569" stroke-width="1.75" marker-end="url(#arrow)"/>
+  <line x1="440" y1="144" x2="484" y2="186" stroke="#475569" stroke-width="1.75" marker-end="url(#arrow)"/>
+  <line x1="500" y1="144" x2="612" y2="186" stroke="#475569" stroke-width="1.75" marker-end="url(#arrow)"/>
+
+  <rect x="28" y="192" width="160" height="112" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2" filter="url(#ds)"/>
+  <text x="108" y="216" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">the cited path</text>
+  <text x="108" y="232" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">now blocks</text>
+  <text x="108" y="254" font-size="11" fill="#475569" text-anchor="middle">a change or control</text>
+  <text x="108" y="270" font-size="11" fill="#475569" text-anchor="middle">closes it, or the whole</text>
+  <text x="108" y="286" font-size="11" fill="#475569" text-anchor="middle">component is gone</text>
+  <text x="108" y="296" font-size="11" fill="#475569" text-anchor="middle">after a real search</text>
+
+  <rect x="196" y="192" width="160" height="112" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2" filter="url(#ds)"/>
+  <text x="276" y="216" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">the file moved</text>
+  <text x="276" y="232" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">or was renamed</text>
+  <text x="276" y="254" font-size="11" fill="#475569" text-anchor="middle">the bug may have</text>
+  <text x="276" y="270" font-size="11" fill="#475569" text-anchor="middle">moved with it --</text>
+  <text x="276" y="286" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">↻ the recheck loops</text>
+  <text x="276" y="296" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">back and re-examines</text>
+
+  <rect x="364" y="192" width="160" height="112" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2" filter="url(#ds)"/>
+  <text x="444" y="216" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">the evidence can&apos;t</text>
+  <text x="444" y="232" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">establish either</text>
+  <text x="444" y="254" font-size="11" fill="#475569" text-anchor="middle">missing source,</text>
+  <text x="444" y="270" font-size="11" fill="#475569" text-anchor="middle">ambiguous responses,</text>
+  <text x="444" y="286" font-size="11" fill="#475569" text-anchor="middle">an auth change that</text>
+  <text x="444" y="296" font-size="11" fill="#475569" text-anchor="middle">was never probed</text>
+
+  <rect x="532" y="192" width="160" height="112" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2" filter="url(#ds)"/>
+  <text x="612" y="216" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">the exploit path</text>
+  <text x="612" y="232" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">still works</text>
+  <text x="612" y="254" font-size="11" fill="#475569" text-anchor="middle">the same bug,</text>
+  <text x="612" y="270" font-size="11" fill="#475569" text-anchor="middle">still reachable,</text>
+  <text x="612" y="286" font-size="11" fill="#475569" text-anchor="middle">whatever now</text>
+  <text x="612" y="296" font-size="11" fill="#475569" text-anchor="middle">stands in front of it</text>
+
+  <line x1="108" y1="304" x2="108" y2="344" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="444" y1="304" x2="444" y2="344" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="612" y1="304" x2="612" y2="344" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="28" y="350" width="160" height="130" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5" filter="url(#ds)"/>
+  <text x="108" y="376" font-size="13.5" font-weight="700" fill="#166534" text-anchor="middle">FIXED</text>
+  <text x="108" y="400" font-size="11" fill="#14532d" text-anchor="middle">an absent exploit</text>
+  <text x="108" y="416" font-size="11" fill="#14532d" text-anchor="middle">path is a closed</text>
+  <text x="108" y="432" font-size="11" fill="#14532d" text-anchor="middle">one</text>
+
+  <rect x="364" y="350" width="160" height="130" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5" filter="url(#ds)"/>
+  <text x="444" y="376" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">INCONCLUSIVE</text>
+  <text x="444" y="400" font-size="11" fill="#475569" text-anchor="middle">reported as its</text>
+  <text x="444" y="416" font-size="11" fill="#475569" text-anchor="middle">own outcome,</text>
+  <text x="444" y="432" font-size="11" fill="#475569" text-anchor="middle">never squeezed</text>
+  <text x="444" y="448" font-size="11" fill="#475569" text-anchor="middle">into the other two</text>
+
+  <rect x="532" y="350" width="160" height="130" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5" filter="url(#ds)"/>
+  <text x="612" y="376" font-size="13.5" font-weight="700" fill="#991b1b" text-anchor="middle">STILL PRESENT</text>
+  <text x="612" y="400" font-size="11" fill="#991b1b" text-anchor="middle">remediation none</text>
+  <text x="612" y="416" font-size="11" fill="#991b1b" text-anchor="middle">or partial; a partial</text>
+  <text x="612" y="432" font-size="11" fill="#991b1b" text-anchor="middle">is scored on what</text>
+  <text x="612" y="448" font-size="11" fill="#991b1b" text-anchor="middle">remains</text>
+</svg>
