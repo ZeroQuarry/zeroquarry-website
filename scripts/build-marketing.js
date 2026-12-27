@@ -1705,7 +1705,7 @@ function pricingPage() {
     ["Is this priced per seat?", "No. Each listed price covers the whole account and includes multiple collaborators. Developer includes 3 people and Coverage includes 15, so inviting engineering, product, or leadership does not multiply the subscription bill."],
     ["How does this compare with hiring a pentest firm?", "A pentest firm tests one version of your product over an agreed window and delivers a report. It is valuable, and some buyers require one. ZeroQuarry is a subscription: test every pull request or release, retest a fix the day it merges, and export a report whenever someone asks. You may want both: a human pentest when a buyer requires it, and ZeroQuarry for what ships in between."],
     ["Is model usage included?", "No. Hosted model usage is billed separately from the subscription, based on what your scans use. If you connect your own provider key, the provider bills you directly and ZeroQuarry adds nothing for those calls; your plan and credits stay the same. Private runners need your own keys for every stage."],
-    ["Can we add capacity without changing plans?", "Yes. Add protected products or bundles of 25 monthly credits. If that becomes a recurring pattern, moving to the next plan will usually provide better economics and more operating controls."],
+    ["Can we add capacity without changing plans?", "Yes. Add protected products or additional monthly credits. If that becomes a recurring pattern, moving to the next plan will usually provide better economics and more operating controls."],
       ];
   const body = `<main>
   <section class="pricing-hero">
