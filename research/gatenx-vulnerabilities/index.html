@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A security expert shipped an AI-agent firewall. ZeroQuarry found 5 ways around it. | ZeroQuarry Research</title>
+<meta name="description" content="GateNx is a local security gateway for AI agents, built by a GenAI security specialist with a written threat model and a public benchmark methodology. ZeroQuarry scanned it the day after launch, a human replicated the findings that evening, and 5 high-severity advisories are now published and fixed." />
+<link rel="canonical" href="https://zeroquarry.com/research/gatenx-vulnerabilities" />
+<meta property="og:title" content="A security expert shipped an AI-agent firewall. ZeroQuarry found 5 ways around it." />
+<meta property="og:description" content="GateNx launched as a prompt-injection firewall for AI agents. ZeroQuarry&#39;s next-day scan found 5 high-severity bypasses, all fixed within 12 days." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://zeroquarry.com/research/gatenx-vulnerabilities" />
+<meta property="og:image" content="https://zeroquarry.com/assets/research/gatenx-vulnerabilities-og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://zeroquarry.com/assets/research/gatenx-vulnerabilities-og.png" />
+<link rel="icon" type="image/png" href="../../assets/favicon.png" />
+<script>function __zqTheme(){var t=null;try{var q=new URLSearchParams(location.search).get("theme");var s=localStorage.getItem("zq-theme");t=q==="light"||q==="dark"?q:(s==="light"||s==="dark"?s:null)}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.classList.add("js")}__zqTheme()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../index.css?v=20261203-review-fixes" />
+<link rel="stylesheet" href="../../marketing.css?v=20261203-review-fixes" />
+<link rel="stylesheet" href="../../cookie-consent.css" />
+<script src="../../cookie-consent.js" data-analytics-id="G-ZRT44MWJT1" data-oai-pixel-id="WqjLdm3BmjRHhvcd6Nnh1E" defer></script>
+<script src="../../index.js?v=20261203-review-fixes" defer></script>
+</head>
+<body>
+
+<div class="bg-flair" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-glow-red"></div>
+</div>
+
+<header class="nav site-nav">
+  <div class="nav-inner">
+    <a href="/" class="brand" aria-label="ZeroQuarry home">
+      <img class="wordmark wm-dark" src="/assets/wordmark.png" alt="ZeroQuarry">
+      <img class="wordmark wm-light" src="/assets/wordmark-light.png" alt="ZeroQuarry">
+    </a>
+    <nav class="nav-links buyer-nav" aria-label="Primary">
+      <a href="/">Why ZeroQuarry</a>
+      <details class="nav-cluster" name="primary-nav">
+        <summary>Platform</summary>
+        <div class="nav-mega nav-mega-platform">
+          <div class="nav-mega-intro">
+            <span class="nav-overline">Platform</span>
+            <strong>What ZeroQuarry does</strong>
+            <p>Tests your product, drops the findings that do not hold up, and gets the rest fixed.</p>
+            <a href="/platform">Platform overview <span aria-hidden="true">-&gt;</span></a>
+          </div>
+          <div class="nav-mega-links">
+            <a href="/platform/agents/"><strong>For agents</strong><span>MCP, skills, and checks for your coding agents</span></a>
+            <a href="/platform/security-testing/"><strong>Security testing</strong><span>Review your source code or your running app</span></a>
+            <a href="/platform/adversarial-validation/"><strong>Adversarial validation</strong><span>Check a finding is real before it becomes work</span></a>
+            <a href="/platform/continuous-security/"><strong>Continuous security</strong><span>Review every risky change as it lands</span></a>
+            <a href="/platform/security-operations/"><strong>Security operations</strong><span>Track each finding from intake to audit</span></a>
+            <a href="/platform/remediation/"><strong>Remediation</strong><span>Turn findings into reviewed fixes</span></a>
+            <a href="/platform/private-execution/"><strong>Private execution</strong><span>Run scans inside your own network</span></a>
+            <a href="/platform/evidence-reporting/"><strong>Evidence and reporting</strong><span>Reports for customers and auditors</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="nav-cluster" name="primary-nav">
+        <summary>Use cases</summary>
+        <div class="nav-mega nav-mega-use-cases">
+          <div class="nav-mega-intro">
+            <span class="nav-overline">Use cases</span>
+            <strong>Start from your situation</strong>
+            <p>Pick the one that matches what you are dealing with now.</p>
+            <a href="/use-cases/">Explore all use cases <span aria-hidden="true">-&gt;</span></a>
+          </div>
+          <div class="nav-mega-links">
+            <a href="/open-source/"><strong>Open source maintainers</strong><span>Work out which reports are real, and answer them</span></a>
+            <a href="/use-cases/startup-security/"><strong>Security for growing companies</strong><span>Get real coverage before you hire for it</span></a>
+            <a href="/use-cases/pr-security-review/"><strong>Pull request security review</strong><span>Review risky code while the author still remembers it</span></a>
+            <a href="/use-cases/release-security-review/"><strong>Release security review</strong><span>Check a release before you ship it</span></a>
+            <a href="/use-cases/binary-security-review/"><strong>Binary security review</strong><span>Find out what is actually inside the build</span></a>
+            <a href="/use-cases/inbound-vulnerability-reports/"><strong>Inbound vulnerability reports</strong><span>Turn a researcher's email into real work</span></a>
+            <a href="/use-cases/customer-security-reviews/"><strong>Customer and audit evidence</strong><span>Answer customer questions with current evidence</span></a>
+            <a href="/use-cases/vulnerability-disclosure/"><strong>Vulnerability disclosure</strong><span>Handle findings that come from outside</span></a>
+          </div>
+        </div>
+      </details>
+      <a href="/research/" aria-current="page">Research</a>
+      <a href="/pricing">Pricing</a>
+      <a href="https://docs.zeroquarry.com">Docs</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+      </button>
+<a class="btn btn-ghost" href="https://console.zeroquarry.com/login">Sign in</a>
+      <a class="btn btn-primary" href="https://console.zeroquarry.com/register">Start free trial <span class="arr">-&gt;</span></a>
+    </div>
+    <details class="mobile-nav">
+      <summary>Browse ZeroQuarry</summary>
+      <nav class="mobile-nav-panel" aria-label="Mobile primary">
+        <a href="/">Why ZeroQuarry</a>
+        <a href="/platform">Platform</a>
+        <a href="/use-cases/">Use cases</a>
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/pricing">Pricing</a>
+        <a href="https://docs.zeroquarry.com">Docs</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main>
+  <article class="research-article">
+    <header class="article-header">
+      <div class="container article-header-grid">
+        <div>
+          <a class="article-back" href="../">Research</a>
+          <div class="article-meta">
+            <span>Shane Connelly</span>
+<span>December 30, 2026</span>
+<span>gatenx</span>
+<span>prompt-injection</span>
+          </div>
+          <h1>A security expert shipped an AI-agent firewall. ZeroQuarry found 5 ways around it.</h1>
+          <p class="article-dek">GateNx is a local security gateway for AI agents, built by a GenAI security specialist with a written threat model and a public benchmark methodology. ZeroQuarry scanned it the day after launch, a human replicated the findings that evening, and 5 high-severity advisories are now published and fixed.</p>
+          <div class="article-actions">
+            <a class="btn btn-primary" href="https://console.zeroquarry.com/register/open-source?utm_source=zeroquarry&utm_medium=research&utm_campaign=gatenx-vulnerabilities">Check a public project free <span class="arr">-&gt;</span></a>
+          </div>
+        </div>
+
+        
+        <aside class="disclosure-panel" aria-label="Disclosure status">
+          <div class="disclosure-label">Disclosure status</div>
+          <div class="disclosure-state">Mitigation available</div>
+          
+          <p>All 5 advisories are published on the GateNx repository and fixed in v0.3.0 and v0.3.1. This writeup stays at advisory-level detail: no payloads and no step-by-step exploitation.</p>
+          <dl>
+            <div>
+              <dt>Class</dt>
+              <dd>Inspection and containment bypass</dd>
+            </div>
+            <div>
+              <dt>Surface</dt>
+              <dd>GateNx local AI-agent gateway</dd>
+            </div>
+            <div>
+              <dt>Posture</dt>
+              <dd>Disclosure-safe</dd>
+            </div>
+          </dl>
+          </aside>
+      </div>
+    </header>
+
+    <div class="container article-layout">
+      <aside class="article-toc" aria-label="Article sections">
+        <a href="#tl-dr">TL;DR</a>
+<a href="#published-security-advisories">Published security advisories</a>
+<a href="#why-this-is-worth-reading-if-you-ll-never-run-gatenx">Why this is worth reading if you&#39;ll never run GateNx</a>
+<a href="#1-day-to-find-12-to-fix">1 day to find, 12 to fix</a>
+<a href="#the-api-landscape-is-almost-standard-but-not-quite">The API landscape is almost standard, but not quite</a>
+<a href="#the-dashboard-that-trusted-its-neighbors">The dashboard that trusted its neighbors</a>
+<a href="#the-other-2-a-blind-spot-and-a-freeze-switch">The other 2: a blind spot and a freeze switch</a>
+<a href="#the-economics-of-looking">The economics of looking</a>
+<a href="#what-good-disclosure-looks-like">What good disclosure looks like</a>
+<a href="#if-you-maintain-an-open-source-project">If you maintain an open-source project</a>
+<a href="#scanning-your-own-product">Scanning your own product</a>
+      </aside>
+
+      <div class="article-body">
+<p>There&#39;s an OWASP GenAI Security Project that I&#39;m part of, and every so often interesting research and security tools pop up in it. On December 17, one of the offensive security and appsec specialists in the group posted a new open-source project: <a href="https://github.com/fthomasella/gatenx">GateNx</a>, a local security gateway for autonomous AI agents.</p>
+<p>The pitch, shortened only a little: 1 local Python process, a stdlib-only core, zero code changes to the agents it protects, and zero stored API keys. Layer 1 is an HTTPS MITM (man-in-the-middle) scanner plus a reverse shield that runs a deterministic inbound artifact shield, in under 2 milliseconds, before downloaded files ever touch disk, along with 3-stage text inspection of everything that flows through. Layer 2 is an LLM gateway that natively speaks OpenAI Chat, OpenAI Responses, and Anthropic /v1/messages, inspects MCP tool definitions, and runs passive outbound audits. Ambiguous cases escalate to a local model over Ollama rather than trusting regexes or a single neural classifier, because a classifier alone stripped 88% of the legitimate pentest output in the author&#39;s own test corpus.</p>
+<p>And the author is the right person to have built it: 2 years of running bug bounty with autonomous agents, a real internal proxy that got rebuilt after surviving real false positives, a documented threat model (indirect prompt injection, MCP tool poisoning, and execution traps in downloaded files like poisoned <code>.git/config</code> hooks, pickles, and Zip-Slip archives), and the full benchmark methodology published in the repo.</p>
+<p>I keep an eye on tools like this for 3 reasons:</p>
+<ol>
+<li>ZeroQuarry is a GenAI tool, and I&#39;m always looking for new GenAI defense ideas that would help the platform or our customers, especially ones that come from working security professionals.</li>
+<li>My own background is heavy in open source, and I&#39;ve made it part of ZeroQuarry&#39;s mission to help open source maintainers improve the security of their products, even when it means losing money on it myself.</li>
+<li>With the rapid rise of GenAI has come a rapid rise in GenAI tooling, and that tooling is now the fastest-growing category of rapidly exploited vulnerabilities.</li>
+</ol>
+<p>So on December 18, the day after the launch post, I pointed a ZeroQuarry scan at GateNx. A human (me) reviewed and replicated the findings later that day. I reported 5 vulnerabilities privately through GitHub security advisories on December 19. The first fixes shipped December 24; the final hardening release and all 5 public advisories landed December 29.</p>
+<h2 id="tl-dr">TL;DR</h2>
+<ul>
+<li>GateNx launched publicly on December 17, 2026.</li>
+<li>ZeroQuarry scanned it on December 18, and I replicated the findings by hand that evening.</li>
+<li>5 high-severity advisories came out of the initial scan, with CVSS 4.0 base scores from 7.1 to 8.8.</li>
+<li>None of the 5 is a bug you&#39;d catch by reading a single function. Every one is a way to get around the gateway&#39;s inspection.</li>
+<li>Fixes shipped in v0.3.0 (December 24) and v0.3.1 (December 29), and the advisories are published with the maintainer&#39;s own remediation notes.</li>
+<li>The scan cost $9.07 in model tokens.</li>
+<li>If you deployed GateNx at launch, update to v0.3.1. If you&#39;re curious what this says about the state of shipping software in general, keep reading.</li>
+</ul>
+<p><a href="https://zeroquarry.com/open-source/">Protect an open source project free</a></p>
+<h2 id="published-security-advisories">Published security advisories</h2>
+<p>ZeroQuarry found the following vulnerabilities in an initial scan, reported them privately, and the maintainer published them once the fixes shipped:</p>
+<div class="article-table-wrap"><table class="article-table"><thead><tr><th>Advisory</th><th>What it does</th><th>CVSS 4.0</th><th>Fixed in</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/fthomasella/gatenx/security/advisories/GHSA-m634-gf28-9c78">GHSA-m634-gf28-9c78</a></td><td>Gateway containment bypassed on unrecognized API paths and non-object JSON request bodies</td><td>7.1</td><td>v0.3.1</td></tr>
+<tr><td><a href="https://github.com/fthomasella/gatenx/security/advisories/GHSA-8cr9-jcfv-wjxg">GHSA-8cr9-jcfv-wjxg</a></td><td>Anthropic document blocks with base64 or url sources silently skip gateway inspection</td><td>7.1</td><td>v0.3.1</td></tr>
+<tr><td><a href="https://github.com/fthomasella/gatenx/security/advisories/GHSA-c994-xvrh-8g65">GHSA-c994-xvrh-8g65</a></td><td>Unauthenticated dashboard API, including settings writes and forensic logs, reachable by peer containers and local agents</td><td>8.8</td><td>v0.3.1</td></tr>
+<tr><td><a href="https://github.com/fthomasella/gatenx/security/advisories/GHSA-5g9v-m82c-2rfh">GHSA-5g9v-m82c-2rfh</a></td><td>Quadratic regex backtracking (ReDoS) freezes the single-process proxy</td><td>7.1</td><td>v0.3.1</td></tr>
+<tr><td><a href="https://github.com/fthomasella/gatenx/security/advisories/GHSA-gfrp-px9p-rqr9">GHSA-gfrp-px9p-rqr9</a></td><td>Large-body truncation and scan-window gaps let prompt injections fast-path as a pass</td><td>7.1</td><td>v0.3.0, hardened in v0.3.1</td></tr>
+</tbody></table></div>
+<h2 id="why-this-is-worth-reading-if-you-ll-never-run-gatenx">Why this is worth reading if you&#39;ll never run GateNx</h2>
+<p>What I think is interesting here is that the developer of the product is a GenAI security expert working explicitly on a GenAI security product, and yet these vulnerabilities slipped through. This isn&#39;t to say anything about the quality of the author, who had gone to the trouble of building out a threat model for the tool and stated that they had reviewed the security of the product before publishing. Rather, I think it goes to the state of building software today: it&#39;s very easy to put out code, there are a lot of places where GenAI has gaps and people need to build tooling around them, and it&#39;s very easy to end up with security gaps as a result.</p>
+<p>Consider what that implies for everyone who isn&#39;t a GenAI security expert. If a specialist, shipping a security control, with a written threat model and a security review behind it, puts out v0.2.2 with 5 high-severity fail-open paths, then the reasonable default assumption about launch week for everyone else is: there are real issues in there, and nobody has looked yet. We keep running into the same shape of thing. In <a href="/research/mechquarry-hacked-in-two-hours/">what happened when an LLM-built app met internet scanners in 2 hours</a>, the exposure came from shipping fast without adversarial eyes on the result. In <a href="/research/security-vulnerabilities-in-ai-reviewed-code/">the vulnerabilities ZeroQuarry found in AI-reviewed code</a>, code that had already passed an AI code review still carried cross-tenant takeover chains and SSRF. And in <a href="/research/excalidraw-vulnerabilities/">the Excalidraw plugin scan</a> and the <a href="/research/obsidian-tasks-rce/">Obsidian Tasks RCE</a>, the serious findings were product-context issues that no rule-based scanner was going to produce.</p>
+<p>Most of the software being shipped right now has the GateNx property: it compiles, it passes its tests, the docs are good, and there are doors nobody has checked.</p>
+<h2 id="1-day-to-find-12-to-fix">1 day to find, 12 to fix</h2>
+<p>The dates are all on GitHub now, so there&#39;s nothing left in the timeline that&#39;s private:</p>
+<ul>
+<li>December 12: the repository is created.</li>
+<li>December 17: v0.2.2, the initial public release, and the launch post to the OWASP GenAI Security Project.</li>
+<li>December 18: ZeroQuarry runs the scan; a human (me) reviews and replicates the findings the same day.</li>
+<li>December 19: 5 vulnerabilities reported privately through GitHub security advisories.</li>
+<li>December 24: v0.3.0 ships the first batch of fixes.</li>
+<li>December 29: v0.3.1, the security hardening release, and all 5 advisories go public.</li>
+<li>December 30: this writeup.</li>
+</ul>
+<p><img src="/assets/research/gatenx-timeline.svg" alt="Timeline of the GateNx disclosure: the repo is created December 12, the initial public release and OWASP launch post land December 17, ZeroQuarry scans and a human replicates the findings on December 18, 5 private advisories are filed December 19, v0.3.0 ships the first fixes December 24, v0.3.1 and the public advisories land December 29, and this writeup publishes December 30." loading="lazy" decoding="async" /></p>
+<p>12 days from public launch to every finding fixed, disclosed, and credited. That&#39;s the loop working, and I&#39;ll come back to why that matters below.</p>
+<h2 id="the-api-landscape-is-almost-standard-but-not-quite">The API landscape is almost standard, but not quite</h2>
+<p>The first pair, <a href="https://github.com/fthomasella/gatenx/security/advisories/GHSA-m634-gf28-9c78">GHSA-m634-gf28-9c78</a> and <a href="https://github.com/fthomasella/gatenx/security/advisories/GHSA-8cr9-jcfv-wjxg">GHSA-8cr9-jcfv-wjxg</a>, are the sort of things that get past a lot of security scanners because the code itself, in both cases, isn&#39;t technically incorrect or vulnerable. It&#39;s only vulnerable because the landscape of GenAI APIs is almost standard, but not quite standard enough to rely on.</p>
+<p>The gateway&#39;s entire Layer 2 inspection pipeline was gated on the request looking like something the gateway recognizes: a known path (<code>/chat/completions</code>, <code>/responses</code>, <code>/messages</code>) and a known body shape (a JSON object with a messages array). Requests that didn&#39;t match were forwarded to the provider anyway. That&#39;s a fail-open design, and the client controls both conditions. The space of &quot;unrecognized but perfectly valid&quot; requests is not small: <code>POST /v1/completions</code>, <code>POST /v1/embeddings</code>, Ollama&#39;s <code>/api/chat</code> and <code>/api/generate</code>, and <code>/v1/chat/completions</code> with a JSON array body instead of an object. Anthropic accepts base64-encoded documents; some compatible servers accept shapes others reject. An attacker who has poisoned an agent&#39;s tool configuration (the exact attack GateNx exists to stop) doesn&#39;t have to defeat the scanner at all. They just point the agent at a door the scanner doesn&#39;t watch, and the request sails through uninspected and unlogged.</p>
+<p>The second one is subtler. To inspect Anthropic message content, the gateway extracts the text from each content block. Anthropic document blocks have 3 source types: <code>text</code>, <code>base64</code>, and <code>url</code>. The extraction handled only 1 of the 3; the <code>text</code> source was read, while <code>base64</code> and <code>url</code> sources were silently dropped. A message whose only content is such a block produces an empty segment list, so the scanner sees nothing, logs nothing, and the request looks clean. An attacker can deliver an arbitrary prompt-injection payload inside a base64-encoded document, or inside a url-sourced document that the provider fetches from a host the attacker controls, and the gateway passes it through without ever knowing a document was there. No line of that code is wrong. The bug is the gap between what the Anthropic API can carry and what the code knows it can carry.</p>
+<p><img src="/assets/research/gatenx-gateway-bypass.svg" alt="How the bypasses work: recognized request shapes (OpenAI Chat object bodies, Responses, Anthropic Messages) pass through the Layer 2 gateway and get scanned. Unrecognized shapes -- /v1/completions, /v1/embeddings, Ollama /api/chat and /api/generate, array bodies, Anthropic base64 or url document blocks -- are forwarded to the provider with no inspection at all. The gateway fails open." loading="lazy" decoding="async" /></p>
+<p>This is one of the things that makes ZeroQuarry and some other AI code scanning tools genuinely different from what came before: traditional static code analysis tools will never find this type of vulnerability, because finding it requires knowing that these other endpoints and content shapes exist in the first place. It&#39;s not a property of the code; it&#39;s a property of the ecosystem the code lives in. When ZeroQuarry performs a scan, it reads the documentation and comments to understand the intended security boundaries, so the fact that the author documented the supported endpoints made it very easy for ZeroQuarry to identify where the security boundary was broken: those documents were the first place it looked. That ecosystem knowledge is deliberate on our side; we&#39;ve been mapping what we call the AI surface (the SDKs, providers, embedded prompts, and tool registrations in a codebase) precisely because it&#39;s what a scanner needs and what rule-based tools don&#39;t have. More on that in <a href="/research/ai-surface/">the attack surface your SBOM can&#39;t see</a>.</p>
+<p>There&#39;s also a design lesson here that applies well beyond GateNx: a control gate has to fail closed. If your inspection only covers the request shapes you know about, then every new endpoint, every new provider, and every new content type is a silent bypass. The maintainer&#39;s fix in v0.3.1 does exactly the right thing; unrecognized shapes now get contained instead of forwarded.</p>
+<h2 id="the-dashboard-that-trusted-its-neighbors">The dashboard that trusted its neighbors</h2>
+<p>The second example is <a href="https://github.com/fthomasella/gatenx/security/advisories/GHSA-c994-xvrh-8g65">GHSA-c994-xvrh-8g65</a>, the highest-scored of the 5 at 8.8. I mention this one not because the code or attack vector is particularly exotic, but because of what it represents.</p>
+<p>The dashboard&#39;s only authorization check was supposed to restrict access to localhost. The implementation read a <code>TRUST_DOCKER_BRIDGE</code> flag (on by default in the shipped docker-compose file, which also binds the dashboard to 0.0.0.0), and when that flag was set, the allowlist widened from loopback to Python&#39;s <code>ipaddress.is_private</code> -- which is every private block: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, the link-local 169.254.0.0/16 where cloud metadata services live, and IPv6 unique-local addresses. So an unauthenticated API, including <code>POST /api/settings</code> and the forensic logs, was reachable from any peer container on the Docker bridge, any other local agent, and anything that could reach the host on a private network. The tool whose whole job is containing untrusted agents was exposing an unauthenticated control endpoint to the containers running the untrusted agents.</p>
+<p>The reason I dwell on this class: SSRF and network-boundary bugs like it are some of the most common vulnerabilities we&#39;re seeing in AI-written, AI-edited, and AI-reviewed code. There are several ZeroQuarry scans I can&#39;t discuss due to client privacy, but in nearly every large network-interfacing product in recent scans, ZeroQuarry has found an SSRF. Even if you don&#39;t choose to use ZeroQuarry, I&#39;d highly recommend just running a simple prompt with your agent of choice:</p>
+<blockquote>Review the code for potential SSRF vulnerabilities. Consider this is a network-deployed app and look at the places where there are outbound network connections that could be abused. Consider the breadth of potential internal network blocks, public cloud deployment management IPs, and container administration hosts/ports.</blockquote>
+<p>That prompt would have found the GateNx dashboard issue. It&#39;s free, and it takes a few minutes.</p>
+<h2 id="the-other-2-a-blind-spot-and-a-freeze-switch">The other 2: a blind spot and a freeze switch</h2>
+<p>The remaining advisories are worth a paragraph each, because instead of routing around the scanner, they attack the scanner itself.</p>
+<p><a href="https://github.com/fthomasella/gatenx/security/advisories/GHSA-gfrp-px9p-rqr9">GHSA-gfrp-px9p-rqr9</a>: the neural classifier only ever saw the first ~21.5 KB of a document plus the last 4 KB, the signature scan only saw the first 50 KB, and 1 call path truncated its input at 32,000 characters. Park a prompt injection in the middle of a large page and none of those components ever read it; the pipeline returned a verdict of pass without the final judgment model ever being consulted. A web page is an attacker-controlled document, so a scanner whose verdicts only cover the head and tail of what it was asked to scan is a scanner confidently answering questions about text it didn&#39;t read. The maintainer&#39;s fix in v0.3.0 and v0.3.1 removed the truncation, expanded the windows, and disabled the fast path whenever content exceeded what was scanned, which is the right shape of fix: when coverage is incomplete, the verdict must not be &quot;clean.&quot;</p>
+<p><a href="https://github.com/fthomasella/gatenx/security/advisories/GHSA-5g9v-m82c-2rfh">GHSA-5g9v-m82c-2rfh</a>: several detection regexes anchored a greedy <code>\s*</code> at line start while compiled with <code>re.MULTILINE</code>. Since <code>\s</code> matches <code>\n</code>, at every line start the engine consumed the whole run of newlines, failed the match, backtracked 1 character at a time, and retried at the next line start: quadratic work for a body of newlines, executed on the Python GIL (the global interpreter lock), inside a single-process threaded HTTP server. A 16 KB response body cost about 32 seconds of CPU. A 97-byte gzip-encoded body, decompressed by the scanner itself before inspection, cost over 55 seconds. A 1 MB body extrapolates to roughly 38 hours. 1 unauthenticated request from any server an agent visits can freeze the entire gateway, including the inspection of everyone else&#39;s traffic. Denial of service against the security control is a genuinely useful attack: you don&#39;t defeat the guard, you make it unable to watch while something else happens.</p>
+<h2 id="the-economics-of-looking">The economics of looking</h2>
+<p>Overall, scanning GateNx cost $9.07 in tokens, using DeepSeek v4.1 Flash 1214. The same scan would have cost roughly $100 in API costs with frontier models. That gap is the whole argument of <a href="/research/nobody-should-pay-for-cybersecurity-models-from-frontier-labs/">nobody should pay for cybersecurity models from frontier labs</a>: in our benchmarking, open-weight models running at max thinking effort sit at or near frontier recall for a small fraction of the per-run cost, and a scanner that only has to be right eventually is a good place to spend cheap tokens.</p>
+<p>This is why I keep stating that open-weight models matter so much to the security community: the same budget that buys a weekly ZeroQuarry scan of a project like GateNx buys a quarterly scan with frontier-model services like Daybreak or Mythos. For the record, $9.07 a week is about $472 a year, and $100 a quarter is $400; roughly the same spend, 13 times the looks at the code. Most software is <a href="/research/security-scanning-cadence/">unwatched for 11 months a year</a> for exactly this reason, and the exploit window lives in those gaps.</p>
+<p><img src="/assets/research/gatenx-cost-cadence.svg" alt="2 coverage timelines for roughly the same annual budget: a frontier-model scan at roughly $100 each gives 4 scans a year with about 3 months dark between them, while DeepSeek v4.1 Flash through ZeroQuarry at $9.07 a scan gives 52 weekly scans a year for about $472. Same budget, 13 times the coverage." loading="lazy" decoding="async" /></p>
+<h2 id="what-good-disclosure-looks-like">What good disclosure looks like</h2>
+<p>The author was extremely responsive and easy to work with: 5 private reports on December 19, the first fixes 5 days later, the final release and public advisories 10 days later. The advisories also credit @marceloyb&#39;s independent reports alongside mine, which is the honest way to publish someone else&#39;s bug reports.</p>
+<p>This is the type of security fix loop I think most projects aspire to: there will always be vulnerabilities, but having them go through a security scan and remediation that costs a few cups of coffee is excellent time/value for money, and why I&#39;m scanning a lot of open source security products.</p>
+<h2 id="if-you-maintain-an-open-source-project">If you maintain an open-source project</h2>
+<p>ZeroQuarry is <a href="https://zeroquarry.com/open-source/">free for open-source projects</a>: an ongoing account for 1 public repository, with scanning, adversarial validation of every finding, retests, and disclosure tracking included. The GateNx scan on this page, the human review, and the private reports are that loop in action. It runs on your own model key, and as the numbers above show, the model bill for looking at your repo is closer to a coffee than a consult.</p>
+<p>If you maintain something in the GenAI tooling space specifically (MCP servers, agent harnesses, gateways, anything in that fastest-growing exploited category), assume the default state is &quot;nobody has looked yet,&quot; and fix that before someone less friendly does.</p>
+<h2 id="scanning-your-own-product">Scanning your own product</h2>
+<p>The same engine that found these 5 issues scans commercial products every day. <a href="https://console.zeroquarry.com/register?utm_source=zeroquarry&amp;utm_medium=research&amp;utm_campaign=gatenx-vulnerabilities">Scan your first project for free</a>: 30 days, 1 private product, no credit card. On an ongoing basis it works as a continuous <a href="/use-cases/pr-security-review/">pull request security review</a> in CI, so the find, validate, fix, and retest loop runs on every risky change instead of once at launch. <a href="/pricing">Plans</a> start at $40 a month per account, not per seat, and if a self-serve scan isn&#39;t enough for what you&#39;re protecting, <a href="https://zeroquarry.com/request-scan/?utm_source=zeroquarry&amp;utm_medium=research&amp;utm_campaign=gatenx-vulnerabilities">get in touch</a>.</p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer buyer-footer">
+  <div class="container">
+    <div class="foot-grid buyer-foot-grid">
+      <div class="foot-col foot-brand">
+        <a href="/" class="brand" aria-label="ZeroQuarry home">
+          <img class="wordmark wm-dark" src="/assets/wordmark.png" alt="ZeroQuarry">
+      <img class="wordmark wm-light" src="/assets/wordmark-light.png" alt="ZeroQuarry">
+        </a>
+        <p>Independent security testing and evidence for product teams.</p>
+        <a class="foot-cta" href="https://console.zeroquarry.com/register">Start free trial <span aria-hidden="true">-&gt;</span></a>
+      </div>
+      <div class="foot-col legal">
+        <h5>Platform</h5>
+        <a href="/platform">Overview</a>
+        <a href="/platform/agents/">For agents</a>
+        <a href="/platform/security-testing/">Security testing</a>
+        <a href="/platform/adversarial-validation/">Adversarial validation</a>
+        <a href="/platform/continuous-security/">Continuous security</a>
+        <a href="/platform/security-operations/">Security operations</a>
+        <a href="/platform/remediation/">Remediation</a>
+        <a href="/platform/private-execution/">Private execution</a>
+        <a href="/platform/evidence-reporting/">Evidence and reporting</a>
+      </div>
+      <div class="foot-col legal">
+        <h5>Use cases</h5>
+        <a href="/open-source/">Open source maintainers</a>
+        <a href="/use-cases/startup-security/">Security for growing companies</a>
+        <a href="/use-cases/pr-security-review/">Pull request security review</a>
+        <a href="/use-cases/release-security-review/">Release security review</a>
+        <a href="/use-cases/binary-security-review/">Binary security review</a>
+        <a href="/use-cases/inbound-vulnerability-reports/">Inbound vulnerability reports</a>
+        <a href="/use-cases/customer-security-reviews/">Customer and audit evidence</a>
+        <a href="/use-cases/vulnerability-disclosure/">Vulnerability disclosure</a>
+      </div>
+      <div class="foot-col legal">
+        <h5>Company</h5>
+        <a href="/research/">Research</a>
+        <a href="/partners/">Security partners</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/about">About</a>
+        <a href="https://docs.zeroquarry.com">Documentation</a>
+        <a href="https://status.zeroquarry.com">Status</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>&copy; 2026 ZeroQuarry. All rights reserved.</div>
+      <div class="right">
+        <a href="https://www.linkedin.com/company/zeroquarry/">LinkedIn</a>
+        <a href="https://github.com/ZeroQuarry/">GitHub</a>
+        <span class="ok">ALL SYSTEMS OPERATIONAL</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var overlay = document.createElement('div');
+  overlay.className = 'lightbox-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-label', 'Enlarged diagram');
+  overlay.innerHTML = '<button class="lightbox-close" type="button">Close</button>' +
+    '<div class="lightbox-stage"><img alt="" /></div>';
+  var stageImg = overlay.querySelector('.lightbox-stage img');
+  document.querySelectorAll('.article-body img').forEach(function (img) {
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', function () {
+      stageImg.src = img.getAttribute('src');
+      stageImg.alt = img.alt || '';
+      overlay.classList.add('open');
+      document.documentElement.style.overflow = 'hidden';
+    });
+  });
+  function closeLightbox() {
+    overlay.classList.remove('open');
+    document.documentElement.style.overflow = '';
+  }
+  overlay.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeLightbox();
+  });
+  document.body.appendChild(overlay);
+})();
+</script>
+
+</body>
+</html>
