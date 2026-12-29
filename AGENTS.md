@@ -187,7 +187,7 @@ Posts live in `content/research/*.md`. The build skips any post whose frontmatte
 
 Every research post carries a primary CTA in the article header, and most end with a closing CTA paragraph. **The primary CTA is the trial**: "Scan your first project for free", pointing at `https://console.zeroquarry.com/register`. The open-source signup earns its place only on posts that document a specific open-source project ZeroQuarry scanned for free (the Copas, Excalidraw, Obsidian Tasks and iShortn posts) — it converts poorly and costs support time everywhere else.
 
-To opt a post into the open-source CTA, set `cta: "open-source"` in its frontmatter. The builder then shows "Check a public project free" in the header instead. Posts without the key get the trial CTA.
+To opt a post into the open-source CTA, set `cta: "open-source"` in its frontmatter. The builder then shows "Check a public project free" in the header instead. Posts without the key get the trial CTA. A post on the trial CTA can override its label with `ctaLabel:` in frontmatter (the href stays the trial register URL either way).
 
 So a non-open-source post ends like this:
 

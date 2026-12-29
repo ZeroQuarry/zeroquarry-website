@@ -414,7 +414,9 @@ function renderPost(post) {
       }
     : {
         href: `https://console.zeroquarry.com/register?${ctaCampaign}`,
-        label: 'Scan your first project for free',
+        // A post can override the trial button's label with `ctaLabel` in its
+        // frontmatter; the href stays the trial either way.
+        label: post.data.ctaLabel || 'Scan your first project for free',
       };
 
   var disclosurePanel = '';

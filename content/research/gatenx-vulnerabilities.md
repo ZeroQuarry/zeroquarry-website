@@ -1,6 +1,6 @@
 ---
 title: "A security expert shipped an AI-agent firewall. ZeroQuarry found 5 ways around it."
-cta: "open-source"
+ctaLabel: "Scan your product for free today"
 slug: "gatenx-vulnerabilities"
 date: "2026-12-30"
 author: "Shane Connelly"
